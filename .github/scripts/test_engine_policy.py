@@ -107,8 +107,12 @@ class Download(unittest.TestCase):
 import os, pathlib, shutil, sys
 args=sys.argv[1:]
 source = 'release-state.json' if '/releases/tags/' in args[-1] else args[-1].rsplit('/', 1)[-1]
-if os.environ.get('MISSING_RELEASE') and source == 'release-state.json': sys.exit(22)
-shutil.copyfile(pathlib.Path(os.environ['ASSETS']) / source, args[args.index('-o')+1])
+# Like curl: -w prints the status; without -f a 404 is a body, not a failure.
+missing = os.environ.get('MISSING_RELEASE') and source == 'release-state.json'
+if missing and '-w' not in args: sys.exit(22)
+if missing: pathlib.Path(args[args.index('-o')+1]).write_text('{"message": "Not Found"}')
+else: shutil.copyfile(pathlib.Path(os.environ['ASSETS']) / source, args[args.index('-o')+1])
+if '-w' in args: print('404' if missing else '200', end='')
 ''')
         curl.chmod(0o755)
         self.env = {**os.environ, 'PATH': str(bin_dir) + os.pathsep + os.environ['PATH'],
@@ -128,7 +132,9 @@ shutil.copyfile(pathlib.Path(os.environ['ASSETS']) / source, args[args.index('-o
         self.assertNotEqual(result.returncode, 0)
 
     def test_missing_draft_and_prerelease_engines_refuse(self):
-        self.assertNotEqual(self.fetch(MISSING_RELEASE='1').returncode, 0)
+        missing = self.fetch(MISSING_RELEASE='1')
+        self.assertNotEqual(missing.returncode, 0)
+        self.assertIn('publish stable engine v0.2.18', missing.stderr + missing.stdout)
         metadata = self.assets / 'release-state.json'
         original = json.loads(metadata.read_text())
         for change in [dict(draft=True), dict(prerelease=True), dict(published_at=None)]:

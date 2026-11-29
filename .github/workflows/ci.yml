@@ -32,6 +32,8 @@ jobs:
       - name: Published-engine policy regressions
         run: python3 -m unittest discover -s .github/scripts -p 'test_*.py'
       - name: Download and verify the pinned iris
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: .github/scripts/fetch-iris.sh
       - name: Run every overlay's golden tests
         run: .github/scripts/run-goldens.sh
