@@ -30,7 +30,7 @@ iris overlay test --dir JP/jp-tax-classification
 Repeat for each changed package. No Book folder or engine source checkout is
 needed for `--dir` tests.
 
-[Iris v0.3.52](https://github.com/irisbooks/iris/releases/tag/v0.3.52) is the
+[Iris v0.3.54](https://github.com/irisbooks/iris/releases/tag/v0.3.54) is the
 published signed baseline for this source checkout (bindings 7). All 179 catalog
 goldens and 162 independent RSU rational comparisons pass locally with that
 binary; CI repeats the full checks with its signed Linux build. CI uses
