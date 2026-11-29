@@ -40,6 +40,25 @@ jobs:
       - name: Compare RSU valuation with exact rational arithmetic
         run: python3 .github/scripts/check-rsu-valuation.py
 
+  # Merging a version bump releases it: once every check passes on main, each
+  # new package version is tagged <id>@<version>. The application vendors the
+  # tag and publishes its signed bundle after its owner approves signing.
+  tag:
+    name: tag
+    needs: [versions, golden]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    concurrency:
+      group: tag-new-versions
+      cancel-in-progress: false
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - run: .github/scripts/tag-new-versions.sh
+
   dco:
     name: dco
     if: github.event_name == 'pull_request'
