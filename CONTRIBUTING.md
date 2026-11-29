@@ -223,8 +223,9 @@ python3 .github/scripts/check-continuity.py
    compatible engine described above. For documentation changes, check links and
    run the suite too: guides and task references are loaded as package data.
 2. **Check the version.** If files outside `<package-dir>/tests/` changed since the last
-   `<id>@…` release tag, increase `version` in `overlay.yaml` (`YYYY.MM.N`). Several
-   PRs may share one candidate version before release. Released versions never
+   `<id>@…` release tag, increase `version` in `overlay.yaml` (`YYYY.MM.N`). Merging
+   releases it: once the checks pass on `main`, CI tags each new version, so a later
+   change needs another version. Keep related work in one PR. Released versions never
    change. Run `.github/scripts/check-versions.sh` with release tags available.
 3. **Add a DCO sign-off.** Each commit needs a
    [Developer Certificate of Origin](https://developercertificate.org/) sign-off
@@ -246,8 +247,13 @@ Bring the tests, update both language guides and check the version.
 
 ## Review and release
 
-A maintainer reviews every PR; see [CODEOWNERS](.github/CODEOWNERS). After merge,
-maintainers tag `<id>@<version>` and publish a signed package bundle. Candidate
-bundle building and signing belong to the maintainer's engine release workflow.
-An Iris release includes a curated catalog for offline installation. Books keep
-exact installed definitions for execution and historical replay.
+A maintainer reviews every PR; see [CODEOWNERS](.github/CODEOWNERS). Merging releases
+each new version. Once every check passes on `main`, CI tags it `<id>@<version>`
+([`tag-new-versions.sh`](.github/scripts/tag-new-versions.sh)). The maintainer's
+release pipeline then vendors the tag into the application, builds the signed bundle
+and publishes it with the package index once the maintainer approves signing. A
+package that works with the published engine it was qualified on needs no engine
+release: Iris already installed can download it. Keep a PR whose behavior needs an
+unreleased engine unmerged until that engine is published and pinned. An Iris release
+includes a curated catalog for offline installation. Books keep exact installed
+definitions for execution and historical replay.
