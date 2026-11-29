@@ -17,9 +17,19 @@ dir="${RUNNER_TEMP:?}/iris"
 mkdir -p "$dir"
 cd "$dir"
 # A source tag or a draft is not a released engine, even if its name is stable.
-curl -fsSL --retry 3 -H 'Accept: application/vnd.github+json' \
-  -o release-state.json "https://api.github.com/repos/irisbooks/iris/releases/tags/$VERSION" \
-  || { echo "::error::publish stable engine $VERSION before depending on it in an Overlay"; exit 1; }
+# With the workflow's token the lookup counts against this repository's API
+# limit rather than the runner's shared address, which unauthenticated calls
+# exhaust; only a missing release means the engine isn't published.
+auth=()
+[ -z "${GITHUB_TOKEN:-}" ] || auth=(-H "Authorization: Bearer $GITHUB_TOKEN")
+status="$(curl -sSL --retry 3 ${auth[@]+"${auth[@]}"} -H 'Accept: application/vnd.github+json' -w '%{http_code}' \
+  -o release-state.json "https://api.github.com/repos/irisbooks/iris/releases/tags/$VERSION")" \
+  || { echo "::error::could not reach the GitHub API to check engine $VERSION; retry the job"; exit 1; }
+case "$status" in
+  200) ;;
+  404) echo "::error::publish stable engine $VERSION before depending on it in an Overlay"; exit 1 ;;
+  *) echo "::error::the GitHub API answered HTTP $status for engine $VERSION; retry the job"; exit 1 ;;
+esac
 python3 "$SCRIPT_DIR/check-engine.py" --release release-state.json
 for f in "$ASSET" checksums.txt checksums.txt.minisig version.txt; do
   curl -fsSL --retry 3 -o "$f" "$BASE/$f"
