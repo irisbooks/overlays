@@ -95,3 +95,45 @@ result: >-
     'net_tax': net_tax,
     'payable': net_tax >= 0 ? floor_to(net_tax, 100) : net_tax
   }
+report:
+  title: {en: Consumption tax figures (general taxation), ja: 消費税の計算（本則課税）}
+  sections:
+    - title: {en: Period, ja: 期間}
+      figures:
+        - {key: period_from, label: {en: Period start, ja: 課税期間の開始日}, kind: date}
+        - {key: period_to, label: {en: Period end, ja: 課税期間の終了日}, kind: date}
+        - {key: accounting, label: {en: Accounting method, ja: 経理方式}, kind: text, values: {tax_included: {en: Tax included, ja: 税込経理}, tax_excluded: {en: Tax excluded, ja: 税抜経理}}}
+    - title: {en: Sales, ja: 売上}
+      figures:
+        - {key: sales_10, label: {en: Taxable sales at 10% (recorded), ja: 課税売上 10%（記帳額）}, kind: amount}
+        - {key: sales_tax_10, label: {en: Tax on sales at 10%, ja: 売上の消費税額 10%}, kind: amount}
+        - {key: sales_8, label: {en: Taxable sales at 8% (recorded), ja: 課税売上 8%（記帳額）}, kind: amount}
+        - {key: sales_tax_8, label: {en: Tax on sales at 8%, ja: 売上の消費税額 8%}, kind: amount}
+        - {key: sales_tax, label: {en: Tax on sales, ja: 売上の消費税額（合計）}, kind: amount}
+        - {key: export_sales, label: {en: Exempt export sales, ja: 免税売上（輸出など）}, kind: amount}
+        - {key: exempt_sales, label: {en: Non-taxable sales, ja: 非課税売上}, kind: amount}
+        - {key: securities_sales, label: {en: Securities sale proceeds, ja: 有価証券の譲渡対価}, kind: amount}
+        - {key: taxable_sales_ratio_bp, label: {en: Taxable sales ratio, ja: 課税売上割合}, kind: basis_points}
+    - title: {en: Purchases, ja: 仕入}
+      figures:
+        - {key: purchases_10_invoice, label: {en: Taxable purchases at 10% with a qualified invoice (recorded), ja: 課税仕入 10%・インボイスあり（記帳額）}, kind: amount}
+        - {key: purchases_10_non_invoice, label: {en: Taxable purchases at 10% without one (recorded), ja: 課税仕入 10%・インボイスなし（記帳額）}, kind: amount}
+        - {key: purchases_8_invoice, label: {en: Taxable purchases at 8% with a qualified invoice (recorded), ja: 課税仕入 8%・インボイスあり（記帳額）}, kind: amount}
+        - {key: purchases_8_non_invoice, label: {en: Taxable purchases at 8% without one (recorded), ja: 課税仕入 8%・インボイスなし（記帳額）}, kind: amount}
+        - {key: purchase_tax_invoice, label: {en: Input tax with a qualified invoice, ja: 仕入税額（インボイスあり）}, kind: amount}
+        - {key: purchase_tax_non_invoice, label: {en: Input tax under the transitional measure, ja: 仕入税額（経過措置）}, kind: amount}
+        - key: non_invoice_by_period
+          label: {en: Transitional measure by period, ja: 経過措置の期間別内訳}
+          kind: rows
+          columns:
+            - {key: from, label: {en: From, ja: 開始日}, kind: date}
+            - {key: to, label: {en: To, ja: 終了日}, kind: date}
+            - {key: pct, label: {en: Deductible %, ja: 控除割合（%）}, kind: number}
+            - {key: purchases_10, label: {en: Purchases at 10%, ja: 仕入 10%}, kind: amount}
+            - {key: purchases_8, label: {en: Purchases at 8%, ja: 仕入 8%}, kind: amount}
+            - {key: deductible_tax, label: {en: Deductible tax, ja: 控除税額}, kind: amount}
+        - {key: deductible_tax, label: {en: Deductible input tax, ja: 控除対象仕入税額}, kind: amount}
+    - title: {en: Balance, ja: 差引税額}
+      figures:
+        - {key: net_tax, label: {en: Tax on sales less deductible input tax, ja: 差引税額}, kind: amount}
+        - {key: payable, label: {en: Reference balance (rounded down to JPY 100), ja: 差引税額の参考額（100円未満切捨て）}, kind: amount}

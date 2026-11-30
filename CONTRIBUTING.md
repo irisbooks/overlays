@@ -30,7 +30,7 @@ iris overlay test --dir JP/jp-tax-classification
 Repeat for each changed package. No Book folder or engine source checkout is
 needed for `--dir` tests.
 
-[Iris v0.3.54](https://github.com/irisbooks/iris/releases/tag/v0.3.54) is the
+[Iris v0.3.60](https://github.com/irisbooks/iris/releases/tag/v0.3.60) is the
 published signed baseline for this source checkout (bindings 7). All 179 catalog
 goldens and 162 independent RSU rational comparisons pass locally with that
 binary; CI repeats the full checks with its signed Linux build. CI uses
@@ -145,6 +145,42 @@ and messages together. Keep MCP names and examples aligned too: use `complete_jo
 `params` contains only recipe inputs. Preview is the default; `apply=true` plus
 `out` records a result. Golden-test field names such as `autocomplete` stay unchanged.
 
+## Show a recipe's figures as a report
+
+A figures recipe that takes `from` and `to` (string dates) is a report: `iris view`
+lists it under the Book's reports, runs it for the period a person picks and records
+it to `filings/`. Name and group its figures with an optional `report:` block in the
+recipe file, in English and Japanese:
+
+```yaml
+report:
+  title: {en: Consumption tax figures (general taxation), ja: 消費税の計算（本則課税）}
+  sections:
+    - title: {en: Sales, ja: 売上}
+      figures:
+        - {key: sales_10, label: {en: Taxable sales at 10% (recorded), ja: 課税売上 10%（記帳額）}, kind: amount}
+        - key: basis.disposals           # a dotted path into a figure that is a map
+          label: {en: Each disposal, ja: 売却ごとの取得費}
+          kind: rows
+          columns:
+            - {key: source, label: {en: Entry, ja: 仕訳}, kind: journal}
+            - {key: basis, label: {en: Acquisition cost, ja: 取得費}, kind: amount}
+  inputs:
+    income_account: {setting: book.jp_rsu.income_account}   # filled from the Book's settings
+```
+
+Kinds are `amount` (minor units of the Book currency), `basis_points`, `number`,
+`date`, `text`, `journal` (a Book-relative journal path, linked to the entry) and
+`rows` (a list of maps, shown with `columns`). A `text` figure or column can name its
+values, so a code reads as words: `values: {tax_included: {en: Tax included, ja: 税込経理}}`
+(quote `'true'` and `'false'`). Leave out a quantity whose unit has
+decimal places: `number` shows the stored integer. A figure the block doesn't name
+is still shown, by name. The block only presents: it never changes what the
+recipe calculates or records, so adding it needs no `fixes`. The golden tests
+fail when the block names a figure, path or column the result doesn't have, which
+needs an engine that reads `report:`: pin one in `.github/engine.txt` before
+merging a package that adds the block.
+
 ## Find the file to change
 
 Common packages live at `<id>/`; regional packages live at `<region>/<id>/`.
@@ -165,7 +201,7 @@ The paths below are relative to a package directory. Use that directory with
 | `rules/*.yaml` | Validation conditions, assertions and localized messages |
 | `derive/*.yaml` | Missing-field proposals |
 | `completions/*.yaml` | Journal completion definitions |
-| `recipes/*.yaml` | Calculation parameters, steps and result shape |
+| `recipes/*.yaml` | Calculation parameters, steps, result shape and optional report layout |
 | `inventory/*.yaml` | Explicit method, pool and retained facts for general inventory replay |
 | `tasks.yaml` | Task IDs, inputs, operations, guide and executable example selectors |
 | `guides/*.md` | Workflow, coverage and remaining human judgment |

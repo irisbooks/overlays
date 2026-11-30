@@ -52,3 +52,31 @@ result: >-
     'net_tax': net_tax,
     'payable': net_tax >= 0 ? floor_to(net_tax, 100) : net_tax
   }
+report:
+  title: {en: Consumption tax figures (simplified taxation), ja: 消費税の計算（簡易課税）}
+  sections:
+    - title: {en: Period, ja: 期間}
+      figures:
+        - {key: period_from, label: {en: Period start, ja: 課税期間の開始日}, kind: date}
+        - {key: period_to, label: {en: Period end, ja: 課税期間の終了日}, kind: date}
+        - {key: accounting, label: {en: Accounting method, ja: 経理方式}, kind: text, values: {tax_included: {en: Tax included, ja: 税込経理}, tax_excluded: {en: Tax excluded, ja: 税抜経理}}}
+    - title: {en: Sales, ja: 売上}
+      figures:
+        - {key: sales_10, label: {en: Taxable sales at 10% (recorded), ja: 課税売上 10%（記帳額）}, kind: amount}
+        - {key: sales_tax_10, label: {en: Tax on sales at 10%, ja: 売上の消費税額 10%}, kind: amount}
+        - {key: sales_8, label: {en: Taxable sales at 8% (recorded), ja: 課税売上 8%（記帳額）}, kind: amount}
+        - {key: sales_tax_8, label: {en: Tax on sales at 8%, ja: 売上の消費税額 8%}, kind: amount}
+        - {key: sales_tax, label: {en: Tax on sales, ja: 売上の消費税額（合計）}, kind: amount}
+    - title: {en: Tax on sales by business class, ja: 事業区分別の売上の消費税額}
+      figures:
+        - {key: sales_tax_class_1, label: {en: Class 1, ja: 第1種事業}, kind: amount}
+        - {key: sales_tax_class_2, label: {en: Class 2, ja: 第2種事業}, kind: amount}
+        - {key: sales_tax_class_3, label: {en: Class 3, ja: 第3種事業}, kind: amount}
+        - {key: sales_tax_class_4, label: {en: Class 4, ja: 第4種事業}, kind: amount}
+        - {key: sales_tax_class_5, label: {en: Class 5, ja: 第5種事業}, kind: amount}
+        - {key: sales_tax_class_6, label: {en: Class 6, ja: 第6種事業}, kind: amount}
+    - title: {en: Balance, ja: 差引税額}
+      figures:
+        - {key: deductible_tax, label: {en: Deemed input tax, ja: みなし仕入率による控除税額}, kind: amount}
+        - {key: net_tax, label: {en: Tax on sales less deemed input tax, ja: 差引税額}, kind: amount}
+        - {key: payable, label: {en: Reference balance (rounded down to JPY 100), ja: 差引税額の参考額（100円未満切捨て）}, kind: amount}

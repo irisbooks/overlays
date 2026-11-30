@@ -39,3 +39,35 @@ result: >-
        'recognition_date': j.lines[0].jp_rsu.recognition_date,
        'valuation_source': j.lines[0].jp_rsu.valuation_source,
        'gross_receipts': rsu_gross(j.lines[0].jp_rsu)})}
+report:
+  title: {en: RSU salary, ja: RSU の給与収入}
+  sections:
+    - title: {en: Period, ja: 期間}
+      figures:
+        - {key: period_from, label: {en: Period start, ja: 期間の開始日}, kind: date}
+        - {key: period_to, label: {en: Period end, ja: 期間の終了日}, kind: date}
+        - {key: income_category, label: {en: Income category, ja: 所得区分}, kind: text, values: {salary: {en: Salary income, ja: 給与所得}}}
+    - title: {en: Salary, ja: 給与}
+      figures:
+        - {key: additional_salary_receipts, label: {en: RSU salary not on a salary statement, ja: 源泉徴収票に含まれない RSU の給与収入}, kind: amount}
+        - key: by_payer
+          label: {en: By payer, ja: 支払者別}
+          kind: rows
+          columns:
+            - {key: payer, label: {en: Payer, ja: 支払者}, kind: text}
+            - {key: salary, label: {en: Salary, ja: 給与収入}, kind: amount}
+        - {key: japan_withholding, label: {en: Japanese withholding, ja: 日本の源泉徴収税額}, kind: amount}
+        - {key: included_in_salary_statement, label: {en: Included in a salary statement, ja: 源泉徴収票への算入}, kind: text, values: {'true': {en: 'Yes', ja: あり}, 'false': {en: 'No', ja: なし}}}
+        - key: records
+          label: {en: Each vest, ja: 権利確定ごとの内訳}
+          kind: rows
+          columns:
+            - {key: recognition_date, label: {en: Recognized, ja: 収入の日}, kind: date}
+            - {key: source, label: {en: Entry, ja: 仕訳}, kind: journal}
+            - {key: payer, label: {en: Payer, ja: 支払者}, kind: text}
+            - {key: grant_id, label: {en: Grant, ja: 付与}, kind: text}
+            - {key: event_id, label: {en: Event, ja: イベント}, kind: text}
+            - {key: valuation_source, label: {en: Valuation source, ja: 評価の根拠}, kind: text}
+            - {key: gross_receipts, label: {en: Salary, ja: 給与収入}, kind: amount}
+  inputs:
+    income_account: {setting: book.jp_rsu.income_account}
