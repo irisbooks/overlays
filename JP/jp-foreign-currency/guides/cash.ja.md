@@ -12,8 +12,6 @@
 
 ```yaml
 jp_foreign_currency:
-  scope_confirmed: true
-  method_confirmed: true
   method: moving-average
   account_regime: ordinary-cash
   currencies: [USD]
@@ -31,7 +29,7 @@ jp_foreign_currency:
 
 ## 支出を補完し、実現した為替差損益を集計する
 
-ドルが口座から出ていく取引の下書き仕訳は、`iris journal complete`で補完します。申告用の数値は、レシピ`jp-foreign-currency.realized`に`scope_confirmed: true`、`from`、`to`を渡して計算します。
+ドルが口座から出ていく取引の下書き仕訳は、`iris journal complete`で補完します。申告用の数値は、レシピ`jp-foreign-currency.realized`に`from`と`to`を渡して計算します。
 
 結果の`realized_fx_gain`は、通常のドル現預金から生じた為替差損益を、雑所得として申告するための準備用の数値です。RSUの給与や上場株式の譲渡益とは別の数値として扱います。これ以外の所得区分に関する調整は、このパッケージの対象外です。
 

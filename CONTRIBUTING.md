@@ -31,7 +31,7 @@ Repeat for each changed package. No Book folder or engine source checkout is
 needed for `--dir` tests.
 
 [Iris v0.3.60](https://github.com/irisbooks/iris/releases/tag/v0.3.60) is the
-published signed baseline for this source checkout (bindings 7). All 179 catalog
+published signed baseline for this source checkout (bindings 7). All 173 catalog
 goldens and 162 independent RSU rational comparisons pass locally with that
 binary; CI repeats the full checks with its signed Linux build. CI uses
 [`.github/engine.txt`](.github/engine.txt), so another engine release does not
@@ -235,6 +235,13 @@ package ID.
   declare it in `overlay.yaml`. Books holding results from the listed releases
   are told to review them, and CI accepts changes only in the named cases.
   Explain the correction in the PR and the release notes too.
+- **An input can be removed.** When a release stops reading a recipe param or a
+  Book setting, CI drops it from the last release's cases before running them,
+  and their results must still hold without it. A case that tested the removed
+  input itself (it expected a refusal without it) is retired by naming it under
+  the release's pin in [`.github/continuity-retired.yaml`](.github/continuity-retired.yaml);
+  say why in the PR. A name the last release doesn't have, or a case that still
+  passes, fails the check.
 
 ```yaml
 fixes:

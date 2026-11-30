@@ -120,3 +120,72 @@ class Continuity(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+RECIPE = '''id: sum
+output: figures
+description: {en: Sum}
+params:
+  - {name: flag, type: bool, enum: [true]}
+  - {name: from, type: string}
+result: "{'total': 1}"
+'''
+FIELDS = '''fields:
+  book.jp_example.flag: {type: bool}
+  book.jp_example.method: {type: string}
+'''
+INPUT_SUITE = '''book: {region: JP, jp_example: {flag: true, method: fifo}}
+cases:
+  - name: sums the year
+    recipe: {id: jp-example.sum, params: {flag: true, from: '2026-01-01'}}
+    figures: {total: 1}
+  - name: refuses without the flag
+    recipe: {id: jp-example.sum, params: {from: '2026-01-01'}}
+    error: flag is required
+'''
+
+
+class RemovedInputs(unittest.TestCase):
+    # The same fixture as Continuity, without re-running its cases.
+    git, release, manifest, check = Continuity.git, Continuity.release, Continuity.manifest, Continuity.check
+
+    def setUp(self):
+        Continuity.setUp(self)
+        (self.package / 'recipes').mkdir()
+        (self.package / 'recipes/sum.yaml').write_text(RECIPE)
+        (self.package / 'fields.yaml').write_text(FIELDS)
+        self.release('2026.10.3', INPUT_SUITE)
+        # The candidate reads neither the flag param nor the flag setting.
+        (self.package / 'recipes/sum.yaml').write_text(RECIPE.replace("  - {name: flag, type: bool, enum: [true]}\n", ''))
+        (self.package / 'fields.yaml').write_text(FIELDS.replace('  book.jp_example.flag: {type: bool}\n', ''))
+        self.manifest('2026.11.1')
+
+    def retire(self, *names):
+        (self.root / '.github').mkdir(exist_ok=True)
+        (self.root / '.github/continuity-retired.yaml').write_text(
+            'jp-example@2026.11.1:\n' + ''.join(f'  - {name}\n' for name in names))
+
+    def test_earlier_cases_run_without_the_removed_inputs(self):
+        notes, errors, seen = self.check()
+        previous = seen['previous-release.lifecycle.yaml']
+        self.assertNotIn('flag: true', previous)
+        self.assertIn('method: fifo', previous)
+        self.assertIn("from: '2026-01-01'", previous)
+        self.assertIn('without removed inputs: book.jp_example.flag, jp-example.sum flag', notes[0])
+        self.assertEqual(errors, [])
+
+    def test_a_case_about_the_removed_input_is_retired_by_name(self):
+        _, errors, _ = self.check(failing={'refuses without the flag'})
+        self.assertEqual(len(errors), 1)
+        self.assertIn('continuity-retired.yaml', errors[0])
+        self.retire('refuses without the flag')
+        notes, errors, _ = self.check(failing={'refuses without the flag'})
+        self.assertEqual(errors, [])
+        self.assertIn('1 retired', notes[0])
+
+    def test_stale_or_unknown_retirements_fail(self):
+        self.retire('sums the year', 'no such case')
+        _, errors, _ = self.check()
+        self.assertEqual(len(errors), 2)
+        self.assertTrue(any("'no such case'" in e and 'does not have' in e for e in errors))
+        self.assertTrue(any("'sums the year'" in e and 'still passes' in e for e in errors))

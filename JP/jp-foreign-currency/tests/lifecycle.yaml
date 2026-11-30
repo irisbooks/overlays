@@ -13,8 +13,6 @@
       }
     ],
     "jp_foreign_currency": {
-      "scope_confirmed": true,
-      "method_confirmed": true,
       "method": "moving-average",
       "account_regime": "ordinary-cash",
       "currencies": [
@@ -41,7 +39,6 @@
       "recipe": {
         "id": "jp-foreign-currency.realized",
         "params": {
-          "scope_confirmed": true,
           "from": "2026-01-01",
           "to": "2026-12-31"
         }
@@ -107,7 +104,6 @@
       "recipe": {
         "id": "jp-foreign-currency.realized",
         "params": {
-          "scope_confirmed": true,
           "from": "2026-01-01",
           "to": "2026-12-31"
         }
@@ -194,7 +190,6 @@
       "recipe": {
         "id": "jp-foreign-currency.realized",
         "params": {
-          "scope_confirmed": true,
           "from": "2026-01-01",
           "to": "2026-12-31"
         }
@@ -283,7 +278,6 @@
       "recipe": {
         "id": "jp-foreign-currency.realized",
         "params": {
-          "scope_confirmed": true,
           "from": "2026-07-01",
           "to": "2026-12-31"
         }
@@ -362,7 +356,6 @@
       "recipe": {
         "id": "jp-foreign-currency.realized",
         "params": {
-          "scope_confirmed": true,
           "from": "2026-01-01",
           "to": "2026-12-31"
         }
@@ -481,8 +474,6 @@
           }
         ],
         "jp_foreign_currency": {
-          "scope_confirmed": true,
-          "method_confirmed": true,
           "method": "moving-average",
           "account_regime": "ordinary-cash",
           "currencies": [
@@ -511,7 +502,7 @@
             "carrying_value_minor": 696000,
             "acquisition_cost_minor": 696000,
             "allocation_cost_minor": 696000,
-            "allocation_policy": "jp-foreign-currency@2026.11.4#jp-foreign-currency.cash"
+            "allocation_policy": "jp-foreign-currency@2026.11.5#jp-foreign-currency.cash"
           }
         ]
       },
@@ -561,7 +552,6 @@
       "recipe": {
         "id": "jp-foreign-currency.realized",
         "params": {
-          "scope_confirmed": true,
           "from": "2027-01-01",
           "to": "2027-12-31"
         }
@@ -621,7 +611,6 @@
       "recipe": {
         "id": "jp-foreign-currency.realized",
         "params": {
-          "scope_confirmed": true,
           "from": "2026-01-01",
           "to": "2026-12-31"
         }

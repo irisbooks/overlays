@@ -9,7 +9,7 @@ book:
   fiscal_year: 2026
   fiscal_start_month: 1
   units: [{"symbol": "EXMP", "scale": 0}]
-  jp_rsu: {"scope_confirmed": true, "included_in_salary_statement": false, "japan_withholding": false, "tax_funding": "self-assessment", "income_account": "Income:RSU", "share_account": "Assets:EXMP", "share_unit": "EXMP"}
+  jp_rsu: {"included_in_salary_statement": false, "japan_withholding": false, "tax_funding": "self-assessment", "income_account": "Income:RSU", "share_account": "Assets:EXMP", "share_unit": "EXMP"}
 cases:
   - name: "recorded yen with evidence on the salary line validates"
     journal:
@@ -98,7 +98,7 @@ cases:
         lines:
           - {account: "Assets:EXMP", debit: 60000, quantity: 2, unit: "EXMP"}
           - {account: "Income:RSU", credit: 60000, jp_rsu: {event_id: "vest-2026-11", payer: "Example Holdings", grant_id: "grant-7", recognition_date: "2026-11-02", valuation_source: "raw/vest-2026-11.pdf"}}
-    recipe: {id: "jp-rsu.salary", params: {scope_confirmed: true, income_account: "Income:RSU", from: "2026-01-01", to: "2026-12-31"}}
+    recipe: {id: "jp-rsu.salary", params: {income_account: "Income:RSU", from: "2026-01-01", to: "2026-12-31"}}
     figures:
       additional_salary_receipts: 500008
       by_payer: [{payer: "Example Corp.", salary: 440008}, {payer: "Example Holdings", salary: 60000}]
@@ -110,7 +110,7 @@ cases:
         lines:
           - {account: "Assets:EXMP", debit: 1505003, quantity: 100, unit: "EXMP"}
           - {account: "Income:RSU", credit: 1505003, jp_rsu: {event_id: "vest-2026-05", payer: "Example Corp.", valuation_source: "raw/vest-2026-05.pdf"}}
-    recipe: {id: "jp-rsu.salary", params: {scope_confirmed: true, income_account: "Income:RSU", from: "2026-01-01", to: "2026-12-31"}}
+    recipe: {id: "jp-rsu.salary", params: {income_account: "Income:RSU", from: "2026-01-01", to: "2026-12-31"}}
     figures:
       additional_salary_receipts: 1505003
       records: [{source: "journals/source-0000.md", event_id: "vest-2026-05", grant_id: "", payer: "Example Corp.", recognition_date: "2026-05-01", valuation_source: "raw/vest-2026-05.pdf", gross_receipts: 1505003}]
@@ -128,7 +128,7 @@ cases:
         lines:
           - {account: "Assets:EXMP", debit: 1500000, quantity: 100, unit: "EXMP", jp_rsu: {event_id: "vest-2026-08", grant_id: "grant-1", payer: "Example Corp.", recognition_date: "2026-08-01", gross_jpy: 1500000, valuation_source: "raw/vest-2026-08.pdf"}}
           - {account: "Income:RSU", credit: 1500000, jp_rsu: {event_id: "vest-2026-08", grant_id: "grant-1", payer: "Example Corp.", recognition_date: "2026-08-01", gross_jpy: 1500000, valuation_source: "raw/vest-2026-08.pdf"}}
-    recipe: {id: "jp-rsu.salary", params: {scope_confirmed: true, income_account: "Income:RSU", from: "2026-01-01", to: "2026-12-31"}}
+    recipe: {id: "jp-rsu.salary", params: {income_account: "Income:RSU", from: "2026-01-01", to: "2026-12-31"}}
     figures:
       additional_salary_receipts: 3005003
       by_payer: [{payer: "Example Corp.", salary: 3005003}]
@@ -146,5 +146,5 @@ cases:
         lines:
           - {account: "Assets:EXMP", debit: 1505003, quantity: 100, unit: "EXMP", jp_rsu: {event_id: "vest-2026-05", grant_id: "grant-1", payer: "Example Corp.", recognition_date: "2026-05-01", gross_jpy: 1505003, valuation_source: "raw/vest-2026-05.pdf"}}
           - {account: "Income:RSU", credit: 1505003, jp_rsu: {event_id: "vest-2026-05", grant_id: "grant-1", payer: "Example Corp.", recognition_date: "2026-05-01", gross_jpy: 1505003, valuation_source: "raw/vest-2026-05.pdf"}}
-    recipe: {id: "jp-rsu.salary", params: {scope_confirmed: true, income_account: "Income:RSU", from: "2026-01-01", to: "2026-12-31"}}
+    recipe: {id: "jp-rsu.salary", params: {income_account: "Income:RSU", from: "2026-01-01", to: "2026-12-31"}}
     error: "RSU scope, period or vesting evidence"

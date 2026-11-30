@@ -35,7 +35,6 @@ the settings as full account paths.
 ```yaml
 units: [{symbol: AMZN, scale: 0}]
 jp_rsu:
-  scope_confirmed: true
   included_in_salary_statement: false
   japan_withholding: false
   tax_funding: self-assessment
@@ -58,7 +57,7 @@ coefficient and a decimal scale. USD 100.25 is coefficient `10025`, scale `2`;
 JPY 150.1250/USD is coefficient `1501250`, scale `4`.
 
 ```sh
-iris overlay recipe jp-rsu.vesting-value --set scope_confirmed=true \
+iris overlay recipe jp-rsu.vesting-value \
   --set quantity=100 --set price_coefficient=10025 --set price_scale=2 \
   --set fx_coefficient=1501250 --set fx_scale=4 --set rounding=truncate
 ```
@@ -159,11 +158,11 @@ Book's owner.
 
 ## Prepare the calendar-year additional salary
 
-Run `jp-rsu.salary` with `scope_confirmed=true`, the configured `income_account`
+Run `jp-rsu.salary` with the configured `income_account`
 and the first and last day of one calendar year.
 
 ```sh
-iris overlay recipe jp-rsu.salary --set scope_confirmed=true \
+iris overlay recipe jp-rsu.salary \
   --set income_account=Income:RSU --set from=2026-01-01 --set to=2026-12-31
 ```
 

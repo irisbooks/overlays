@@ -3,10 +3,9 @@
 **English** | [日本語](filing.ja.md)
 
 These recipes produce calculation aids. Read the coverage below and reconcile
-all included classified postings against evidence before setting
-`scope_confirmed: true`. Omitted or false confirmation is refused. The flag
-records your judgment; it cannot verify eligibility. Statutory return preparation,
-submission and financial-view approval are separate work.
+all included classified postings against evidence before relying on the figures;
+the recipes cannot verify eligibility. Statutory return preparation, submission
+and financial-view approval are separate work.
 
 ## Check coverage before calculation
 
@@ -50,11 +49,11 @@ From the Book folder, this previews the general calculation for a confirmed
 calendar-year 2026 tax period:
 
 ```sh
-iris overlay recipe jp-tax-filing.shouhizei-general --set scope_confirmed=true --set from=2026-01-01 --set to=2026-12-31
+iris overlay recipe jp-tax-filing.shouhizei-general --set from=2026-01-01 --set to=2026-12-31
 ```
 
 For simplified taxation, use `jp-tax-filing.shouhizei-simplified` with the same
-period and confirmation parameters, plus `--set deemed_pct='{"1":90,"2":80,"3":70,"4":60,"5":50,"6":40}'`
+period, plus `--set deemed_pct='{"1":90,"2":80,"3":70,"4":60,"5":50,"6":40}'`
 after confirming that map applies. Substitute your actual period and inputs.
 Each calculation runs only when invoked.
 
@@ -69,8 +68,7 @@ to preview. The IDs are `jp-tax-filing.shouhizei-general` and
 `jp-tax-filing.shouhizei-simplified`. To record reviewed figures, add
 `apply=true, out="filings/consumption-tax-2026.md"` outside `params`.
 `out` alone still previews. Parent mode also requires `book` on both calls.
-See [calculation examples](../tests/filings.yaml),
-[confirmation cases](../tests/coverage.yaml) and [transition cases](../tests/transitions.yaml).
+See [calculation examples](../tests/filings.yaml) and [transition cases](../tests/transitions.yaml).
 
 ## Primary references
 

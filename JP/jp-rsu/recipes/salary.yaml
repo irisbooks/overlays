@@ -4,13 +4,12 @@ description:
   en: Prepare posted RSU salary from complete local journals for the declared self-assessment profile. Requires a full calendar year, valid journal structure and matching unique vesting evidence. No separate salary deduction or tax amount is computed.
   ja: 確認済みの条件（確定申告で納税するRSU）について、ローカルの帳簿の全仕訳から、記帳済みのRSU給与を暦年で集計します。暦年1年分の期間、正しい仕訳構造、重複がなく両明細で一致する権利確定の根拠が必要です。給与所得控除や税額は計算しません。
 params:
-  - {name: scope_confirmed, type: bool, enum: [true], doc: Confirm the supported resident employee profile, reviewed JPY valuations and complete validated vesting records.}
   - {name: income_account, type: string, doc: The exact dedicated RSU salary account configured in book.jp_rsu.}
   - {name: from, type: string, doc: Calendar tax-year start YYYY-01-01.}
   - {name: to, type: string, doc: Same calendar tax-year end YYYY-12-31.}
 let:
   guard: >-
-    rsu_require(scope_confirmed && rsu_scope(book) && income_account == book.jp_rsu.income_account
+    rsu_require(rsu_scope(book) && income_account == book.jp_rsu.income_account
       && from == string(book.fiscal_year) + '-01-01' && to == string(book.fiscal_year) + '-12-31')
   snapshot: ledger_snapshot_v1(journals, date(from), date(to))
   receipts: >-

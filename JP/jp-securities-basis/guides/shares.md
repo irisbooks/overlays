@@ -19,7 +19,6 @@ are examples.
 
 ```yaml
 jp_securities_basis:
-  scope_confirmed: true
   account_regime: ordinary-listed-shares
   acquisition_fees_capitalized: true
   accounts: ['Assets:AMZN']
@@ -41,7 +40,7 @@ the recorded carrying cost and the gain. For an own-account transfer with no
 gain, omit the empty gain line.
 
 The `jp-securities-basis.basis` recipe computes the tax basis separately. Its
-arguments are `scope_confirmed: true`, `from` and `to`. The result contains
+arguments are `from` and `to`. The result contains
 proceeds, basis, fees, the gain and the remaining basis. Save reviewed figures
 under `filings/`; see `iris overlay recipe jp-securities-basis.basis --help` for
 the command syntax.

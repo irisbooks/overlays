@@ -13,7 +13,6 @@
       }
     ],
     "jp_securities_basis": {
-      "scope_confirmed": true,
       "account_regime": "ordinary-listed-shares",
       "acquisition_fees_capitalized": true,
       "accounts": [
@@ -39,7 +38,6 @@
       "recipe": {
         "id": "jp-securities-basis.basis",
         "params": {
-          "scope_confirmed": true,
           "from": "2026-01-01",
           "to": "2026-12-31"
         }
@@ -99,7 +97,6 @@
       "recipe": {
         "id": "jp-securities-basis.basis",
         "params": {
-          "scope_confirmed": true,
           "from": "2026-01-01",
           "to": "2026-12-31"
         }
@@ -160,7 +157,6 @@
       "recipe": {
         "id": "jp-securities-basis.basis",
         "params": {
-          "scope_confirmed": true,
           "from": "2026-01-01",
           "to": "2026-12-31"
         }
@@ -276,7 +272,6 @@
       "recipe": {
         "id": "jp-securities-basis.basis",
         "params": {
-          "scope_confirmed": true,
           "from": "2026-01-01",
           "to": "2026-12-31"
         }
@@ -288,7 +283,6 @@
       "recipe": {
         "id": "jp-securities-basis.basis",
         "params": {
-          "scope_confirmed": true,
           "from": "2026-07-01",
           "to": "2026-12-31"
         }
@@ -359,7 +353,6 @@
       "recipe": {
         "id": "jp-securities-basis.basis",
         "params": {
-          "scope_confirmed": true,
           "from": "2026-01-01",
           "to": "2026-12-31"
         }
@@ -464,7 +457,6 @@
           }
         ],
         "jp_securities_basis": {
-          "scope_confirmed": true,
           "account_regime": "ordinary-listed-shares",
           "acquisition_fees_capitalized": true,
           "accounts": [
@@ -492,7 +484,7 @@
             "carrying_value_minor": 3257143,
             "acquisition_cost_minor": 3257143,
             "allocation_cost_minor": 3260000,
-            "allocation_policy": "jp-securities-basis@2026.11.4#jp-securities-basis.shares"
+            "allocation_policy": "jp-securities-basis@2026.11.5#jp-securities-basis.shares"
           }
         ]
       },
@@ -559,7 +551,6 @@
       "recipe": {
         "id": "jp-securities-basis.basis",
         "params": {
-          "scope_confirmed": true,
           "from": "2027-01-01",
           "to": "2027-12-31"
         }
@@ -587,7 +578,6 @@
           }
         ],
         "jp_securities_basis": {
-          "scope_confirmed": true,
           "account_regime": "ordinary-listed-shares",
           "acquisition_fees_capitalized": true,
           "accounts": [
@@ -682,7 +672,6 @@
       "recipe": {
         "id": "jp-securities-basis.basis",
         "params": {
-          "scope_confirmed": true,
           "from": "2027-01-01",
           "to": "2027-12-31"
         }
@@ -694,7 +683,6 @@
       "recipe": {
         "id": "jp-securities-basis.basis",
         "params": {
-          "scope_confirmed": true,
           "from": "2026-01-01",
           "to": "2026-12-31"
         }
@@ -800,7 +788,6 @@
       "recipe": {
         "id": "jp-securities-basis.basis",
         "params": {
-          "scope_confirmed": true,
           "from": "2026-01-01",
           "to": "2026-12-31"
         }

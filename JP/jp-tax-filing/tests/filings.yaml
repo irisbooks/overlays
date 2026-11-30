@@ -58,7 +58,7 @@ cases:
     - name: 本則課税 figures over the calendar year (税込, 経過措置 80% then 70%)
       recipe:
         id: jp-tax-filing.shouhizei-general
-        params: {scope_confirmed: true, from: 2026-01-01, to: 2026-12-31}
+        params: {from: 2026-01-01, to: 2026-12-31}
       journals: *ledger
       figures:
         # sales: 110,000 → tax 10,000; 21,600 → 1,600; export 30,000; exempt 5,000
@@ -93,7 +93,7 @@ cases:
     - name: 本則課税 — payable is floored to ¥100 and a refund is not
       recipe:
         id: jp-tax-filing.shouhizei-general
-        params: {scope_confirmed: true, from: 2026-01-01, to: 2026-12-31}
+        params: {from: 2026-01-01, to: 2026-12-31}
       journals:
         - date: 2026-02-01
           status: posted
@@ -111,7 +111,7 @@ cases:
     - name: 本則課税 — 経過措置 splits at 2026-10-01
       recipe:
         id: jp-tax-filing.shouhizei-general
-        params: {scope_confirmed: true, from: 2026-01-01, to: 2026-12-31}
+        params: {from: 2026-01-01, to: 2026-12-31}
       journals:
         - date: 2026-02-01
           status: posted
@@ -147,7 +147,7 @@ cases:
     - name: 本則課税 — a fiscal year past the 経過措置 deducts nothing without an invoice
       recipe:
         id: jp-tax-filing.shouhizei-general
-        params: {scope_confirmed: true, from: 2031-10-01, to: 2032-09-30}
+        params: {from: 2031-10-01, to: 2032-09-30}
       journals:
         - date: 2031-12-01
           status: posted
@@ -160,7 +160,6 @@ cases:
       recipe:
         id: jp-tax-filing.shouhizei-simplified
         params:
-            scope_confirmed: true
             from: 2026-01-01
             to: 2026-12-31
             deemed_pct: {"1": 90, "2": 80, "3": 70, "4": 60, "5": 50, "6": 40}

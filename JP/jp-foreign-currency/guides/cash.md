@@ -19,8 +19,6 @@ the owner's ordinary USD balance in `accounts`. The account names are examples.
 
 ```yaml
 jp_foreign_currency:
-  scope_confirmed: true
-  method_confirmed: true
   method: moving-average
   account_regime: ordinary-cash
   currencies: [USD]
@@ -46,7 +44,7 @@ rates.
 
 Run `iris journal complete` on the draft journal of a transaction in which USD
 leaves an account. For filing figures, run the `jp-foreign-currency.realized`
-recipe with `scope_confirmed: true`, `from` and `to`.
+recipe with `from` and `to`.
 
 `realized_fx_gain` is a preparation figure for reporting ordinary-cash currency
 gains as miscellaneous income. It is separate from RSU salary and listed-stock

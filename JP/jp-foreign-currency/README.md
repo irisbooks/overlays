@@ -4,8 +4,8 @@
 
 Keeps the historical JPY basis of ordinary USD cash, including share-sale
 proceeds, through own-account transfers, and calculates realized currency gains
-separately from share gains and salary. Uses an explicitly confirmed
-moving-average pool.
+separately from share gains and salary. Uses a moving-average
+pool.
 
 ## Before use
 

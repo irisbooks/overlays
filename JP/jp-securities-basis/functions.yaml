@@ -6,7 +6,6 @@ functions:
     expr: >-
       b.region == 'JP' && b.currency == 'JPY' && b.scale == 0 && b.fiscal_start_month == 1
       && has(b.jp_securities_basis) && type(b.jp_securities_basis) == map
-      && has(b.jp_securities_basis.scope_confirmed) && b.jp_securities_basis.scope_confirmed == true
       && has(b.jp_securities_basis.account_regime) && b.jp_securities_basis.account_regime == 'ordinary-listed-shares'
       && has(b.jp_securities_basis.acquisition_fees_capitalized) && b.jp_securities_basis.acquisition_fees_capitalized == true
       && b.jp_securities_basis.commodities.all(c, b.units.exists(u, u.symbol == c && u.scale == 0))
