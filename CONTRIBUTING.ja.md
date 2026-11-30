@@ -105,6 +105,29 @@ python3 .github/scripts/check-engine.py
 
 ガイドの手順は、現在の CLI コマンド体系を前提にしています。仕訳補完は `iris journal complete`、導出値の適用は `iris validate --apply`、レシピの保存は `--apply --out PATH` を使います。そのエンジンの `--help` で例を確認し、英語・日本語のガイドと、YAML 内の利用者向けの説明・メッセージを一緒に更新してください。ガイドに書く MCP のツール名と例も、これに合わせてください。仕訳補完は `complete_journal`、レシピは `list_recipes` / `run_recipe` を使います。後者は、ローカル MCP の単一帳簿・親フォルダーの両モードで共通です。レシピ ID は CLI と同じです。`params` にはレシピの入力だけを入れます。既定では結果を表示するだけで、保存するには `apply=true` と `out` を指定します。テストの `autocomplete` などの項目名は変わりません。
 
+## レシピの数値をレポートとして表示する
+
+`from` と `to`（文字列の日付）を受け取る figures のレシピは、レポートになります。`iris view` は帳簿のレポートの中にこれを並べ、利用者が選んだ期間で計算し、`filings/` に記録します。数値の名前と並びは、レシピのファイルに任意の `report:` ブロックを書いて、英語と日本語で指定します。
+
+```yaml
+report:
+  title: {en: Consumption tax figures (general taxation), ja: 消費税の計算（本則課税）}
+  sections:
+    - title: {en: Sales, ja: 売上}
+      figures:
+        - {key: sales_10, label: {en: Taxable sales at 10% (recorded), ja: 課税売上 10%（記帳額）}, kind: amount}
+        - key: basis.disposals           # map の数値の中は、ドットで区切ったパスで指す
+          label: {en: Each disposal, ja: 売却ごとの取得費}
+          kind: rows
+          columns:
+            - {key: source, label: {en: Entry, ja: 仕訳}, kind: journal}
+            - {key: basis, label: {en: Acquisition cost, ja: 取得費}, kind: amount}
+  inputs:
+    income_account: {setting: book.jp_rsu.income_account}   # 帳簿の設定から入れる
+```
+
+`kind` は、`amount`（帳簿の通貨の最小単位の金額）、`basis_points`、`number`、`date`、`text`、`journal`（帳簿内の仕訳のパス。その仕訳へのリンクになります）、`rows`（map の一覧。`columns` の列で表示します）です。`text` の数値や列には、値ごとの表示名を `values: {tax_included: {en: Tax included, ja: 税込経理}}` のように付けられます。コードの値を言葉で表示するためです（`'true'` と `'false'` は引用符で囲みます）。単位に小数桁がある数量は載せないでください。`number` は保存された整数をそのまま表示します。ブロックに書いていない数値も、名前のまま表示されます。このブロックは表示のためだけのもので、レシピが計算・記録する内容は変わりません。そのため追加に `fixes` は不要です。ブロックに書いた数値・パス・列が結果にないと、ゴールデンテストが失敗します。この検査には `report:` を読むエンジンが必要です。ブロックを追加するパッケージをマージする前に、そのエンジンを `.github/engine.txt` で指定してください。
+
 ## 変更するファイルを探す
 
 共通パッケージは `<id>/`、地域別のパッケージは `<region>/<id>/` に置きます。`<region>` には、[ISO 3166-1 alpha-2](https://www.iso.org/iso-3166-country-codes.html) の国・地域コードを大文字2文字で指定してください（例：`JP`、`US`、`GB`）。
@@ -121,7 +144,7 @@ python3 .github/scripts/check-engine.py
 | `rules/*.yaml` | 検証条件、満たすべき条件、各言語のメッセージ |
 | `derive/*.yaml` | 未入力項目の補完候補 |
 | `completions/*.yaml` | 仕訳補完の定義 |
-| `recipes/*.yaml` | 計算のパラメータ、手順、出力形式 |
+| `recipes/*.yaml` | 計算のパラメータ、手順、出力形式、任意のレポートの表示 |
 | `inventory/*.yaml` | 汎用の在庫再計算で使う方式、対象口座と保持する事実 |
 | `tasks.yaml` | タスクの ID、入力項目、操作、ガイドとテスト例の参照先 |
 | `guides/*.md` | 操作手順、対応範囲、利用者が判断すること |
