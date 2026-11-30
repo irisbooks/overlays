@@ -3,7 +3,7 @@ cases:
   - name: non-invoice transition 2026-09-30
     recipe:
       id: jp-tax-filing.shouhizei-general
-      params: {scope_confirmed: true, from: '2026-09-30', to: '2026-09-30'}
+      params: {from: '2026-09-30', to: '2026-09-30'}
     journals:
       - date: 2026-09-30
         status: posted
@@ -14,7 +14,7 @@ cases:
   - name: non-invoice transition 2026-10-01
     recipe:
       id: jp-tax-filing.shouhizei-general
-      params: {scope_confirmed: true, from: '2026-10-01', to: '2026-10-01'}
+      params: {from: '2026-10-01', to: '2026-10-01'}
     journals:
       - date: 2026-10-01
         status: posted
@@ -25,7 +25,7 @@ cases:
   - name: non-invoice transition 2028-09-30
     recipe:
       id: jp-tax-filing.shouhizei-general
-      params: {scope_confirmed: true, from: '2028-09-30', to: '2028-09-30'}
+      params: {from: '2028-09-30', to: '2028-09-30'}
     journals:
       - date: 2028-09-30
         status: posted
@@ -36,7 +36,7 @@ cases:
   - name: non-invoice transition 2028-10-01
     recipe:
       id: jp-tax-filing.shouhizei-general
-      params: {scope_confirmed: true, from: '2028-10-01', to: '2028-10-01'}
+      params: {from: '2028-10-01', to: '2028-10-01'}
     journals:
       - date: 2028-10-01
         status: posted
@@ -47,7 +47,7 @@ cases:
   - name: non-invoice transition 2030-09-30
     recipe:
       id: jp-tax-filing.shouhizei-general
-      params: {scope_confirmed: true, from: '2030-09-30', to: '2030-09-30'}
+      params: {from: '2030-09-30', to: '2030-09-30'}
     journals:
       - date: 2030-09-30
         status: posted
@@ -58,7 +58,7 @@ cases:
   - name: non-invoice transition 2030-10-01
     recipe:
       id: jp-tax-filing.shouhizei-general
-      params: {scope_confirmed: true, from: '2030-10-01', to: '2030-10-01'}
+      params: {from: '2030-10-01', to: '2030-10-01'}
     journals:
       - date: 2030-10-01
         status: posted
@@ -69,7 +69,7 @@ cases:
   - name: non-invoice transition 2031-09-30
     recipe:
       id: jp-tax-filing.shouhizei-general
-      params: {scope_confirmed: true, from: '2031-09-30', to: '2031-09-30'}
+      params: {from: '2031-09-30', to: '2031-09-30'}
     journals:
       - date: 2031-09-30
         status: posted
@@ -80,7 +80,7 @@ cases:
   - name: non-invoice transition 2031-10-01
     recipe:
       id: jp-tax-filing.shouhizei-general
-      params: {scope_confirmed: true, from: '2031-10-01', to: '2031-10-01'}
+      params: {from: '2031-10-01', to: '2031-10-01'}
     journals:
       - date: 2031-10-01
         status: posted

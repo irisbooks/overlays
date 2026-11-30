@@ -13,7 +13,6 @@
       }
     ],
     "jp_rsu": {
-      "scope_confirmed": true,
       "included_in_salary_statement": false,
       "japan_withholding": false,
       "tax_funding": "self-assessment",
@@ -145,7 +144,6 @@
       "recipe": {
         "id": "jp-rsu.salary",
         "params": {
-          "scope_confirmed": true,
           "income_account": "Income:RSU",
           "from": "2026-01-01",
           "to": "2026-12-31"
@@ -326,7 +324,6 @@
       "recipe": {
         "id": "jp-rsu.salary",
         "params": {
-          "scope_confirmed": true,
           "income_account": "Income:RSU",
           "from": "2026-01-01",
           "to": "2026-12-31"
@@ -513,7 +510,6 @@
       "recipe": {
         "id": "jp-rsu.salary",
         "params": {
-          "scope_confirmed": true,
           "income_account": "Income:RSU",
           "from": "2026-01-01",
           "to": "2026-12-31"
@@ -742,7 +738,6 @@
       "recipe": {
         "id": "jp-rsu.salary",
         "params": {
-          "scope_confirmed": true,
           "income_account": "Income:RSU",
           "from": "2026-01-01",
           "to": "2026-12-31"
@@ -790,7 +785,6 @@
       "recipe": {
         "id": "jp-rsu.salary",
         "params": {
-          "scope_confirmed": true,
           "income_account": "Income:RSU",
           "from": "2026-01-01",
           "to": "2026-12-31"
@@ -854,7 +848,6 @@
       "recipe": {
         "id": "jp-rsu.salary",
         "params": {
-          "scope_confirmed": true,
           "income_account": "Income:RSU",
           "from": "2026-01-01",
           "to": "2026-12-31"
@@ -931,7 +924,6 @@
           }
         ],
         "jp_rsu": {
-          "scope_confirmed": true,
           "included_in_salary_statement": false,
           "japan_withholding": false,
           "tax_funding": "self-assessment",
@@ -965,7 +957,6 @@
       "recipe": {
         "id": "jp-rsu.salary",
         "params": {
-          "scope_confirmed": true,
           "income_account": "Income:RSU",
           "from": "2027-01-01",
           "to": "2027-12-31"
@@ -1016,7 +1007,6 @@
       "recipe": {
         "id": "jp-rsu.salary",
         "params": {
-          "scope_confirmed": true,
           "income_account": "Income:RSU",
           "from": "2026-01-01",
           "to": "2026-12-31"

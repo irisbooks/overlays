@@ -6,7 +6,7 @@ book:
   fiscal_year: 2026
   fiscal_start_month: 1
   units: [{"symbol": "AMZN", "scale": 0}]
-  jp_rsu: {"scope_confirmed": true, "included_in_salary_statement": false, "japan_withholding": false, "tax_funding": "self-assessment", "income_account": "Income:RSU", "share_account": "Assets:AMZN", "share_unit": "AMZN"}
+  jp_rsu: {"included_in_salary_statement": false, "japan_withholding": false, "tax_funding": "self-assessment", "income_account": "Income:RSU", "share_account": "Assets:AMZN", "share_unit": "AMZN"}
 cases:
   - name: "vest without a tax sale"
     autocomplete:
@@ -195,35 +195,11 @@ cases:
           credit: 1500000
           jp_rsu: {"event_id": "amazon-2026-05", "grant_id": "grant-1", "payer": "Amazon.com Inc.", "recognition_date": "2026-05-01", "gross_jpy": 1500000, "valuation_source": "raw/vesting-2026-05.pdf"}
     expect: [{"rule": "rsu.valuation"}]
-  - name: "unconfirmed resident profile refuses"
-    book:
-      schema_version: 1
-      region: "JP"
-      currency: "JPY"
-      scale: 0
-      fiscal_year: 2026
-      fiscal_start_month: 1
-      units: [{"symbol": "AMZN", "scale": 0}]
-      jp_rsu: {"scope_confirmed": false, "included_in_salary_statement": false, "japan_withholding": false, "tax_funding": "self-assessment", "income_account": "Income:RSU", "share_account": "Assets:AMZN", "share_unit": "AMZN"}
-    journal:
-      schema_version: 1
-      date: "2026-05-01"
-      status: "posted"
-      lines:
-        - account: "Assets:AMZN"
-          debit: 1500000
-          quantity: 100
-          unit: "AMZN"
-          jp_rsu: {"event_id": "amazon-2026-05", "grant_id": "grant-1", "payer": "Amazon.com Inc.", "recognition_date": "2026-05-01", "gross_jpy": 1500000, "valuation_source": "raw/vesting-2026-05.pdf"}
-        - account: "Income:RSU"
-          credit: 1500000
-          jp_rsu: {"event_id": "amazon-2026-05", "grant_id": "grant-1", "payer": "Amazon.com Inc.", "recognition_date": "2026-05-01", "gross_jpy": 1500000, "valuation_source": "raw/vesting-2026-05.pdf"}
-    expect: [{"rule": "rsu.scope"}]
   - name: "no additional vesting"
     journals: []
     recipe:
       id: "jp-rsu.salary"
-      params: {"scope_confirmed": true, "income_account": "Income:RSU", "from": "2026-01-01", "to": "2026-12-31"}
+      params: {"income_account": "Income:RSU", "from": "2026-01-01", "to": "2026-12-31"}
     figures: {"additional_salary_receipts": 0, "japan_withholding": 0, "income_category": "salary"}
   - name: "annual gross salary from posted vesting"
     journals:
@@ -241,7 +217,7 @@ cases:
             jp_rsu: {"event_id": "amazon-2026-05", "grant_id": "grant-1", "payer": "Amazon.com Inc.", "recognition_date": "2026-05-01", "gross_jpy": 1500000, "valuation_source": "raw/vesting-2026-05.pdf"}
     recipe:
       id: "jp-rsu.salary"
-      params: {"scope_confirmed": true, "income_account": "Income:RSU", "from": "2026-01-01", "to": "2026-12-31"}
+      params: {"income_account": "Income:RSU", "from": "2026-01-01", "to": "2026-12-31"}
     figures: {"additional_salary_receipts": 1500000, "japan_withholding": 0, "included_in_salary_statement": false, "income_category": "salary"}
   - name: "two independent vesting events"
     journals:
@@ -271,7 +247,7 @@ cases:
             jp_rsu: {"event_id": "vest-2", "grant_id": "grant-1", "payer": "Amazon.com Inc.", "recognition_date": "2026-09-01", "gross_jpy": 300000, "valuation_source": "raw/vesting-2026-05.pdf"}
     recipe:
       id: "jp-rsu.salary"
-      params: {"scope_confirmed": true, "income_account": "Income:RSU", "from": "2026-01-01", "to": "2026-12-31"}
+      params: {"income_account": "Income:RSU", "from": "2026-01-01", "to": "2026-12-31"}
     figures: {"additional_salary_receipts": 1800000}
   - name: "draft vesting is excluded"
     journals:
@@ -289,7 +265,7 @@ cases:
             jp_rsu: {"event_id": "amazon-2026-05", "grant_id": "grant-1", "payer": "Amazon.com Inc.", "recognition_date": "2026-05-01", "gross_jpy": 1500000, "valuation_source": "raw/vesting-2026-05.pdf"}
     recipe:
       id: "jp-rsu.salary"
-      params: {"scope_confirmed": true, "income_account": "Income:RSU", "from": "2026-01-01", "to": "2026-12-31"}
+      params: {"income_account": "Income:RSU", "from": "2026-01-01", "to": "2026-12-31"}
     figures: {"additional_salary_receipts": 0}
   - name: "calendar boundaries include both end dates"
     journals:
@@ -343,7 +319,7 @@ cases:
             jp_rsu: {"event_id": "next", "grant_id": "grant-1", "payer": "Amazon.com Inc.", "recognition_date": "2027-01-01", "gross_jpy": 40, "valuation_source": "raw/vesting-2026-05.pdf"}
     recipe:
       id: "jp-rsu.salary"
-      params: {"scope_confirmed": true, "income_account": "Income:RSU", "from": "2026-01-01", "to": "2026-12-31"}
+      params: {"income_account": "Income:RSU", "from": "2026-01-01", "to": "2026-12-31"}
     figures: {"additional_salary_receipts": 30}
   - name: "duplicate event is refused"
     journals:
@@ -373,7 +349,7 @@ cases:
             jp_rsu: {"event_id": "amazon-2026-05", "grant_id": "grant-1", "payer": "Amazon.com Inc.", "recognition_date": "2026-05-01", "gross_jpy": 1500000, "valuation_source": "raw/vesting-2026-05.pdf"}
     recipe:
       id: "jp-rsu.salary"
-      params: {"scope_confirmed": true, "income_account": "Income:RSU", "from": "2026-01-01", "to": "2026-12-31"}
+      params: {"income_account": "Income:RSU", "from": "2026-01-01", "to": "2026-12-31"}
     error: "RSU scope, period or vesting evidence"
   - name: "salary without evidence refuses"
     journals:
@@ -390,7 +366,7 @@ cases:
             credit: 1500000
     recipe:
       id: "jp-rsu.salary"
-      params: {"scope_confirmed": true, "income_account": "Income:RSU", "from": "2026-01-01", "to": "2026-12-31"}
+      params: {"income_account": "Income:RSU", "from": "2026-01-01", "to": "2026-12-31"}
     error: "RSU scope, period or vesting evidence"
   - name: "unmatched stock amount refuses"
     journals:
@@ -408,7 +384,7 @@ cases:
             jp_rsu: {"event_id": "amazon-2026-05", "grant_id": "grant-1", "payer": "Amazon.com Inc.", "recognition_date": "2026-05-01", "gross_jpy": 1500000, "valuation_source": "raw/vesting-2026-05.pdf"}
     recipe:
       id: "jp-rsu.salary"
-      params: {"scope_confirmed": true, "income_account": "Income:RSU", "from": "2026-01-01", "to": "2026-12-31"}
+      params: {"income_account": "Income:RSU", "from": "2026-01-01", "to": "2026-12-31"}
     error: "double-entry imbalance"
   - name: "unmatched event refuses"
     journals:
@@ -426,7 +402,7 @@ cases:
             jp_rsu: {"event_id": "amazon-2026-05", "grant_id": "grant-1", "payer": "Amazon.com Inc.", "recognition_date": "2026-05-01", "gross_jpy": 1500000, "valuation_source": "raw/vesting-2026-05.pdf"}
     recipe:
       id: "jp-rsu.salary"
-      params: {"scope_confirmed": true, "income_account": "Income:RSU", "from": "2026-01-01", "to": "2026-12-31"}
+      params: {"income_account": "Income:RSU", "from": "2026-01-01", "to": "2026-12-31"}
     error: "RSU scope, period or vesting evidence"
   - name: "declared valuation differs from postings refuses"
     journals:
@@ -444,7 +420,7 @@ cases:
             jp_rsu: {"event_id": "amazon-2026-05", "grant_id": "grant-1", "payer": "Amazon.com Inc.", "recognition_date": "2026-05-01", "gross_jpy": 1500000, "valuation_source": "raw/vesting-2026-05.pdf"}
     recipe:
       id: "jp-rsu.salary"
-      params: {"scope_confirmed": true, "income_account": "Income:RSU", "from": "2026-01-01", "to": "2026-12-31"}
+      params: {"income_account": "Income:RSU", "from": "2026-01-01", "to": "2026-12-31"}
     error: "RSU scope, period or vesting evidence"
   - name: "salary reversal requires separate treatment"
     journals:
@@ -462,7 +438,7 @@ cases:
             debit: 1500000
     recipe:
       id: "jp-rsu.salary"
-      params: {"scope_confirmed": true, "income_account": "Income:RSU", "from": "2026-01-01", "to": "2026-12-31"}
+      params: {"income_account": "Income:RSU", "from": "2026-01-01", "to": "2026-12-31"}
     error: "double-entry imbalance"
   - name: "partial calendar period refuses"
     journals:
@@ -480,7 +456,7 @@ cases:
             jp_rsu: {"event_id": "amazon-2026-05", "grant_id": "grant-1", "payer": "Amazon.com Inc.", "recognition_date": "2026-05-01", "gross_jpy": 1500000, "valuation_source": "raw/vesting-2026-05.pdf"}
     recipe:
       id: "jp-rsu.salary"
-      params: {"scope_confirmed": true, "income_account": "Income:RSU", "from": "2026-05-01", "to": "2026-12-31"}
+      params: {"income_account": "Income:RSU", "from": "2026-05-01", "to": "2026-12-31"}
     error: "RSU scope, period or vesting evidence"
   - name: "cross-year calendar period refuses"
     journals:
@@ -498,7 +474,7 @@ cases:
             jp_rsu: {"event_id": "amazon-2026-05", "grant_id": "grant-1", "payer": "Amazon.com Inc.", "recognition_date": "2026-05-01", "gross_jpy": 1500000, "valuation_source": "raw/vesting-2026-05.pdf"}
     recipe:
       id: "jp-rsu.salary"
-      params: {"scope_confirmed": true, "income_account": "Income:RSU", "from": "2026-01-01", "to": "2027-12-31"}
+      params: {"income_account": "Income:RSU", "from": "2026-01-01", "to": "2027-12-31"}
     error: "RSU scope, period or vesting evidence"
   - name: "a different salary account cannot silently return zero"
     journals:
@@ -516,26 +492,8 @@ cases:
             jp_rsu: {"event_id": "amazon-2026-05", "grant_id": "grant-1", "payer": "Amazon.com Inc.", "recognition_date": "2026-05-01", "gross_jpy": 1500000, "valuation_source": "raw/vesting-2026-05.pdf"}
     recipe:
       id: "jp-rsu.salary"
-      params: {"scope_confirmed": true, "income_account": "Income:Salary", "from": "2026-01-01", "to": "2026-12-31"}
+      params: {"income_account": "Income:Salary", "from": "2026-01-01", "to": "2026-12-31"}
     error: "RSU scope, period or vesting evidence"
-  - name: "unconfirmed recipe scope refuses"
-    journals:
-      - schema_version: 1
-        date: "2026-05-01"
-        status: "posted"
-        lines:
-          - account: "Assets:AMZN"
-            debit: 1500000
-            quantity: 100
-            unit: "AMZN"
-            jp_rsu: {"event_id": "amazon-2026-05", "grant_id": "grant-1", "payer": "Amazon.com Inc.", "recognition_date": "2026-05-01", "gross_jpy": 1500000, "valuation_source": "raw/vesting-2026-05.pdf"}
-          - account: "Income:RSU"
-            credit: 1500000
-            jp_rsu: {"event_id": "amazon-2026-05", "grant_id": "grant-1", "payer": "Amazon.com Inc.", "recognition_date": "2026-05-01", "gross_jpy": 1500000, "valuation_source": "raw/vesting-2026-05.pdf"}
-    recipe:
-      id: "jp-rsu.salary"
-      params: {"scope_confirmed": false, "income_account": "Income:RSU", "from": "2026-01-01", "to": "2026-12-31"}
-    error: "must be one of"
   - name: "withholding profile requires separate treatment"
     journals:
       - schema_version: 1
@@ -552,7 +510,7 @@ cases:
             jp_rsu: {"event_id": "amazon-2026-05", "grant_id": "grant-1", "payer": "Amazon.com Inc.", "recognition_date": "2026-05-01", "gross_jpy": 1500000, "valuation_source": "raw/vesting-2026-05.pdf"}
     recipe:
       id: "jp-rsu.salary"
-      params: {"scope_confirmed": true, "income_account": "Income:RSU", "from": "2026-01-01", "to": "2026-12-31"}
+      params: {"income_account": "Income:RSU", "from": "2026-01-01", "to": "2026-12-31"}
     book:
       schema_version: 1
       region: "JP"
@@ -561,7 +519,7 @@ cases:
       fiscal_year: 2026
       fiscal_start_month: 1
       units: [{"symbol": "AMZN", "scale": 0}]
-      jp_rsu: {"scope_confirmed": true, "included_in_salary_statement": false, "japan_withholding": true, "tax_funding": "self-assessment", "income_account": "Income:RSU", "share_account": "Assets:AMZN", "share_unit": "AMZN"}
+      jp_rsu: {"included_in_salary_statement": false, "japan_withholding": true, "tax_funding": "self-assessment", "income_account": "Income:RSU", "share_account": "Assets:AMZN", "share_unit": "AMZN"}
     error: "RSU scope, period or vesting evidence"
   - name: "ordinary balancing remains available with RSU scope True"
     book:
@@ -572,7 +530,7 @@ cases:
       fiscal_year: 2026
       fiscal_start_month: 1
       units: [{"symbol": "AMZN", "scale": 0}]
-      jp_rsu: {"scope_confirmed": true, "included_in_salary_statement": false, "japan_withholding": false, "tax_funding": "self-assessment", "income_account": "Income:RSU", "share_account": "Assets:AMZN", "share_unit": "AMZN"}
+      jp_rsu: {"included_in_salary_statement": false, "japan_withholding": false, "tax_funding": "self-assessment", "income_account": "Income:RSU", "share_account": "Assets:AMZN", "share_unit": "AMZN"}
     autocomplete:
       chart: {"accounts": [{"path": "Expenses:Software", "type": "expense"}, {"path": "Assets:JPY", "type": "asset"}]}
       journal:
@@ -598,7 +556,7 @@ cases:
       fiscal_year: 2026
       fiscal_start_month: 1
       units: [{"symbol": "AMZN", "scale": 0}]
-      jp_rsu: {"scope_confirmed": false, "included_in_salary_statement": false, "japan_withholding": false, "tax_funding": "self-assessment", "income_account": "Income:RSU", "share_account": "Assets:AMZN", "share_unit": "AMZN"}
+      jp_rsu: {"included_in_salary_statement": false, "japan_withholding": true, "tax_funding": "self-assessment", "income_account": "Income:RSU", "share_account": "Assets:AMZN", "share_unit": "AMZN"}
     autocomplete:
       chart: {"accounts": [{"path": "Expenses:Software", "type": "expense"}, {"path": "Assets:JPY", "type": "asset"}]}
       journal:

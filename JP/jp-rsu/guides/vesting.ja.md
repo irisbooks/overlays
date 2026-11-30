@@ -25,7 +25,6 @@
 ```yaml
 units: [{symbol: AMZN, scale: 0}]
 jp_rsu:
-  scope_confirmed: true
   included_in_salary_statement: false
   japan_withholding: false
   tax_funding: self-assessment
@@ -41,7 +40,7 @@ jp_rsu:
 原資料で、認識日、ドル建ての株価、円／ドルの為替レートを確認します。小数は浮動小数点で渡さず、整数の係数と小数桁数（scale）で指定してください。例えば100.25ドルは係数`10025`・scale `2`、1ドル150.1250円は係数`1501250`・scale `4`です。
 
 ```sh
-iris overlay recipe jp-rsu.vesting-value --set scope_confirmed=true \
+iris overlay recipe jp-rsu.vesting-value \
   --set quantity=100 --set price_coefficient=10025 --set price_scale=2 \
   --set fx_coefficient=1501250 --set fx_scale=4 --set rounding=truncate
 ```
@@ -111,10 +110,10 @@ lines:
 
 ## 暦年の追加給与収入を集計する
 
-`jp-rsu.salary`には、`scope_confirmed=true`、設定済みの`income_account`、同じ暦年の年初と年末を指定します。
+`jp-rsu.salary`には、設定済みの`income_account`と、同じ暦年の年初と年末を指定します。
 
 ```sh
-iris overlay recipe jp-rsu.salary --set scope_confirmed=true \
+iris overlay recipe jp-rsu.salary \
   --set income_account=Income:RSU --set from=2026-01-01 --set to=2026-12-31
 ```
 

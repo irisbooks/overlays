@@ -40,7 +40,7 @@ def main():
                 gross = rounded.numerator // rounded.denominator
                 case = {"name": f"rational oracle scales {price_scale}/{fx_scale}, {rounding}",
                         "recipe": {"id": "jp-rsu.vesting-value", "params": {
-                            "scope_confirmed": True, "quantity": quantity,
+                            "quantity": quantity,
                             "price_coefficient": price, "price_scale": price_scale,
                             "fx_coefficient": fx, "fx_scale": fx_scale, "rounding": rounding}}}
                 if gross > 0:
@@ -52,7 +52,7 @@ def main():
     book = {"schema_version": 1, "region": "JP", "currency": "JPY", "scale": 0,
             "fiscal_year": 2026, "fiscal_start_month": 1,
             "units": [{"symbol": "AMZN", "scale": 0}],
-            "jp_rsu": {"scope_confirmed": True, "included_in_salary_statement": False,
+            "jp_rsu": {"included_in_salary_statement": False,
                        "japan_withholding": False, "tax_funding": "self-assessment",
                        "income_account": "Income:RSU", "share_account": "Assets:AMZN", "share_unit": "AMZN"}}
     with tempfile.TemporaryDirectory(prefix="iris-rsu-oracle-") as temporary:

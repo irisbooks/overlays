@@ -7,9 +7,8 @@ revised rates, including the transition to the revised rate.
 
 ## Before use
 
-Confirm method eligibility, the published rate table and full twelve-month
-service years before setting `full_year_confirmed: true`. Partial first years
-are unsupported. Previewing does not change an asset; saving requires an explicit
+Check method eligibility, the published rate table and that every service year
+is a full twelve months: partial first years are unsupported. Previewing does not change an asset; saving requires an explicit
 write. The calculation does not generate depreciation journals.
 
 See [availability and engine requirements](../../README.md#choose-a-package) and
@@ -28,4 +27,3 @@ Read the [workflow guide](guides/schedule.md) for inputs, commands and coverage.
 The [task definition](tasks.yaml) links these executable examples:
 
 - [Numerical schedule examples](tests/recipes.yaml)
-- [Full-year confirmation examples](tests/coverage.yaml)

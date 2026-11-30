@@ -4,20 +4,6 @@ fields:
     description:
       en: Confirm ordinary USD cash, complete own-account scope, moving-average methodology and separate FX gain/settlement/fee accounts.
       ja: 通常の米ドル現預金であること、本人名義の対象口座をすべて含むこと、移動平均法で計算することを確認し、為替差損益・決済・手数料の科目を指定します。
-  book.jp_foreign_currency.scope_confirmed:
-    type: bool
-    when: has(book.jp_foreign_currency) && type(book.jp_foreign_currency) == map
-    required: true
-    description:
-      en: Confirmed that this is ordinary USD cash in the owner's own name and that every such account is included. Securities and margin FX are out of scope.
-      ja: 本人名義の通常の米ドル現預金であり、該当する口座をすべて含めたことを確認しました。株式や証拠金FXは対象外です。
-  book.jp_foreign_currency.method_confirmed:
-    type: bool
-    when: has(book.jp_foreign_currency) && type(book.jp_foreign_currency) == map
-    required: true
-    description:
-      en: Confirmed that the moving-average method applies to these holdings.
-      ja: この米ドルに移動平均法を使えることを確認しました。
   book.jp_foreign_currency.method:
     type: string
     when: has(book.jp_foreign_currency) && type(book.jp_foreign_currency) == map

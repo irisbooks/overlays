@@ -2,7 +2,7 @@
 
 [English](filing.md) | **日本語**
 
-このレシピは、消費税の計算補助資料を作ります。以下の対応範囲を読み、集計対象の税区分付き仕訳を証憑と照合してから `scope_confirmed: true` を指定してください。省略または `false` はエラーになります。この設定は利用者の判断を記録するもので、適用要件を自動確認するものではありません。申告書の作成・提出と会計ビューの承認は、別途行います。
+このレシピは、消費税の計算補助資料を作ります。数値を使う前に、以下の対応範囲を読み、集計対象の税区分付き仕訳を証憑と照合してください。レシピは適用要件を確認できません。申告書の作成・提出と会計ビューの承認は、別途行います。
 
 ## 計算前に対応範囲を確認する
 
@@ -29,14 +29,14 @@
 次は、確認済みの課税期間が2026年1月1日から12月31日までの場合に、帳簿フォルダーで本則課税の計算結果を表示する例です。
 
 ```sh
-iris overlay recipe jp-tax-filing.shouhizei-general --set scope_confirmed=true --set from=2026-01-01 --set to=2026-12-31
+iris overlay recipe jp-tax-filing.shouhizei-general --set from=2026-01-01 --set to=2026-12-31
 ```
 
-簡易課税では `jp-tax-filing.shouhizei-simplified` を使い、同じ期間・確認のパラメータに加え、適用できることを確認した `--set deemed_pct='{"1":90,"2":80,"3":70,"4":60,"5":50,"6":40}'` を指定します。実際の課税期間と入力値に置き換えてください。どちらも呼び出したときだけ計算します。
+簡易課税では `jp-tax-filing.shouhizei-simplified` を使い、同じ期間に加え、適用できることを確認した `--set deemed_pct='{"1":90,"2":80,"3":70,"4":60,"5":50,"6":40}'` を指定します。実際の課税期間と入力値に置き換えてください。どちらも呼び出したときだけ計算します。
 
 結果の表示だけではファイルを作成しません。確認した集計値を保存する場合は、同じコマンドに `--apply --out filings/consumption-tax-2026.md` を追加し、帳簿内の保存先を指定します。計算補助資料と、パッケージのバージョン、レシピ、入力値を記録します。保存後は `iris validate` で計算を再検証してください。
 
-ローカル MCP では、単一帳簿・親フォルダーのどちらのモードでも、`list_recipes` で CLI と同じレシピ ID と入力形式を確認し、`run_recipe(recipe=返されたID, params={...})` で結果を表示します。ID は `jp-tax-filing.shouhizei-general` と `jp-tax-filing.shouhizei-simplified` です。確認した計算補助資料を保存する場合は、`params` の外に `apply=true, out="filings/consumption-tax-2026.md"` を追加します。`out` だけでは保存しません。親フォルダーのモードでは、両方の呼び出しに `book` も必要です。[計算例](../tests/filings.yaml)、[確認項目のテスト](../tests/coverage.yaml)、[経過措置の期間別テスト](../tests/transitions.yaml)も参照できます。
+ローカル MCP では、単一帳簿・親フォルダーのどちらのモードでも、`list_recipes` で CLI と同じレシピ ID と入力形式を確認し、`run_recipe(recipe=返されたID, params={...})` で結果を表示します。ID は `jp-tax-filing.shouhizei-general` と `jp-tax-filing.shouhizei-simplified` です。確認した計算補助資料を保存する場合は、`params` の外に `apply=true, out="filings/consumption-tax-2026.md"` を追加します。`out` だけでは保存しません。親フォルダーのモードでは、両方の呼び出しに `book` も必要です。[計算例](../tests/filings.yaml)と[経過措置の期間別テスト](../tests/transitions.yaml)も参照できます。
 
 ## 根拠資料
 

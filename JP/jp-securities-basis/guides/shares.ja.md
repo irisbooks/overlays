@@ -12,7 +12,6 @@
 
 ```yaml
 jp_securities_basis:
-  scope_confirmed: true
   account_regime: ordinary-listed-shares
   acquisition_fees_capitalized: true
   accounts: ['Assets:AMZN']
@@ -28,7 +27,7 @@ jp_securities_basis:
 
 株式の貸方金額を未入力にして`iris journal complete`を実行すると、帳簿価額と損益を補完します。損益が出ない口座間の移動では、金額が空の損益明細を置かないでください。
 
-税務上の取得費は、レシピ`jp-securities-basis.basis`で別に計算します。引数は`scope_confirmed: true`、`from`、`to`です。結果には、売却代金、取得費、手数料、譲渡損益、残存取得費が含まれます。確認した結果は`filings/`に保存できます。コマンドの構文は`iris overlay recipe jp-securities-basis.basis --help`で確認してください。
+税務上の取得費は、レシピ`jp-securities-basis.basis`で別に計算します。引数は`from`と`to`です。結果には、売却代金、取得費、手数料、譲渡損益、残存取得費が含まれます。確認した結果は`filings/`に保存できます。コマンドの構文は`iris overlay recipe jp-securities-basis.basis --help`で確認してください。
 
 結果の項目は次のとおりです。
 

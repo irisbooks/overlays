@@ -23,12 +23,11 @@ description:
     sales and purchases by rate (recorded amounts and tax), export, exempt and
     out-of-scope totals, taxable sales ratio, deductible input tax with dated
     non-invoice transitions, and the reference balance rounded down to JPY 100.
-    Read jp-tax-filing.filing for coverage before confirming scope. Preview
+    Read jp-tax-filing.filing for what it covers. Preview
     returns a calculation aid, not a completed return. Save with provenance under
     filings/ only with CLI --apply --out PATH or MCP run_recipe with apply=true and out=PATH.
   ja: "本則課税の消費税計算を補助します。税率別の売上・仕入（記帳額と税額）、免税・非課税・不課税の合計、課税売上割合、仕入日別の経過措置を含む仕入税額控除と、差引税額の参考額（100円未満切捨て）を計算します。jp-tax-filing.filing で対応範囲を確認してください。出力は計算補助資料であり、完成した申告書ではありません。CLI で --apply --out PATH を指定するか、MCP の run_recipe に apply=true と out=保存先を指定した場合だけ、filings/ に計算条件とともに記録します。"
 params:
-  - {name: scope_confirmed, type: bool, enum: [true], doc: "Confirm the exact calculation coverage and exclusions in jp-tax-filing.filing before invoking; these figures are not a completed return."}
   - {name: from, type: string, doc: "Period start, YYYY-MM-DD (課税期間: calendar year for individuals, the fiscal year for a 法人)"}
   - {name: to, type: string, doc: "Period end, YYYY-MM-DD"}
 let:

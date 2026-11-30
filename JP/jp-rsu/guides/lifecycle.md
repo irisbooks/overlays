@@ -65,11 +65,11 @@ statements.
 ## Prepare the figures
 
 ```sh
-iris overlay recipe jp-rsu.salary --set scope_confirmed=true \
+iris overlay recipe jp-rsu.salary \
   --set income_account=Income:RSU --set from=2026-01-01 --set to=2026-12-31
-iris overlay recipe jp-securities-basis.basis --set scope_confirmed=true \
+iris overlay recipe jp-securities-basis.basis \
   --set from=2026-01-01 --set to=2026-12-31
-iris overlay recipe jp-foreign-currency.realized --set scope_confirmed=true \
+iris overlay recipe jp-foreign-currency.realized \
   --set from=2026-01-01 --set to=2026-12-31
 ```
 

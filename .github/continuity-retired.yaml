@@ -1,0 +1,22 @@
+# Earlier golden cases a release retires, keyed by that release's pin.
+#
+# check-continuity.py runs the last release's cases against a new release,
+# with the inputs the new release no longer reads dropped from them. A case
+# that tested such an input itself (it expected a refusal when the input was
+# missing or false) can no longer hold, and is named here. Every other case
+# must still hold. A name that the last release doesn't have, or that still
+# passes, is an error.
+#
+# 2026-11-30: the true-only attestation flags were removed (scope_confirmed,
+# full_year_confirmed, method_confirmed). They could only ever be true, so a
+# recorded result carried nothing by them, and nothing local enforced them; the
+# packages' data guards still refuse what they don't support.
+jp-tax-filing@2026.11.3:
+  - scope confirmation required
+  - unconfirmed scope refused
+jp-declining-balance@2026.11.2:
+  - full year confirmation required
+jp-rsu@2026.11.6:
+  - unconfirmed valuation scope
+  - unconfirmed resident profile refuses
+  - unconfirmed recipe scope refuses
