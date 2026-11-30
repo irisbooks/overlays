@@ -57,7 +57,7 @@ If a package needs a new core primitive, release that engine capability first
 with the existing compatible catalog. After publication, update the engine pin
 and add the package change. The core release must not wait for the dependent
 unpublished package. Merge and tag package source only after this published-engine
-gate passes; vendor the tag into the application afterwards. The final application
+gate passes; the application releases the tag afterwards. The final application
 candidate may repeat tests with its new engine as an additional compatibility
 check, but cannot replace the published-engine baseline.
 
@@ -293,8 +293,8 @@ Bring the tests, update both language guides and check the version.
 A maintainer reviews every PR; see [CODEOWNERS](.github/CODEOWNERS). Merging releases
 each new version. Once every check passes on `main`, CI tags it `<id>@<version>`
 ([`tag-new-versions.sh`](.github/scripts/tag-new-versions.sh)). The maintainer's
-release pipeline then vendors the tag into the application, builds the signed bundle
-and publishes it with the package index once the maintainer approves signing. A
+release pipeline then builds the signed bundle from the tag and publishes it with the
+package index once the maintainer approves signing. A
 package that works with the published engine it was qualified on needs no engine
 release: Iris already installed can download it. Keep a PR whose behavior needs an
 unreleased engine unmerged until that engine is published and pinned. An Iris release

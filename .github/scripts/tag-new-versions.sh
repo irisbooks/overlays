@@ -2,8 +2,8 @@
 # tag-new-versions.sh — tag each package version this commit declares that has
 # no release tag yet, as <id>@<version>: what check-versions.sh reports as a
 # new version or not released yet. CI runs it on main after every check passed,
-# so merging a version bump releases it; the application then vendors the tag
-# and publishes its signed bundle once its owner approves signing.
+# so merging a version bump releases it; the application then builds the
+# signed bundle from the tag and publishes it once its owner approves signing.
 # An existing tag is never moved: a released version never changes.
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
