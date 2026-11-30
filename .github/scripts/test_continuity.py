@@ -18,6 +18,17 @@ SUITE = '''cases:
 '''
 
 
+FINDINGS_SUITE = '''cases:
+  - name: a tax block needs a category
+    expect:
+      - rule: tax.category-required
+        en: "lines[0].tax: category is required when a tax block is present"
+        ja: "lines[0].tax: tax ブロックがある場合 category は必須です"
+  - name: a classified line passes
+    expect: []
+'''
+
+
 def fake_iris(failing):
     """Pass every case except the named ones; record what the run saw."""
     seen = {}
@@ -70,6 +81,17 @@ class Continuity(unittest.TestCase):
         self.assertEqual(errors, [])
         self.assertIn('no new release', notes[0])
         self.assertEqual(seen, {})
+
+    def test_earlier_findings_keep_their_rule_but_not_their_wording(self):
+        self.release('2026.10.3', FINDINGS_SUITE)
+        self.manifest('2026.11.1')
+        notes, errors, seen = self.check()
+        self.assertEqual(errors, [])
+        previous = seen['previous-release.lifecycle.yaml']
+        self.assertIn('rule: tax.category-required', previous)
+        self.assertNotIn('category is required', previous)
+        self.assertNotIn('必須', previous)
+        self.assertIn('expect: []', previous, 'a case expecting no finding still expects none')
 
     def test_new_release_runs_previous_suites_with_its_own_version(self):
         self.manifest('2026.11.1')

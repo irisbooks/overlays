@@ -14,6 +14,10 @@ is dropped from those suites before they run: the earlier results must still
 follow without it. A case that tested the removed input itself is retired by
 naming it in .github/continuity-retired.yaml under the candidate's pin.
 
+A finding's wording isn't a result: no Book records it. The earlier suites'
+expected findings keep their rule and lose their en/ja text, so a release may
+reword a message while every rule must still fire exactly where it did.
+
 Needs the release tags (check out with fetch-depth: 0), PyYAML and the
 verified published iris on PATH (see fetch-iris.sh).
 """
@@ -129,6 +133,24 @@ def without_removed(body, params, paths):
     return yaml.safe_dump(suite, allow_unicode=True, sort_keys=False) if changed else body
 
 
+def without_wording(body):
+    """A suite whose expected findings name their rule but not its wording."""
+    if "rule:" not in body:
+        return body
+    import yaml
+    suite = yaml.safe_load(body) or {}
+    changed = False
+    for case in suite.get("cases") or []:
+        expected = case.get("expect") if isinstance(case, dict) else None
+        for finding in expected if isinstance(expected, list) else []:
+            if isinstance(finding, dict) and "rule" in finding:
+                for language in ("en", "ja"):
+                    if language in finding:
+                        del finding[language]
+                        changed = True
+    return yaml.safe_dump(suite, allow_unicode=True, sort_keys=False) if changed else body
+
+
 def retired_cases(pin, root=ROOT):
     """Earlier cases the release <pin> retires: they tested an input it removed."""
     import yaml
@@ -175,6 +197,7 @@ def check(package_dir, run=run_iris, root=ROOT):
             body = body.replace(f"{package}@{last}", f"{package}@{version}")
             if params or paths:
                 body = without_removed(body, params, paths)
+            body = without_wording(body)
             (candidate / "tests" / (PREFIX + name)).write_text(body)
         results = [r for r in run(candidate) if r["suite"].startswith(PREFIX)]
     declared = declared_cases(text, last)

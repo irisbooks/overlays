@@ -31,7 +31,7 @@ cases:
     expect:
       - rule: tax.category-required
         en: "lines[0].tax: category is required when a tax block is present"
-        ja: "lines[0].tax: tax ブロックがある場合 category は必須です"
+        ja: "lines[0].tax: tax ブロックには category が必要です"
     propose:
       - {id: tax.category-default, line: 0, field: tax.category, value: out_of_scope}
 
