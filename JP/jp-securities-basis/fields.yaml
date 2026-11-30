@@ -34,14 +34,14 @@ fields:
     required: true
     description:
       en: The shares calculated, each declared as a whole-share unit (scale 0).
-      ja: 計算の対象とする銘柄です。それぞれ1株単位（scale 0）の単位として定義します。
+      ja: 計算の対象とする銘柄です。それぞれ1株単位（scale 0）で定義します。
   book.jp_securities_basis.settlement_accounts:
     type: accounts
     when: has(book.jp_securities_basis) && type(book.jp_securities_basis) == map
     required: true
     description:
       en: Accounts on the other side when shares are sold, such as the account that receives the proceeds.
-      ja: 株式を売却したときの相手科目です。売却代金を受け取る預金などの科目です。
+      ja: 株式を売却したときの相手科目です。売却代金を受け取る預金の科目などを指定します。
   book.jp_securities_basis.fee_accounts:
     type: accounts
     account_types: [expense]

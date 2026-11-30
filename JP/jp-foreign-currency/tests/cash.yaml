@@ -5,7 +5,7 @@ book:
   scale: 0
   fiscal_year: 2026
   fiscal_start_month: 1
-  jp_foreign_currency: {method: moving-average, account_regime: ordinary-cash, currencies: [USD], accounts: ['Assets:USD'], settlement_accounts: ['Assets:JPY', 'Assets:AMZN', 'Income:Shares'], fee_accounts: ['Expenses:FXFees'], gain_account: 'Income:FX'}
+  jp_foreign_currency: {method: moving-average, account_regime: ordinary-cash, currencies: [USD], accounts: ['Assets:USD'], settlement_accounts: ['Assets:JPY', 'Assets:EXMP', 'Income:Shares'], fee_accounts: ['Expenses:FXFees'], gain_account: 'Income:FX'}
 cases:
   - name: sale proceeds later converted to yen
     journals:
@@ -14,7 +14,7 @@ cases:
         status: posted
         lines:
           - {account: 'Assets:USD', debit: 696000, quantity: 4800, unit: USD}
-          - {account: 'Assets:AMZN', credit: 600000}
+          - {account: 'Assets:EXMP', credit: 600000}
           - {account: 'Income:Shares', credit: 96000}
       - schema_version: 1
         date: 2026-07-01

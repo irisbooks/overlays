@@ -39,7 +39,7 @@ report:
             - {key: date, label: {en: Date, ja: 日付}, kind: date}
             - {key: source, label: {en: Entry, ja: 仕訳}, kind: journal}
             - {key: basis, label: {en: Acquisition cost, ja: 取得費}, kind: amount}
-            - {key: recorded_cost, label: {en: Recorded cost, ja: 記帳した原価}, kind: amount}
+            - {key: recorded_cost, label: {en: Recorded cost, ja: 記録した原価}, kind: amount}
     - title: {en: Remaining shares, ja: 残っている株式}
       figures:
         - {key: remaining_allocation_cost, label: {en: Remaining allocated cost (tax basis), ja: 残存する配分取得費（税務上の取得費）}, kind: amount}

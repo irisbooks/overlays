@@ -51,10 +51,10 @@ def main():
                 cases.append(case)
     book = {"schema_version": 1, "region": "JP", "currency": "JPY", "scale": 0,
             "fiscal_year": 2026, "fiscal_start_month": 1,
-            "units": [{"symbol": "AMZN", "scale": 0}],
+            "units": [{"symbol": "EXMP", "scale": 0}],
             "jp_rsu": {"included_in_salary_statement": False,
                        "japan_withholding": False, "tax_funding": "self-assessment",
-                       "income_account": "Income:RSU", "share_account": "Assets:AMZN", "share_unit": "AMZN"}}
+                       "income_account": "Income:RSU", "share_account": "Assets:EXMP", "share_unit": "EXMP"}}
     with tempfile.TemporaryDirectory(prefix="iris-rsu-oracle-") as temporary:
         directory = Path(temporary)
         package = directory / "jp-rsu"

@@ -21,8 +21,8 @@ are examples.
 jp_securities_basis:
   account_regime: ordinary-listed-shares
   acquisition_fees_capitalized: true
-  accounts: ['Assets:AMZN']
-  commodities: [AMZN]
+  accounts: ['Assets:EXMP']
+  commodities: [EXMP]
   settlement_accounts: ['Assets:JPY']
   fee_accounts: ['Expenses:ShareFees']
   gain_account: 'Income:Shares'
@@ -86,7 +86,7 @@ Opening holdings require documented basis. Values are never reset to market.
 ## Coverage and exclusions
 
 The initial release supports ordinary listed shares in a calendar-year JPY
-personal Book. It excludes NISA/special accounts, fractional shares, short
+personal Book. It excludes NISA/specified accounts, fractional shares, short
 sales, derivatives, and unresolved trade/settlement timing.
 
 Keep all eligible custody accounts named in the settings. Unknown units in

@@ -8,7 +8,7 @@
     "fiscal_start_month": 1,
     "units": [
       {
-        "symbol": "AMZN",
+        "symbol": "EXMP",
         "scale": 0
       }
     ],
@@ -16,11 +16,11 @@
       "account_regime": "ordinary-listed-shares",
       "acquisition_fees_capitalized": true,
       "accounts": [
-        "Assets:AMZN",
-        "Assets:OtherAMZN"
+        "Assets:EXMP",
+        "Assets:OtherEXMP"
       ],
       "commodities": [
-        "AMZN"
+        "EXMP"
       ],
       "settlement_accounts": [
         "Assets:JPY",
@@ -56,10 +56,10 @@
           "status": "posted",
           "lines": [
             {
-              "account": "Assets:AMZN",
+              "account": "Assets:EXMP",
               "debit": 1500000,
               "quantity": 100,
-              "unit": "AMZN"
+              "unit": "EXMP"
             },
             {
               "account": "Income:RSU",
@@ -73,10 +73,10 @@
           "status": "posted",
           "lines": [
             {
-              "account": "Assets:AMZN",
+              "account": "Assets:EXMP",
               "credit": 600000,
               "quantity": 40,
-              "unit": "AMZN"
+              "unit": "EXMP"
             },
             {
               "account": "Assets:USD",
@@ -114,10 +114,10 @@
           "status": "posted",
           "lines": [
             {
-              "account": "Assets:AMZN",
+              "account": "Assets:EXMP",
               "debit": 1500000,
               "quantity": 100,
-              "unit": "AMZN"
+              "unit": "EXMP"
             },
             {
               "account": "Income:RSU",
@@ -131,10 +131,10 @@
           "status": "posted",
           "lines": [
             {
-              "account": "Assets:AMZN",
+              "account": "Assets:EXMP",
               "credit": 600000,
               "quantity": 40,
-              "unit": "AMZN"
+              "unit": "EXMP"
             },
             {
               "account": "Assets:JPY",
@@ -174,10 +174,10 @@
           "status": "posted",
           "lines": [
             {
-              "account": "Assets:AMZN",
+              "account": "Assets:EXMP",
               "debit": 4000000,
               "quantity": 5000,
-              "unit": "AMZN"
+              "unit": "EXMP"
             },
             {
               "account": "Assets:JPY",
@@ -191,10 +191,10 @@
           "status": "posted",
           "lines": [
             {
-              "account": "Assets:OtherAMZN",
+              "account": "Assets:OtherEXMP",
               "debit": 1700000,
               "quantity": 2000,
-              "unit": "AMZN"
+              "unit": "EXMP"
             },
             {
               "account": "Assets:JPY",
@@ -208,10 +208,10 @@
           "status": "posted",
           "lines": [
             {
-              "account": "Assets:AMZN",
+              "account": "Assets:EXMP",
               "credit": 2442857,
               "quantity": 3000,
-              "unit": "AMZN"
+              "unit": "EXMP"
             },
             {
               "account": "Assets:JPY",
@@ -234,10 +234,10 @@
           "status": "posted",
           "lines": [
             {
-              "account": "Assets:AMZN",
+              "account": "Assets:EXMP",
               "debit": 1500000,
               "quantity": 100,
-              "unit": "AMZN"
+              "unit": "EXMP"
             },
             {
               "account": "Income:RSU",
@@ -251,7 +251,7 @@
           "status": "posted",
           "lines": [
             {
-              "account": "Assets:AMZN",
+              "account": "Assets:EXMP",
               "credit": 600000,
               "quantity": 40,
               "unit": "EUR"
@@ -294,10 +294,10 @@
           "status": "posted",
           "lines": [
             {
-              "account": "Assets:AMZN",
+              "account": "Assets:EXMP",
               "debit": 1500000,
               "quantity": 100,
-              "unit": "AMZN"
+              "unit": "EXMP"
             },
             {
               "account": "Income:RSU",
@@ -311,10 +311,10 @@
           "status": "posted",
           "lines": [
             {
-              "account": "Assets:AMZN",
+              "account": "Assets:EXMP",
               "credit": 600000,
               "quantity": 40,
-              "unit": "AMZN"
+              "unit": "EXMP"
             },
             {
               "account": "Assets:USD",
@@ -334,7 +334,7 @@
           "status": "posted",
           "lines": [
             {
-              "account": "Assets:AMZN",
+              "account": "Assets:EXMP",
               "debit": 1,
               "quantity": 1,
               "unit": "EUR"
@@ -364,10 +364,10 @@
           "status": "posted",
           "lines": [
             {
-              "account": "Assets:AMZN",
+              "account": "Assets:EXMP",
               "debit": 1500000,
               "quantity": 100,
-              "unit": "AMZN"
+              "unit": "EXMP"
             },
             {
               "account": "Income:RSU",
@@ -381,10 +381,10 @@
           "status": "posted",
           "lines": [
             {
-              "account": "Assets:AMZN",
+              "account": "Assets:EXMP",
               "credit": 600000,
               "quantity": 40,
-              "unit": "AMZN"
+              "unit": "EXMP"
             },
             {
               "account": "Assets:USD",
@@ -404,7 +404,7 @@
           "status": "posted",
           "lines": [
             {
-              "account": "Assets:AMZN",
+              "account": "Assets:EXMP",
               "debit": 1
             },
             {
@@ -424,7 +424,7 @@
         "status": "posted",
         "lines": [
           {
-            "account": "Assets:AMZN",
+            "account": "Assets:EXMP",
             "debit": 1500000,
             "quantity": 100,
             "unit": "EUR"
@@ -452,7 +452,7 @@
         "fiscal_start_month": 1,
         "units": [
           {
-            "symbol": "AMZN",
+            "symbol": "EXMP",
             "scale": 0
           }
         ],
@@ -460,11 +460,11 @@
           "account_regime": "ordinary-listed-shares",
           "acquisition_fees_capitalized": true,
           "accounts": [
-            "Assets:AMZN",
-            "Assets:OtherAMZN"
+            "Assets:EXMP",
+            "Assets:OtherEXMP"
           ],
           "commodities": [
-            "AMZN"
+            "EXMP"
           ],
           "settlement_accounts": [
             "Assets:JPY",
@@ -477,14 +477,14 @@
         },
         "opening_inventory": [
           {
-            "account": "Assets:AMZN",
-            "unit": "AMZN",
+            "account": "Assets:EXMP",
+            "unit": "EXMP",
             "quantity": 4000,
             "method": "moving-average",
             "carrying_value_minor": 3257143,
             "acquisition_cost_minor": 3257143,
             "allocation_cost_minor": 3260000,
-            "allocation_policy": "jp-securities-basis@2026.11.5#jp-securities-basis.shares"
+            "allocation_policy": "jp-securities-basis@2026.11.6#jp-securities-basis.shares"
           }
         ]
       },
@@ -498,10 +498,10 @@
           ],
           "lines": [
             {
-              "account": "Assets:AMZN",
+              "account": "Assets:EXMP",
               "debit": 3257143,
               "quantity": 4000,
-              "unit": "AMZN"
+              "unit": "EXMP"
             },
             {
               "account": "Equity:Opening",
@@ -515,10 +515,10 @@
           "status": "posted",
           "lines": [
             {
-              "account": "Assets:AMZN",
+              "account": "Assets:EXMP",
               "debit": 4350000,
               "quantity": 5000,
-              "unit": "AMZN"
+              "unit": "EXMP"
             },
             {
               "account": "Assets:JPY",
@@ -532,10 +532,10 @@
           "status": "posted",
           "lines": [
             {
-              "account": "Assets:AMZN",
+              "account": "Assets:EXMP",
               "credit": 5071428,
               "quantity": 6000,
-              "unit": "AMZN"
+              "unit": "EXMP"
             },
             {
               "account": "Assets:JPY",
@@ -573,7 +573,7 @@
         "fiscal_start_month": 1,
         "units": [
           {
-            "symbol": "AMZN",
+            "symbol": "EXMP",
             "scale": 0
           }
         ],
@@ -581,11 +581,11 @@
           "account_regime": "ordinary-listed-shares",
           "acquisition_fees_capitalized": true,
           "accounts": [
-            "Assets:AMZN",
-            "Assets:OtherAMZN"
+            "Assets:EXMP",
+            "Assets:OtherEXMP"
           ],
           "commodities": [
-            "AMZN"
+            "EXMP"
           ],
           "settlement_accounts": [
             "Assets:JPY",
@@ -598,8 +598,8 @@
         },
         "opening_inventory": [
           {
-            "account": "Assets:AMZN",
-            "unit": "AMZN",
+            "account": "Assets:EXMP",
+            "unit": "EXMP",
             "quantity": 4000,
             "method": "moving-average",
             "carrying_value_minor": 3257143,
@@ -619,10 +619,10 @@
           ],
           "lines": [
             {
-              "account": "Assets:AMZN",
+              "account": "Assets:EXMP",
               "debit": 3257143,
               "quantity": 4000,
-              "unit": "AMZN"
+              "unit": "EXMP"
             },
             {
               "account": "Equity:Opening",
@@ -636,10 +636,10 @@
           "status": "posted",
           "lines": [
             {
-              "account": "Assets:AMZN",
+              "account": "Assets:EXMP",
               "debit": 4350000,
               "quantity": 5000,
-              "unit": "AMZN"
+              "unit": "EXMP"
             },
             {
               "account": "Assets:JPY",
@@ -653,10 +653,10 @@
           "status": "posted",
           "lines": [
             {
-              "account": "Assets:AMZN",
+              "account": "Assets:EXMP",
               "credit": 5071428,
               "quantity": 6000,
-              "unit": "AMZN"
+              "unit": "EXMP"
             },
             {
               "account": "Assets:JPY",
@@ -701,10 +701,10 @@
           "status": "posted",
           "lines": [
             {
-              "account": "Assets:AMZN",
+              "account": "Assets:EXMP",
               "debit": 1500000,
               "quantity": 100,
-              "unit": "AMZN"
+              "unit": "EXMP"
             },
             {
               "account": "Income:RSU",
@@ -718,19 +718,19 @@
           "status": "posted",
           "lines": [
             {
-              "account": "Assets:AMZN",
+              "account": "Assets:EXMP",
               "credit": 600000,
               "quantity": 40,
-              "unit": "AMZN",
+              "unit": "EXMP",
               "inventory": {
                 "transfer": "own-shares-1"
               }
             },
             {
-              "account": "Assets:OtherAMZN",
+              "account": "Assets:OtherEXMP",
               "debit": 600000,
               "quantity": 40,
-              "unit": "AMZN",
+              "unit": "EXMP",
               "inventory": {
                 "transfer": "own-shares-1"
               }
@@ -748,10 +748,10 @@
           "status": "posted",
           "lines": [
             {
-              "account": "Assets:AMZN",
+              "account": "Assets:EXMP",
               "debit": 1000,
               "quantity": 10,
-              "unit": "AMZN"
+              "unit": "EXMP"
             },
             {
               "account": "Assets:JPY",
@@ -765,10 +765,10 @@
           "status": "posted",
           "lines": [
             {
-              "account": "Assets:AMZN",
+              "account": "Assets:EXMP",
               "credit": 1000,
               "quantity": 10,
-              "unit": "AMZN"
+              "unit": "EXMP"
             },
             {
               "account": "Assets:JPY",
