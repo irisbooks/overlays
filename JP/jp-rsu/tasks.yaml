@@ -20,4 +20,4 @@ tasks:
     guide: jp-rsu.lifecycle
     examples: ['tests/recorded.yaml#recorded yen with evidence on the salary line validates', 'tests/recorded.yaml#salary by payer from recorded vests']
     coverage: [Recorded JPY employee stock-settled RSU compensation by payer; whole listed shares pooled with other holdings of the same stock; ordinary USD cash from their sale.]
-    judgment: [Confirm the valuation convention and each date's rate. Reconcile every vest, sale and wire with broker and employer records. Sell-to-cover, net settlement, fractional shares, special accounts and unresolved trade timing are outside these packages; so are deductions, tax and the return.]
+    judgment: [Confirm the valuation convention and each date's rate. Reconcile every vest, sale and wire with broker and employer records. Sell-to-cover, net settlement, fractional shares, specified accounts and unresolved trade timing are outside these packages; so are deductions, tax and the return.]

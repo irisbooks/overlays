@@ -8,7 +8,7 @@
     "fiscal_start_month": 1,
     "units": [
       {
-        "symbol": "AMZN",
+        "symbol": "EXMP",
         "scale": 0
       }
     ],
@@ -17,8 +17,8 @@
       "japan_withholding": false,
       "tax_funding": "self-assessment",
       "income_account": "Income:RSU",
-      "share_account": "Assets:AMZN",
-      "share_unit": "AMZN"
+      "share_account": "Assets:EXMP",
+      "share_unit": "EXMP"
     }
   },
   "cases": [
@@ -28,7 +28,7 @@
         "chart": {
           "accounts": [
             {
-              "path": "Assets:AMZN",
+              "path": "Assets:EXMP",
               "type": "asset"
             },
             {
@@ -47,14 +47,14 @@
           "status": "draft",
           "lines": [
             {
-              "account": "Assets:AMZN",
+              "account": "Assets:EXMP",
               "debit": null,
               "quantity": 100,
-              "unit": "AMZN",
+              "unit": "EXMP",
               "jp_rsu": {
                 "event_id": "full-vest-1",
                 "grant_id": "grant-1",
-                "payer": "Amazon.com Inc.",
+                "payer": "Example Corp.",
                 "recognition_date": "2026-05-01",
                 "valuation_source": "raw/vesting-price-fx.pdf",
                 "gross_jpy": 1500000
@@ -66,7 +66,7 @@
               "jp_rsu": {
                 "event_id": "full-vest-1",
                 "grant_id": "grant-1",
-                "payer": "Amazon.com Inc.",
+                "payer": "Example Corp.",
                 "recognition_date": "2026-05-01",
                 "valuation_source": "raw/vesting-price-fx.pdf",
                 "gross_jpy": 1500000
@@ -77,14 +77,14 @@
       },
       "lines": [
         {
-          "account": "Assets:AMZN",
+          "account": "Assets:EXMP",
           "debit": 1500000,
           "quantity": 100,
-          "unit": "AMZN",
+          "unit": "EXMP",
           "jp_rsu": {
             "event_id": "full-vest-1",
             "grant_id": "grant-1",
-            "payer": "Amazon.com Inc.",
+            "payer": "Example Corp.",
             "recognition_date": "2026-05-01",
             "valuation_source": "raw/vesting-price-fx.pdf",
             "gross_jpy": 1500000
@@ -96,7 +96,7 @@
           "jp_rsu": {
             "event_id": "full-vest-1",
             "grant_id": "grant-1",
-            "payer": "Amazon.com Inc.",
+            "payer": "Example Corp.",
             "recognition_date": "2026-05-01",
             "valuation_source": "raw/vesting-price-fx.pdf",
             "gross_jpy": 1500000
@@ -113,14 +113,14 @@
           "status": "posted",
           "lines": [
             {
-              "account": "Assets:AMZN",
+              "account": "Assets:EXMP",
               "debit": 1500000,
               "quantity": 100,
-              "unit": "AMZN",
+              "unit": "EXMP",
               "jp_rsu": {
                 "event_id": "full-vest-1",
                 "grant_id": "grant-1",
-                "payer": "Amazon.com Inc.",
+                "payer": "Example Corp.",
                 "recognition_date": "2026-05-01",
                 "valuation_source": "raw/vesting-price-fx.pdf",
                 "gross_jpy": 1500000
@@ -132,7 +132,7 @@
               "jp_rsu": {
                 "event_id": "full-vest-1",
                 "grant_id": "grant-1",
-                "payer": "Amazon.com Inc.",
+                "payer": "Example Corp.",
                 "recognition_date": "2026-05-01",
                 "valuation_source": "raw/vesting-price-fx.pdf",
                 "gross_jpy": 1500000
@@ -160,7 +160,7 @@
         "chart": {
           "accounts": [
             {
-              "path": "Assets:AMZN",
+              "path": "Assets:EXMP",
               "type": "asset"
             },
             {
@@ -179,14 +179,14 @@
           "status": "draft",
           "lines": [
             {
-              "account": "Assets:AMZN",
+              "account": "Assets:EXMP",
               "debit": null,
               "quantity": 100,
-              "unit": "AMZN",
+              "unit": "EXMP",
               "jp_rsu": {
                 "event_id": "full-vest-1",
                 "grant_id": "grant-1",
-                "payer": "Amazon.com Inc.",
+                "payer": "Example Corp.",
                 "recognition_date": "2026-05-01",
                 "valuation_source": "raw/vesting-price-fx.pdf",
                 "valuation": {
@@ -206,7 +206,7 @@
               "jp_rsu": {
                 "event_id": "full-vest-1",
                 "grant_id": "grant-1",
-                "payer": "Amazon.com Inc.",
+                "payer": "Example Corp.",
                 "recognition_date": "2026-05-01",
                 "valuation_source": "raw/vesting-price-fx.pdf",
                 "valuation": {
@@ -225,14 +225,14 @@
       },
       "lines": [
         {
-          "account": "Assets:AMZN",
+          "account": "Assets:EXMP",
           "debit": 1505003,
           "quantity": 100,
-          "unit": "AMZN",
+          "unit": "EXMP",
           "jp_rsu": {
             "event_id": "full-vest-1",
             "grant_id": "grant-1",
-            "payer": "Amazon.com Inc.",
+            "payer": "Example Corp.",
             "recognition_date": "2026-05-01",
             "valuation_source": "raw/vesting-price-fx.pdf",
             "valuation": {
@@ -252,7 +252,7 @@
           "jp_rsu": {
             "event_id": "full-vest-1",
             "grant_id": "grant-1",
-            "payer": "Amazon.com Inc.",
+            "payer": "Example Corp.",
             "recognition_date": "2026-05-01",
             "valuation_source": "raw/vesting-price-fx.pdf",
             "valuation": {
@@ -277,14 +277,14 @@
           "status": "posted",
           "lines": [
             {
-              "account": "Assets:AMZN",
+              "account": "Assets:EXMP",
               "debit": 1505003,
               "quantity": 100,
-              "unit": "AMZN",
+              "unit": "EXMP",
               "jp_rsu": {
                 "event_id": "full-vest-1",
                 "grant_id": "grant-1",
-                "payer": "Amazon.com Inc.",
+                "payer": "Example Corp.",
                 "recognition_date": "2026-05-01",
                 "valuation_source": "raw/vesting-price-fx.pdf",
                 "valuation": {
@@ -304,7 +304,7 @@
               "jp_rsu": {
                 "event_id": "full-vest-1",
                 "grant_id": "grant-1",
-                "payer": "Amazon.com Inc.",
+                "payer": "Example Corp.",
                 "recognition_date": "2026-05-01",
                 "valuation_source": "raw/vesting-price-fx.pdf",
                 "valuation": {
@@ -340,7 +340,7 @@
         "chart": {
           "accounts": [
             {
-              "path": "Assets:AMZN",
+              "path": "Assets:EXMP",
               "type": "asset"
             },
             {
@@ -359,14 +359,14 @@
           "status": "draft",
           "lines": [
             {
-              "account": "Assets:AMZN",
+              "account": "Assets:EXMP",
               "debit": null,
               "quantity": 100,
-              "unit": "AMZN",
+              "unit": "EXMP",
               "jp_rsu": {
                 "event_id": "full-vest-1",
                 "grant_id": "grant-1",
-                "payer": "Amazon.com Inc.",
+                "payer": "Example Corp.",
                 "recognition_date": "2026-05-01",
                 "valuation_source": "raw/vesting-price-fx.pdf",
                 "gross_jpy": 1505003,
@@ -387,7 +387,7 @@
               "jp_rsu": {
                 "event_id": "full-vest-1",
                 "grant_id": "grant-1",
-                "payer": "Amazon.com Inc.",
+                "payer": "Example Corp.",
                 "recognition_date": "2026-05-01",
                 "valuation_source": "raw/vesting-price-fx.pdf",
                 "gross_jpy": 1505003,
@@ -407,14 +407,14 @@
       },
       "lines": [
         {
-          "account": "Assets:AMZN",
+          "account": "Assets:EXMP",
           "debit": 1505003,
           "quantity": 100,
-          "unit": "AMZN",
+          "unit": "EXMP",
           "jp_rsu": {
             "event_id": "full-vest-1",
             "grant_id": "grant-1",
-            "payer": "Amazon.com Inc.",
+            "payer": "Example Corp.",
             "recognition_date": "2026-05-01",
             "valuation_source": "raw/vesting-price-fx.pdf",
             "gross_jpy": 1505003,
@@ -435,7 +435,7 @@
           "jp_rsu": {
             "event_id": "full-vest-1",
             "grant_id": "grant-1",
-            "payer": "Amazon.com Inc.",
+            "payer": "Example Corp.",
             "recognition_date": "2026-05-01",
             "valuation_source": "raw/vesting-price-fx.pdf",
             "gross_jpy": 1505003,
@@ -461,14 +461,14 @@
           "status": "posted",
           "lines": [
             {
-              "account": "Assets:AMZN",
+              "account": "Assets:EXMP",
               "debit": 1505003,
               "quantity": 100,
-              "unit": "AMZN",
+              "unit": "EXMP",
               "jp_rsu": {
                 "event_id": "full-vest-1",
                 "grant_id": "grant-1",
-                "payer": "Amazon.com Inc.",
+                "payer": "Example Corp.",
                 "recognition_date": "2026-05-01",
                 "valuation_source": "raw/vesting-price-fx.pdf",
                 "gross_jpy": 1505003,
@@ -489,7 +489,7 @@
               "jp_rsu": {
                 "event_id": "full-vest-1",
                 "grant_id": "grant-1",
-                "payer": "Amazon.com Inc.",
+                "payer": "Example Corp.",
                 "recognition_date": "2026-05-01",
                 "valuation_source": "raw/vesting-price-fx.pdf",
                 "gross_jpy": 1505003,
@@ -526,7 +526,7 @@
         "chart": {
           "accounts": [
             {
-              "path": "Assets:AMZN",
+              "path": "Assets:EXMP",
               "type": "asset"
             },
             {
@@ -545,14 +545,14 @@
           "status": "draft",
           "lines": [
             {
-              "account": "Assets:AMZN",
+              "account": "Assets:EXMP",
               "debit": null,
               "quantity": 100,
-              "unit": "AMZN",
+              "unit": "EXMP",
               "jp_rsu": {
                 "event_id": "full-vest-1",
                 "grant_id": "grant-1",
-                "payer": "Amazon.com Inc.",
+                "payer": "Example Corp.",
                 "recognition_date": "2026-05-01",
                 "valuation_source": "raw/vesting-price-fx.pdf",
                 "gross_jpy": 1500000
@@ -564,7 +564,7 @@
               "jp_rsu": {
                 "event_id": "full-vest-1",
                 "grant_id": "grant-1",
-                "payer": "Amazon.com Inc.",
+                "payer": "Example Corp.",
                 "recognition_date": "2026-05-01",
                 "valuation_source": "raw/vesting-price-fx.pdf",
                 "gross_jpy": 1500000
@@ -579,14 +579,14 @@
             "status": "posted",
             "lines": [
               {
-                "account": "Assets:AMZN",
+                "account": "Assets:EXMP",
                 "debit": 1500000,
                 "quantity": 100,
-                "unit": "AMZN",
+                "unit": "EXMP",
                 "jp_rsu": {
                   "event_id": "full-vest-1",
                   "grant_id": "grant-1",
-                  "payer": "Amazon.com Inc.",
+                  "payer": "Example Corp.",
                   "recognition_date": "2026-05-01",
                   "valuation_source": "raw/vesting-price-fx.pdf",
                   "gross_jpy": 1500000
@@ -598,7 +598,7 @@
                 "jp_rsu": {
                   "event_id": "full-vest-1",
                   "grant_id": "grant-1",
-                  "payer": "Amazon.com Inc.",
+                  "payer": "Example Corp.",
                   "recognition_date": "2026-05-01",
                   "valuation_source": "raw/vesting-price-fx.pdf",
                   "gross_jpy": 1500000
@@ -616,7 +616,7 @@
         "chart": {
           "accounts": [
             {
-              "path": "Assets:AMZN",
+              "path": "Assets:EXMP",
               "type": "asset"
             },
             {
@@ -635,14 +635,14 @@
           "status": "draft",
           "lines": [
             {
-              "account": "Assets:AMZN",
+              "account": "Assets:EXMP",
               "debit": 1400000,
               "quantity": 100,
-              "unit": "AMZN",
+              "unit": "EXMP",
               "jp_rsu": {
                 "event_id": "full-vest-1",
                 "grant_id": "grant-1",
-                "payer": "Amazon.com Inc.",
+                "payer": "Example Corp.",
                 "recognition_date": "2026-05-01",
                 "valuation_source": "raw/vesting-price-fx.pdf",
                 "gross_jpy": 1500000
@@ -654,7 +654,7 @@
               "jp_rsu": {
                 "event_id": "full-vest-1",
                 "grant_id": "grant-1",
-                "payer": "Amazon.com Inc.",
+                "payer": "Example Corp.",
                 "recognition_date": "2026-05-01",
                 "valuation_source": "raw/vesting-price-fx.pdf",
                 "gross_jpy": 1500000
@@ -674,14 +674,14 @@
           "status": "posted",
           "lines": [
             {
-              "account": "Assets:AMZN",
+              "account": "Assets:EXMP",
               "debit": 1500000,
               "quantity": 100,
-              "unit": "AMZN",
+              "unit": "EXMP",
               "jp_rsu": {
                 "event_id": "full-vest-1",
                 "grant_id": "grant-1",
-                "payer": "Amazon.com Inc.",
+                "payer": "Example Corp.",
                 "recognition_date": "2026-05-01",
                 "valuation_source": "raw/vesting-price-fx.pdf",
                 "gross_jpy": 1500000
@@ -693,7 +693,7 @@
               "jp_rsu": {
                 "event_id": "full-vest-1",
                 "grant_id": "grant-1",
-                "payer": "Amazon.com Inc.",
+                "payer": "Example Corp.",
                 "recognition_date": "2026-05-01",
                 "valuation_source": "raw/vesting-price-fx.pdf",
                 "gross_jpy": 1500000
@@ -707,14 +707,14 @@
           "status": "posted",
           "lines": [
             {
-              "account": "Assets:AMZN",
+              "account": "Assets:EXMP",
               "debit": 1500000,
               "quantity": 100,
-              "unit": "AMZN",
+              "unit": "EXMP",
               "jp_rsu": {
                 "event_id": "full-vest-1",
                 "grant_id": "grant-1",
-                "payer": "Amazon.com Inc.",
+                "payer": "Example Corp.",
                 "recognition_date": "2026-05-01",
                 "valuation_source": "raw/vesting-price-fx.pdf",
                 "gross_jpy": 1500000
@@ -726,7 +726,7 @@
               "jp_rsu": {
                 "event_id": "full-vest-1",
                 "grant_id": "grant-1",
-                "payer": "Amazon.com Inc.",
+                "payer": "Example Corp.",
                 "recognition_date": "2026-05-01",
                 "valuation_source": "raw/vesting-price-fx.pdf",
                 "gross_jpy": 1500000
@@ -754,14 +754,14 @@
           "status": "posted",
           "lines": [
             {
-              "account": "Assets:AMZN",
+              "account": "Assets:EXMP",
               "debit": 1500000,
               "quantity": 100,
-              "unit": "AMZN",
+              "unit": "EXMP",
               "jp_rsu": {
                 "event_id": "full-vest-1",
                 "grant_id": "grant-1",
-                "payer": "Amazon.com Inc.",
+                "payer": "Example Corp.",
                 "recognition_date": "2026-05-01",
                 "valuation_source": "raw/vesting-price-fx.pdf",
                 "gross_jpy": 1500000
@@ -773,7 +773,7 @@
               "jp_rsu": {
                 "event_id": "full-vest-1",
                 "grant_id": "grant-1",
-                "payer": "Amazon.com Inc.",
+                "payer": "Example Corp.",
                 "recognition_date": "2026-05-01",
                 "valuation_source": "raw/vesting-price-fx.pdf",
                 "gross_jpy": 1500000
@@ -801,14 +801,14 @@
           "status": "posted",
           "lines": [
             {
-              "account": "Assets:AMZN",
+              "account": "Assets:EXMP",
               "debit": 1505003,
               "quantity": 99,
-              "unit": "AMZN",
+              "unit": "EXMP",
               "jp_rsu": {
                 "event_id": "full-vest-1",
                 "grant_id": "grant-1",
-                "payer": "Amazon.com Inc.",
+                "payer": "Example Corp.",
                 "recognition_date": "2026-05-01",
                 "valuation_source": "raw/vesting-price-fx.pdf",
                 "valuation": {
@@ -828,7 +828,7 @@
               "jp_rsu": {
                 "event_id": "full-vest-1",
                 "grant_id": "grant-1",
-                "payer": "Amazon.com Inc.",
+                "payer": "Example Corp.",
                 "recognition_date": "2026-05-01",
                 "valuation_source": "raw/vesting-price-fx.pdf",
                 "valuation": {
@@ -861,7 +861,7 @@
         "chart": {
           "accounts": [
             {
-              "path": "Assets:AMZN",
+              "path": "Assets:EXMP",
               "type": "asset"
             },
             {
@@ -880,14 +880,14 @@
           "status": "draft",
           "lines": [
             {
-              "account": "Assets:AMZN",
+              "account": "Assets:EXMP",
               "debit": null,
               "quantity": 100,
-              "unit": "AMZN",
+              "unit": "EXMP",
               "jp_rsu": {
                 "event_id": "full-vest-1",
                 "grant_id": "grant-1",
-                "payer": "Amazon.com Inc.",
+                "payer": "Example Corp.",
                 "recognition_date": "2026-05-01",
                 "valuation_source": "raw/vesting-price-fx.pdf"
               }
@@ -898,7 +898,7 @@
               "jp_rsu": {
                 "event_id": "full-vest-1",
                 "grant_id": "grant-1",
-                "payer": "Amazon.com Inc.",
+                "payer": "Example Corp.",
                 "recognition_date": "2026-05-01",
                 "valuation_source": "raw/vesting-price-fx.pdf"
               }
@@ -919,7 +919,7 @@
         "fiscal_start_month": 1,
         "units": [
           {
-            "symbol": "AMZN",
+            "symbol": "EXMP",
             "scale": 0
           }
         ],
@@ -928,8 +928,8 @@
           "japan_withholding": false,
           "tax_funding": "self-assessment",
           "income_account": "Income:RSU",
-          "share_account": "Assets:AMZN",
-          "share_unit": "AMZN"
+          "share_account": "Assets:EXMP",
+          "share_unit": "EXMP"
         }
       },
       "journals": [
@@ -942,10 +942,10 @@
           ],
           "lines": [
             {
-              "account": "Assets:AMZN",
+              "account": "Assets:EXMP",
               "debit": 900000,
               "quantity": 60,
-              "unit": "AMZN"
+              "unit": "EXMP"
             },
             {
               "account": "Equity:Opening",
@@ -976,13 +976,13 @@
           "status": "posted",
           "lines": [
             {
-              "account": "Assets:AMZN",
+              "account": "Assets:EXMP",
               "quantity": 100,
-              "unit": "AMZN",
+              "unit": "EXMP",
               "jp_rsu": {
                 "event_id": "full-vest-1",
                 "grant_id": "grant-1",
-                "payer": "Amazon.com Inc.",
+                "payer": "Example Corp.",
                 "recognition_date": "2026-05-01",
                 "valuation_source": "raw/vesting-price-fx.pdf",
                 "gross_jpy": 1500000
@@ -994,7 +994,7 @@
               "jp_rsu": {
                 "event_id": "full-vest-1",
                 "grant_id": "grant-1",
-                "payer": "Amazon.com Inc.",
+                "payer": "Example Corp.",
                 "recognition_date": "2026-05-01",
                 "valuation_source": "raw/vesting-price-fx.pdf",
                 "gross_jpy": 1500000

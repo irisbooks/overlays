@@ -84,7 +84,7 @@ CLI の計算レシピは、`--apply --out PATH` を指定するまで結果を�
 
 ## 改善を提案する・問題を報告する
 
-改善の提案のしかたは [CONTRIBUTING.ja.md](CONTRIBUTING.ja.md) を参照してください。問題は [GitHub の issue](https://github.com/irisbooks/overlays/issues) で報告できます。パッケージのバージョン、入力、期待する結果を添えてください。
+パッケージの構成、エンジンの要件、テスト、リリースの方針は [CONTRIBUTING.ja.md](CONTRIBUTING.ja.md) にまとめています。問題は [GitHub の issue](https://github.com/irisbooks/overlays/issues) で報告できます。パッケージのバージョン、入力、期待する結果を添えてください。
 
 ## ライセンス
 

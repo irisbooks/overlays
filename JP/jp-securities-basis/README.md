@@ -10,10 +10,10 @@ which are kept separate from the carrying value.
 ## Before use
 
 Confirm that the declared accounts hold every relevant share of the commodity
-and that acquisition costs are evidenced. NISA and special accounts, fractional
+and that acquisition costs are evidenced. NISA and specified accounts, fractional
 shares and unresolved settlement timing are unsupported. The outputs are filing
 aids; the package does not submit a return. It requires an engine supporting
-bindings 6.
+bindings 7.
 
 See [availability and engine requirements](../../README.md#choose-a-package) and
 [package installation and selection](../../README.md#use-packages-in-a-book).

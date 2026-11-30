@@ -21,7 +21,7 @@ Each package has its own explicit scope and account mappings. `iris yearend`
 carries the native carrying value and the separate allocation basis forward.
 
 The outputs are filing aids. The package does not submit a return or accept a
-financial view. It requires an engine supporting bindings 6.
+financial view. It requires an engine supporting bindings 7.
 
 See [availability and engine requirements](../../README.md#choose-a-package) and
 [package installation and selection](../../README.md#use-packages-in-a-book).

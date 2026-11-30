@@ -15,4 +15,4 @@ derivations:
     expr: params.accounts[line.account]
     message:
       en: "lines[{{.line}}].tax: proposed category {{.value}}, this account's default. Confirm it fits this transaction and add the rate for a taxable category before applying with iris validate --apply."
-      ja: "lines[{{.line}}].tax: この科目の既定の税区分 {{.value}} を候補にしました。この取引に合うかを確認し、課税取引なら税率も付けてから iris validate --apply で適用してください。"
+      ja: "lines[{{.line}}].tax: この科目の既定の税区分 {{.value}} を候補にしました。この取引に合うかを確認し、課税取引なら税率も指定してから、iris validate --apply で適用してください。"

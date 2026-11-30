@@ -242,6 +242,10 @@ package ID.
   the release's pin in [`.github/continuity-retired.yaml`](.github/continuity-retired.yaml);
   say why in the PR. A name the last release doesn't have, or a case that still
   passes, fails the check.
+- **A message can be reworded.** A finding's wording isn't a result: no Book
+  records it. CI checks the last release's expected findings by rule only, so
+  each rule must still fire exactly where it did, but its `en`/`ja` text may
+  change. Update the expected wording in your own release's cases.
 
 ```yaml
 fixes:

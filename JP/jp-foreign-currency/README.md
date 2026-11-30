@@ -12,7 +12,7 @@ pool.
 Confirm the cost method and that the declared accounts hold every relevant
 ordinary USD balance. Automatic MMF sweeps, margin FX, foreign tax credits and
 unresolved settlement timing are excluded. The outputs are filing aids; the
-package does not submit a return. It requires an engine supporting bindings 6.
+package does not submit a return. It requires an engine supporting bindings 7.
 
 See [availability and engine requirements](../../README.md#choose-a-package) and
 [package installation and selection](../../README.md#use-packages-in-a-book).

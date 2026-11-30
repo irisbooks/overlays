@@ -105,5 +105,5 @@ share and USD packages exist.
 - Confirm the valuation convention and the rates for each date.
 - The employment income deduction, tax, any foreign tax credit and the return.
 - Not covered: shares sold or withheld at vest to pay tax (sell-to-cover, net
-  settlement), fractional shares, NISA or special accounts, and a sale whose
+  settlement), fractional shares, NISA or specified accounts, and a sale whose
   trade and settlement dates are not resolved.

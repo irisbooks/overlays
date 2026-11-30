@@ -10,7 +10,7 @@ journals in the local Book.
 
 Salary needs no securities or foreign-currency package. Select those two
 separately for the later investment lifecycle. This package requires an engine
-supporting bindings 6.
+supporting bindings 7.
 
 ## Confirm the arrangement it covers
 
@@ -33,14 +33,14 @@ Use a calendar-year JPY Book with scale 0 (no decimal places). Write accounts in
 the settings as full account paths.
 
 ```yaml
-units: [{symbol: AMZN, scale: 0}]
+units: [{symbol: EXMP, scale: 0}]
 jp_rsu:
   included_in_salary_statement: false
   japan_withholding: false
   tax_funding: self-assessment
   income_account: Income:RSU
-  share_account: Assets:AMZN
-  share_unit: AMZN
+  share_account: Assets:EXMP
+  share_unit: EXMP
 ```
 
 Configure the stock unit with quantity scale 0. The valuation recipe supports
@@ -99,14 +99,14 @@ map.
 
 ```yaml
 lines:
-  - account: Assets:AMZN
+  - account: Assets:EXMP
     debit: null
     quantity: 100
-    unit: AMZN
+    unit: EXMP
     jp_rsu:
-      event_id: amazon-2026-05
+      event_id: example-2026-05
       grant_id: grant-1
-      payer: Amazon.com Inc.
+      payer: Example Corp.
       recognition_date: '2026-05-01'
       valuation_source: raw/vesting-2026-05.pdf
       valuation:
@@ -120,9 +120,9 @@ lines:
   - account: Income:RSU
     credit: null
     jp_rsu:
-      event_id: amazon-2026-05
+      event_id: example-2026-05
       grant_id: grant-1
-      payer: Amazon.com Inc.
+      payer: Example Corp.
       recognition_date: '2026-05-01'
       valuation_source: raw/vesting-2026-05.pdf
       valuation:
@@ -232,9 +232,8 @@ journal paths record same-day transactions in their actual order.
 
 Reading all journals supports at most 4096 input journals in one Book fiscal
 year, subject to the engine's data and execution budgets. Unsupported or
-incomplete sources and exhausted limits stop with an error. Named-view
-filings/rollover and accepted financial generations are separate unfinished
-host work. These packages produce filing aids rather than submitted returns.
+incomplete sources and exhausted limits stop with an error. These packages
+produce filing aids rather than submitted returns.
 
 ### Follow the numeric example
 
