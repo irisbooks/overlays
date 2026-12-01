@@ -502,7 +502,7 @@
             "carrying_value_minor": 696000,
             "acquisition_cost_minor": 696000,
             "allocation_cost_minor": 696000,
-            "allocation_policy": "jp-foreign-currency@2026.11.6#jp-foreign-currency.cash"
+            "allocation_policy": "jp-foreign-currency@2026.12.1#jp-foreign-currency.cash"
           }
         ]
       },
