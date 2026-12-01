@@ -11,10 +11,16 @@ let:
   snapshot: ledger_snapshot_v1(journals, date(string(book.fiscal_year) + '-01-01'), date(to))
   source_guard: currency_require(snapshot.entries.filter(j, j.lines.exists(l, l.account in basis.policy_facts.inventory_accounts)).all(j, currency_source_scope(basis.policy_facts, j)))
   interpreted: basis.disposals.map(d, currency_finish_disposal(currency_interpret_disposal(d, basis.policy_facts, snapshot.entries)))
+  # Everything inventory_basis_v1 returns except inputs_sha256. That digest also
+  # covers memos on the pooled entries and the Book's whole unit list, so as a
+  # saved figure it would go stale on edits that change no figure here.
+  basis_figures: >-
+    {'primitive_version': basis.primitive_version, 'policy': basis.policy, 'policy_source': basis.policy_source,
+     'method': basis.method, 'positions': basis.positions, 'disposals': basis.disposals, 'policy_facts': basis.policy_facts}
 result: >-
   {'period_from': from, 'period_to': to, 'income_category': 'miscellaneous',
    'realized_fx_gain': sum(interpreted.map(d, d.gain)) + source_guard, 'remaining_allocation_cost': sum(basis.positions.map(p, p.basis)),
-   'remaining_carrying_value': sum(basis.positions.map(p, p.carrying)), 'basis': basis}
+   'remaining_carrying_value': sum(basis.positions.map(p, p.carrying)), 'basis': basis_figures}
 report:
   title: {en: Realized foreign-exchange gain, ja: 外貨の為替差損益（実現分）}
   sections:
