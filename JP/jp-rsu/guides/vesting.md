@@ -195,10 +195,12 @@ above. It is neither separately calculated taxable salary nor tax payable.
 Combine it with other salary receipts before applying the salary-income
 deduction.
 
-Saved figures record `inputs_sha256` and the versioned source contract. They
-replay against the retained package and unchanged source facts; changed source
-facts no longer match the saved result. Securities/FX policy snapshots and basis
-continuation belong to the separately selected packages.
+Saved figures record the package release and the versioned source contract.
+`iris validate` recalculates them from the Book's posted journals with the
+retained package and reports a saved result whose figures no longer match. A
+change elsewhere in the Book that leaves these figures as they were is not
+reported. Securities/FX policy snapshots and basis continuation belong to the
+separately selected packages.
 
 ## Sources
 
