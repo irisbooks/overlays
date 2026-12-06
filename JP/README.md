@@ -61,8 +61,7 @@ your 税理士 can check it:
   ([No.2080](https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm)).
 - **Business-use share (家事按分).** Household-related costs need records that
   distinguish the business portion
-  ([No.2210](https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm));
-  `iris allocation` splits a charge by the fraction you confirm.
+  ([No.2210](https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm)).
 - **Fund units.** Repeated purchases have a statutory acquisition-cost method
   ([No.1464](https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1464.htm));
   a FIFO or moving-average label in the book is a management choice, not a tax

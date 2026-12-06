@@ -78,10 +78,8 @@ Existing Books keep their selections until you change them.
 |---|---|
 | Preview journal completion | `iris journal complete <journal>` |
 | Apply a reviewed completion | `iris journal complete --apply --revision HASH <journal>` |
-| Inspect journal/evidence links | `iris references <path>` |
 | Check the Book / apply reviewed derived values | `iris validate` / `iris validate --apply` |
 | Preview a calculation / save its reviewed result | `iris overlay recipe <id> --set name=value` / add `--apply --out PATH` |
-| Inspect or enable retries for rejected sync operations | `iris sync issues list --json` / `iris sync issues retry` |
 
 Calculations and completion preview by default. For recipes, `--out PATH` alone
 also remains a preview; writing requires `--apply`. Selection and upgrade perform
@@ -97,8 +95,7 @@ Use an engine with the current CLI command surface as well as the package's bind
 `iris journal complete --help`, `iris validate --help` and `iris overlay recipe
 --help` before using these packages. The former CLI names
 `autocomplete`, `show` and `attention` are removed; local MCP uses
-`complete_journal`, `list_sync_issues` and `retry_sync_issues`. The golden-test
-`autocomplete` field remains unchanged.
+`complete_journal`. The golden-test `autocomplete` field remains unchanged.
 
 ## Read a task with an AI assistant
 
