@@ -33,7 +33,7 @@
 ## 年度中の記録
 
 - **領収書**：領収書ごとに明細を分けて記録するのは、作業上の方針です。白色申告の記帳については、日々の合計を記載する方法も国税庁が説明しています（[No.2080](https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm)）。
-- **家事按分**：家事関連費は、事業分を区分できる記録が必要です（[No.2210](https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm)）。`iris allocation` は、確認した割合で費用を分けます。
+- **家事按分**：家事関連費は、事業分を区分できる記録が必要です（[No.2210](https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm)）。
 - **投資信託**：複数回購入した場合の取得費には、法令上の計算方法があります（[No.1464](https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1464.htm)）。帳簿で指定する FIFO・移動平均は管理上の選択で、税務上の判断を示すものではありません。基準価額は10,000口当たりで表示されます。NISA 口座の場合は、証券会社が示す口座区分、[金融庁の制度説明](https://www.fsa.go.jp/policy/nisa2/know/index.html)、[最新の対象商品](https://www.fsa.go.jp/policy/nisa2/products/)を確認してください。
 - **即時償却する少額資産**：購入は資産の勘定科目に計上し、`iris asset depreciate --apply` で償却します。費用にも計上すると二重計上になります。少額の品目に資産ファイルを作るかどうかは、帳簿の持ち主が決めます。一括償却資産（`toku_rei: ikkatsu_3yr`）には未対応です。証憑を残し、どう処理したかを `notes/open-questions.md` に記録してください。
 - **除却・売却**：記録した償却表のうち、除却・売却した年度の行は、保有した月数で月割にします。売却代金と帳簿価額の差額は、固定資産売却益、固定資産売却損、除却損のいずれかに計上します。

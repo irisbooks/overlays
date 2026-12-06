@@ -53,10 +53,8 @@ iris overlay example journal-balance.journal 'tests/autocomplete.yaml#money-only
 |---|---|
 | 仕訳補完の候補を確認 | `iris journal complete <journal>` |
 | 確認した補完を適用 | `iris journal complete --apply --revision HASH <journal>` |
-| 仕訳と証憑の参照関係を確認 | `iris references <path>` |
 | 帳簿を検証 / 確認した項目補完を適用 | `iris validate` / `iris validate --apply` |
 | 計算結果を確認 / 確認した結果を保存 | `iris overlay recipe <id> --set name=value` / `--apply --out PATH` を追加 |
-| 同期で拒否された操作の確認・再試行の準備 | `iris sync issues list --json` / `iris sync issues retry` |
 
 計算と仕訳補完は、既定では結果を表示するだけです。レシピは `--out PATH` を付けただけでは書き込まず、保存するには `--apply` も必要です。反対に、パッケージの選択と更新は既定でそのまま実行され、`--dry-run` を付けたときだけ変更内容の確認で止まります。
 
@@ -64,7 +62,7 @@ iris overlay example journal-balance.journal 'tests/autocomplete.yaml#money-only
 
 上の例は帳簿フォルダーで実行します。別の場所から実行するときは `--book-path PATH` で帳簿を指定し、サーバーの帳簿を操作するときは `--book-id ID` を使います。CLI のフラグは引数の前後どちらに置いてもかまいません。`--` より後ろはフラグとして解釈しません。
 
-パッケージのバインディングだけでなく、ここに書いた CLI コマンドに対応したエンジンも必要です。パッケージを使う前に、`iris journal complete --help`、`iris validate --help`、`iris overlay recipe --help` で使い方を確認してください。CLI の旧名 `autocomplete`・`show`・`attention` は削除しました。ローカル MCP のツール名は `complete_journal`・`list_sync_issues`・`retry_sync_issues` です。テストの `autocomplete` 項目の名前は変わりません。
+パッケージのバインディングだけでなく、ここに書いた CLI コマンドに対応したエンジンも必要です。パッケージを使う前に、`iris journal complete --help`、`iris validate --help`、`iris overlay recipe --help` で使い方を確認してください。CLI の旧名 `autocomplete`・`show`・`attention` は削除しました。ローカル MCP のツール名は `complete_journal` です。テストの `autocomplete` 項目の名前は変わりません。
 
 ## AI アシスタントでタスクを確認する
 
