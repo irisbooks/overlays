@@ -43,9 +43,9 @@ with the owner or their tax accountant which applies:
 
 | Figure | Meaning |
 |---|---|
-| `taxable_base_10`, `taxable_base_8`, `taxable_base` | Sales without tax, below JPY 1,000 dropped at each rate |
-| `sales_tax` | National tax on that base: 7.8%, or 6.24% at the reduced rate |
-| `deductible_10`, `deductible_8`, `deductible_tax` | National tax deducted |
+| `taxable_base_10`, `taxable_base_8`, `taxable_base_1`, `taxable_base` | Sales without tax, below JPY 1,000 dropped at each rate |
+| `sales_tax` | National tax on that base: 7.8%, 6.24% at the reduced rate, 0.78% for food at 1% |
+| `deductible_10`, `deductible_8`, `deductible_1`, `deductible_tax` | National tax deducted |
 | `national_tax` | Below JPY 100 dropped; a refund is negative and keeps every yen |
 | `local_tax` | 22/78 of `national_tax`, rounded the same way |
 | `total` | National and local tax together |
@@ -63,20 +63,34 @@ slightly from the return.
 
 ## Check coverage before calculation
 
-The recipes use posted lines at 10%, reduced 8% (`8r`) and old 8% (`8o`). A period
+The recipes use posted lines at 10%, reduced 8% (`8r`), food at 1% (`1`) and old 8% (`8o`). A period
 with a taxable line at another rate is refused. `rate_split: old_8_present` means
 old 8% lines are included: their national share is 6.3%, not 6.24%, so `return`
 isn't usable and the return needs its old-rate schedules. `from` and `to` must
 match the confirmed tax period.
 
-**Food at 1% isn't supported yet.** From 2027-04-01 through 2029-03-31 food sold
-at the reduced rate is taxed at 1%. Do not record those lines as `8r`.
+**Food at 1%.** From 2027-04-01 through 2029-03-31 food that was taxed at 8% is
+taxed at 1%. Review the `8r` lines dated in that period first: the recipes take
+the recorded rate, and some 8% lines are correct. The
+[classification guide](../../jp-tax-classification/guides/classification.md#food-at-1)
+lists them. Then:
+
+- **General taxation.** 1% purchases are deducted like the others. A food seller
+  often pays more tax on purchases than it collects, which gives a refund.
+- **Simplified taxation and the specials.** All the tax on 1% sales is deducted,
+  whatever the business class, so those sales add nothing to the amount due. The
+  other sales use their usual percentage, and the 75% rule leaves 1% sales out.
+- **Choosing a method.** Only general taxation can give that refund. For the tax
+  period that includes 2027-04-01, special rules let a food seller leave
+  simplified taxation, or become taxable, by a notice filed during the period.
+  Ask the tax accountant before choosing. Interim payments also have a special
+  calculation, which these recipes don't include.
 
 Record these so that the figures are right:
 
 - **Amounts.** Tax-inclusive Books record gross amounts, tax-exclusive Books net.
 - **Purchases without a qualifying invoice on a tax-exclusive Book.** Record the
-  price without its full 10% or 8%: 10,000 for a payment of 11,000, even when
+  price without its full 10%, 8% or 1%: 10,000 for a payment of 11,000, even when
   only part of the tax is posted to 仮払消費税. If the line includes the
   non-deductible part, the deduction comes out too high.
 - **Purchases deductible without an invoice.** Record `invoice: true` where the law
@@ -104,7 +118,7 @@ Non-invoice purchase deduction uses the purchase date:
 | From 2031-10-01 | 0% |
 
 The simplified recipe requires a valid election and a business class from 1 to 6
-on every taxable sale, or a confirmed Book default. Give `deemed_pct` a percentage
+on every taxable sale except food at 1%, or a confirmed Book default. Give `deemed_pct` a percentage
 for each class used; a class without one is refused.
 
 ## Preview, then save a reviewed result
@@ -152,4 +166,5 @@ worked examples, the [calculation examples](../tests/filings.yaml) and the
 [NTA return guides](https://www.nta.go.jp/publication/pamph/01.htm),
 [NTA invoice Q&A 126 (purchase tax methods)](https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/qa/126.pdf) and
 [130 (purchases without an invoice)](https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/qa/130.pdf),
-[NTA food rate change](https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/zeiritsuhikisage.htm).
+[NTA food rate change](https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/zeiritsuhikisage.htm) and
+[its Q&A](https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/0026011-135-03.pdf).

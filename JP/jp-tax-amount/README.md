@@ -7,7 +7,7 @@ It calculates net amount × rate / 100 and truncates fractional yen.
 
 ## Before use
 
-Requires [jp-tax-classification@2026.10.1](../jp-tax-classification/README.md).
+Requires [jp-tax-classification@2026.12.1](../jp-tax-classification/README.md).
 Tax-inclusive Books receive no proposal, and existing amounts are preserved.
 Review invoice rounding before applying. The proposal does not create a separate
 tax posting. The filing package is optional.

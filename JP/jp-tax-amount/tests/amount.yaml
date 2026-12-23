@@ -65,6 +65,16 @@ cases:
       expect: []
       propose:
         - {id: tax.amount, line: 0, field: tax.amount, value: "1000"}
+    - name: food at 1% is proposed at 1%
+      book: {region: JP, currency: JPY, scale: 0, consumption_tax: {status: taxable, accounting: tax_excluded, method: general}}
+      journal:
+        date: 2027-04-01
+        lines:
+            - {account: '費用:仕入', debit: 12345, tax: {category: taxable_purchase, rate: 1, invoice: true}}
+            - {account: '資産:現金', credit: 12345}
+      expect: []
+      propose:
+        - {id: tax.amount, line: 0, field: tax.amount, value: "123"}
     - name: tax-included postings produce no proposal
       book: *general
       journal:

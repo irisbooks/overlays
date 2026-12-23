@@ -9,9 +9,9 @@ reviewed result under `filings/` with its calculation provenance.
 
 ## Before use
 
-Requires [jp-tax-classification](../jp-tax-classification/README.md) 2026.10.1 or later,
+Requires [jp-tax-classification](../jp-tax-classification/README.md) 2026.12.1 or later,
 but not `jp-tax-amount`. Read the guide to choose the calculation the business files with
-and to see what it covers: 10% and 8% lines only. The result is a calculation aid. Statutory return preparation and submission are separate work.
+and to see what it covers: 10%, 8% and 1% lines only. The result is a calculation aid. Statutory return preparation and submission are separate work.
 
 See [availability and engine requirements](../../README.md#choose-a-package) and
 [package installation and selection](../../README.md#use-packages-in-a-book).

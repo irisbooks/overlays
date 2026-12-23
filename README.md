@@ -30,7 +30,7 @@ root. Folder names organize the source; package IDs, version pins and selection
 behavior are unchanged.
 
 `jp-tax-amount` and `jp-tax-filing` each require
-`jp-tax-classification@2026.10.1`. They do not require one another. Include every
+`jp-tax-classification@2026.12.1`. They do not require one another. Include every
 dependency explicitly when selecting packages. The other packages are independent;
 category names only help you find them.
 

@@ -7,7 +7,9 @@
 # `return` is the form's own calculation (付表4-3・5-3): national tax only, the
 # deemed deduction weighted across classes, then local tax. deemed_rule picks
 # the ordinary formula or the 75% rule (消費税法施行令57条); figures for both
-# are returned so a person can compare them.
+# are returned so a person can compare them. Food at 1% stands apart: its whole
+# sales tax is deducted whatever its class, and it is left out of the 75% rule
+# (令和8年法律第102号4条, 取扱通達6), so only 10% / 8% sales enter the classes.
 id: shouhizei-simplified
 output: figures
 description:
@@ -31,27 +33,30 @@ let:
   default_class: string(business_class(book, {}))
   classes: "['1', '2', '3', '4', '5', '6']"
   sale_rows: by_class.rows.filter(r, r.keys[0] == 'taxable_sale')
+  class_rows: sale_rows.filter(r, r.keys[1] != '1')
   guard: filing_guard(by_class.rows.filter(r, r.keys[0] == 'taxable_sale'), from, to)
   class_guard: >-
-    sale_rows.all(r, (r.keys[2] == '' ? default_class : r.keys[2]) in deemed_pct
+    class_rows.all(r, (r.keys[2] == '' ? default_class : r.keys[2]) in deemed_pct
       && (r.keys[2] == '' ? default_class : r.keys[2]) in classes)
     ? 0 : {}['a taxable sale has no business class 1 to 6, or deemed_pct has no percentage for its class']
   sales_10: sum(sale_rows.filter(r, r.keys[1] == '10').map(r, r.credit - r.debit))
   sales_8: sum(sale_rows.filter(r, r.keys[1] == '8r' || r.keys[1] == '8o').map(r, r.credit - r.debit))
+  sales_1: sum(sale_rows.filter(r, r.keys[1] == '1').map(r, r.credit - r.debit))
   sales_tax_10: tax_of(sales_10, 10, incl)
   sales_tax_8: tax_of(sales_8, 8, incl)
-  sales_tax: sales_tax_10 + sales_tax_8
+  sales_tax_1: tax_of(sales_1, 1, incl)
+  sales_tax: sales_tax_10 + sales_tax_8 + sales_tax_1
   tax_by_class: >-
-    classes.map(c, sum(sale_rows.filter(r, (r.keys[2] == '' ? default_class : r.keys[2]) == c)
+    classes.map(c, sum(class_rows.filter(r, (r.keys[2] == '' ? default_class : r.keys[2]) == c)
                                 .map(r, tax_of(r.credit - r.debit, rate_pct(r.keys[1]), incl))))
   deemed_by_class: >-
     classes.map(c, tax_by_class[int(c) - 1] * (c in deemed_pct ? int(deemed_pct[c]) : 0) / 100)
-  deductible_tax: sum(deemed_by_class)
+  deductible_tax: sum(deemed_by_class) + sales_tax_1
   net_tax: sales_tax - deductible_tax
   # One entry per class with sales: its percentage, sales without tax and
   # national tax at each rate.
   shares: >-
-    classes.filter(c, sale_rows.exists(r, (r.keys[2] == '' ? default_class : r.keys[2]) == c)).map(c, {
+    classes.filter(c, class_rows.exists(r, (r.keys[2] == '' ? default_class : r.keys[2]) == c)).map(c, {
       'class': c, 'pct': c in deemed_pct ? int(deemed_pct[c]) : 0,
       'net_10': net_of(class_sales(sale_rows, c, default_class, ['10']), 10, incl),
       'net_8': net_of(class_sales(sale_rows, c, default_class, ['8r', '8o']), 8, incl)})
@@ -64,6 +69,8 @@ let:
   base_8: return_base(sales_8, 8, incl)
   basis_10: national_on_base(base_10, 10)
   basis_8: national_on_base(base_8, 8)
+  base_1: return_base(sales_1, 1, incl)
+  food: national_on_base(base_1, 1)
   standard_rule: >-
     shares.size() == 1
     ? {'classes': shares[0]['class'], 'd10': basis_10 * shares[0].pct / 100, 'd8': basis_8 * shares[0].pct / 100}
@@ -94,17 +101,18 @@ result: >-
     'accounting': incl ? 'tax_included' : 'tax_excluded',
     'sales_10': sales_10, 'sales_tax_10': sales_tax_10,
     'sales_8': sales_8, 'sales_tax_8': sales_tax_8,
+    'sales_1': sales_1, 'sales_tax_1': sales_tax_1,
     'sales_tax': sales_tax,
     'sales_tax_class_1': tax_by_class[0], 'sales_tax_class_2': tax_by_class[1], 'sales_tax_class_3': tax_by_class[2],
     'sales_tax_class_4': tax_by_class[3], 'sales_tax_class_5': tax_by_class[4], 'sales_tax_class_6': tax_by_class[5],
     'deductible_tax': deductible_tax,
     'net_tax': net_tax,
     'payable': (net_tax >= 0 ? floor_to(net_tax, 100) : net_tax) + guard + class_guard,
-    'deduction_standard': standard_rule.d10 + standard_rule.d8,
-    'deduction_share_75': best_75.size() > 0 ? best_75[0].d10 + best_75[0].d8 : 0,
+    'deduction_standard': standard_rule.d10 + standard_rule.d8 + food,
+    'deduction_share_75': best_75.size() > 0 ? best_75[0].d10 + best_75[0].d8 + food : 0,
     'share_75_classes': best_75.size() > 0 ? best_75[0].classes : '',
     'rate_split': sale_rows.exists(r, r.keys[1] == '8o') ? 'old_8_present' : 'none',
-    'return': return_amounts(base_10, base_8, chosen.d10, chosen.d8)
+    'return': return_amounts(base_10, base_8, base_1, chosen.d10, chosen.d8, food)
   }
 report:
   title: {en: Consumption tax figures (simplified taxation), ja: 消費税の計算（簡易課税）}
@@ -119,10 +127,12 @@ report:
         - {key: rate_split, label: {en: Old 8% lines, ja: 旧税率8%の明細}, kind: text, values: {none: {en: None, ja: なし}, old_8_present: {en: 'Present: the return needs its old-rate schedules', ja: あり（申告書では旧税率用の付表が必要）}}}
         - {key: return.taxable_base_10, label: {en: Taxable base at 10% (below JPY 1000 dropped), ja: 課税標準額 10%（1,000円未満切捨て）}, kind: amount}
         - {key: return.taxable_base_8, label: {en: Taxable base at 8% (below JPY 1000 dropped), ja: 課税標準額 8%（1,000円未満切捨て）}, kind: amount}
+        - {key: return.taxable_base_1, label: {en: Taxable base at 1% (below JPY 1000 dropped), ja: 課税標準額 1%（1,000円未満切捨て）}, kind: amount}
         - {key: return.taxable_base, label: {en: Taxable base, ja: 課税標準額（合計）}, kind: amount}
         - {key: return.sales_tax, label: {en: National tax on the base, ja: 消費税額（国税）}, kind: amount}
         - {key: return.deductible_10, label: {en: Deduction at 10% (national), ja: 控除税額 10%（国税）}, kind: amount}
         - {key: return.deductible_8, label: {en: Deduction at 8% (national), ja: 控除税額 8%（国税）}, kind: amount}
+        - {key: return.deductible_1, label: {en: Deduction at 1% (national), ja: 控除税額 1%（国税）}, kind: amount}
         - {key: return.deductible_tax, label: {en: Deduction (national), ja: 控除税額（国税・合計）}, kind: amount}
         - {key: return.national_tax, label: {en: National tax due (refund if negative), ja: 差引税額（国税。マイナスは還付）}, kind: amount}
         - {key: return.local_tax, label: {en: Local tax due (refund if negative), ja: 譲渡割額（地方税。マイナスは還付）}, kind: amount}
@@ -136,8 +146,10 @@ report:
         - {key: sales_tax_10, label: {en: Tax on sales at 10%, ja: 売上の消費税額 10%}, kind: amount}
         - {key: sales_8, label: {en: Taxable sales at 8% (recorded), ja: 課税売上 8%（記帳額）}, kind: amount}
         - {key: sales_tax_8, label: {en: Tax on sales at 8%, ja: 売上の消費税額 8%}, kind: amount}
+        - {key: sales_1, label: {en: Taxable food sales at 1% (recorded), ja: 課税売上 1%・飲食料品（記帳額）}, kind: amount}
+        - {key: sales_tax_1, label: {en: Tax on food sales at 1%, ja: 売上の消費税額 1%}, kind: amount}
         - {key: sales_tax, label: {en: Tax on sales, ja: 売上の消費税額（合計）}, kind: amount}
-    - title: {en: Tax on sales by business class, ja: 事業区分別の売上の消費税額}
+    - title: {en: Tax on sales by business class (without food at 1%), ja: 事業区分別の売上の消費税額（1%の飲食料品を除く）}
       figures:
         - {key: sales_tax_class_1, label: {en: Class 1, ja: 第1種事業}, kind: amount}
         - {key: sales_tax_class_2, label: {en: Class 2, ja: 第2種事業}, kind: amount}
@@ -147,6 +159,6 @@ report:
         - {key: sales_tax_class_6, label: {en: Class 6, ja: 第6種事業}, kind: amount}
     - title: {en: Combined estimate, ja: 国税・地方税をまとめた概算}
       figures:
-        - {key: deductible_tax, label: {en: Deemed input tax, ja: みなし仕入率による控除税額}, kind: amount}
+        - {key: deductible_tax, label: {en: Deemed input tax (food at 1% in full), ja: みなし仕入率による控除税額（1%の飲食料品は全額）}, kind: amount}
         - {key: net_tax, label: {en: Tax on sales less deemed input tax, ja: 差引税額}, kind: amount}
         - {key: payable, label: {en: Reference balance (rounded down to JPY 100), ja: 差引税額の参考額（100円未満切捨て）}, kind: amount}

@@ -24,12 +24,35 @@ confirmed Book-level `consumption_tax.business_class` can supply the default.
 | Field | Accepted values |
 |---|---|
 | `category` | `taxable_sale`, `taxable_purchase`, `exempt_sale`, `exempt_purchase`, `export_sale`, `out_of_scope`, `securities_sale` |
-| `rate` | `10` (standard), `8r` (reduced), `8o`, `5`, `3` (historical); export sales use `0` or omit the rate |
+| `rate` | `10` (standard), `8r` (reduced), `1` (food from 2027-04-01 through 2029-03-31), `8o`, `5`, `3` (historical); export sales use `0` or omit the rate |
 | `invoice` | YAML `true` or `false`, when recorded |
 
 Tax-inclusive journal amounts are gross; tax-exclusive amounts are net. Confirm
 evidence, category, the rate for the transaction date and amount basis yourself.
 Accepting a rate token does not establish that it applies to the transaction.
+
+## Food at 1%
+
+From 2027-04-01 through 2029-03-31, food and drink that would be taxed at the
+reduced 8% is taxed at 1%. Record it as `rate: 1`, for sales and purchases alike.
+Alcohol and eating out stay at 10%. An entry dated before 2027-04-01 with rate 1
+is refused. Under simplified taxation, a 1% sale needs no `business_class`.
+
+`8r` stays correct for these, even inside that period, so `iris validate` can't
+tell you that an `8r` line should have been 1%. Check each one:
+
+- newspaper subscriptions;
+- food under a subscription contract made before 2027-01-01, for the part paid
+  before 2027-04-01;
+- mail-order food whose terms were published before 2027-01-01 and that was
+  ordered before 2027-04-01;
+- returns, discounts and rebates on food sold at 8%.
+
+The two contract exceptions are not optional, but they don't apply when the
+contract or the published terms already provide for 1%. For a purchase, use the
+rate on the seller's invoice: goods shipped on March 30 at 8% stay at 8% even if
+they arrive in April. Food delivered from 2029-04-01 is `8r` again, whatever the
+contract date, and a return of food sold at 1% keeps rate 1.
 
 From the Book folder, replace the journal path and inspect the recorded inputs:
 
@@ -78,4 +101,5 @@ See [settings and classification examples](../tests/classification.yaml),
 
 ## Primary references
 
-[NTA consumption-tax reform guidance](https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/invoice-review/).
+[NTA consumption-tax reform guidance](https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/invoice-review/),
+[NTA food rate change and Q&A](https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/zeiritsuhikisage.htm).

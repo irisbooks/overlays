@@ -2,7 +2,7 @@ id: jp-tax-filing
 version: 2026.12.1
 requires_bindings: 6
 region: JP
-requires_overlays: {jp-tax-classification: ['2026.10.1']}
+requires_overlays: {jp-tax-classification: ['2026.12.1']}
 description: Prepare consumption-tax figures for a return under general or simplified taxation or the 20% / 30% specials, with the national and local amounts.
 fixes:
   - versions: ['2026.10.1', '2026.11.1', '2026.11.2', '2026.11.3', '2026.11.4']

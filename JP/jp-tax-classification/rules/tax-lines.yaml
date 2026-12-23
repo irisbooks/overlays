@@ -41,25 +41,25 @@ rules:
       line: line_index
       category: category(line)
     message:
-      en: "lines[{{.line}}].tax: {{.category}} requires a rate (10 | 8r | 8o | 5 | 3)"
-      ja: "lines[{{.line}}].tax: {{.category}} には税率（10 | 8r | 8o | 5 | 3 のいずれか）が必要です"
+      en: "lines[{{.line}}].tax: {{.category}} requires a rate (10 | 8r | 1 | 8o | 5 | 3)"
+      ja: "lines[{{.line}}].tax: {{.category}} には税率（10 | 8r | 1 | 8o | 5 | 3 のいずれか）が必要です"
 
   - id: tax.rate-unknown
     target: line
     when: classified(book, line) && rated(category(line)) && rate(line) != ''
-    assert: rate(line) in ['10', '8r', '8o', '5', '3', '0']
+    assert: rate(line) in ['10', '8r', '1', '8o', '5', '3', '0']
     args:
       line: line_index
       got: quote(rate(line))
     message:
-      en: "lines[{{.line}}].tax: unknown rate {{.got}} (expected 10 | 8r | 8o | 5 | 3)"
-      ja: "lines[{{.line}}].tax: 税率 {{.got}} は使えません（使える値: 10 | 8r | 8o | 5 | 3）"
+      en: "lines[{{.line}}].tax: unknown rate {{.got}} (expected 10 | 8r | 1 | 8o | 5 | 3)"
+      ja: "lines[{{.line}}].tax: 税率 {{.got}} は使えません（使える値: 10 | 8r | 1 | 8o | 5 | 3）"
 
   - id: tax.rate-positive
     target: line
     when: >-
       classified(book, line) && rated(category(line))
-      && rate(line) in ['10', '8r', '8o', '5', '3', '0']
+      && rate(line) in ['10', '8r', '1', '8o', '5', '3', '0']
     assert: rate(line) != '0'
     args:
       line: line_index
@@ -67,6 +67,22 @@ rules:
     message:
       en: "lines[{{.line}}].tax: {{.category}} requires a positive rate, not 0"
       ja: "lines[{{.line}}].tax: {{.category}} には 0 より大きい税率が必要です"
+
+  # The 1% food rate (令和8年法律第102号2条) starts on 2027-04-01. There is no check
+  # after 2029-03-31, because a return of food sold at 1% keeps 1%, and none on
+  # 8r inside the window: newspapers, prepaid subscriptions and mail orders from
+  # before the change, and returns of earlier sales stay at 8%.
+  - id: tax.rate-1-start
+    target: line
+    when: >-
+      classified(book, line) && rated(category(line)) && rate(line) == '1'
+      && has(journal.date)
+    assert: journal.date >= date('2027-04-01')
+    args:
+      line: line_index
+    message:
+      en: "lines[{{.line}}].tax: rate 1 (food) starts on 2027-04-01; before that, reduced-rate food is 8r"
+      ja: "lines[{{.line}}].tax: 税率 1（飲食料品）は2027年4月1日からです。それより前の軽減税率の取引は 8r で記録してください"
 
   # 非課税 / 不課税 / 有価証券譲渡 carry no rate.
   - id: tax.rate-not-allowed
@@ -85,12 +101,13 @@ rules:
 
   # 簡易課税: each 課税売上 line needs a みなし仕入率 事業区分 (第1〜6種),
   # per line or as the book default — the engine cannot derive it at
-  # filing time.
+  # filing time. Food at 1% needs none: its whole sales tax is deducted
+  # whatever the class (令和8年法律第102号4条).
   - id: tax.business-class-required
     target: line
     when: >-
       classified(book, line) && tax_method(book) == 'simplified'
-      && category(line) == 'taxable_sale'
+      && category(line) == 'taxable_sale' && rate(line) != '1'
     let:
       bc: business_class(book, line)
     assert: bc >= 1 && bc <= 6
