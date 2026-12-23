@@ -85,8 +85,8 @@ cases:
         sales_tax: 11600
         net_tax: 5000
         payable: 5000
-        # (110,000 + 21,600 + 30,000) / (… + 5,000) = 161,600 / 166,600 → 97.00%
-        taxable_sales_ratio_bp: 9699
+        # without tax: (100,000 + 20,000 + 30,000) / (… + 5,000) = 150,000 / 155,000
+        taxable_sales_ratio_bp: 9677
         accounting: tax_included
         period_from: "2026-01-01"
         period_to: "2026-12-31"

@@ -14,7 +14,7 @@
 | 仕訳補完 | [inventory-disposal](inventory-disposal/README.ja.md) | 数量・決済額・取得履歴から売却原価と損益を提案 | [2026.10.1](https://github.com/irisbooks/overlays/releases/tag/inventory-disposal%402026.10.1) |
 | 日本の消費税 | [jp-tax-classification](JP/jp-tax-classification/README.ja.md) | 帳簿の税設定と仕訳明細の税区分を検証 | [2026.10.1](https://github.com/irisbooks/overlays/releases/tag/jp-tax-classification%402026.10.1) |
 | 日本の消費税 | [jp-tax-amount](JP/jp-tax-amount/README.ja.md) | 税抜明細に未入力の税額を提案 | [2026.10.1](https://github.com/irisbooks/overlays/releases/tag/jp-tax-amount%402026.10.1) |
-| 日本の消費税 | [jp-tax-filing](JP/jp-tax-filing/README.ja.md) | 本則課税・簡易課税の計算資料を作成 | [2026.10.1](https://github.com/irisbooks/overlays/releases/tag/jp-tax-filing%402026.10.1) |
+| 日本の消費税 | [jp-tax-filing](JP/jp-tax-filing/README.ja.md) | 本則課税・簡易課税・2割特例・3割特例の計算資料を作成 | [2026.10.1](https://github.com/irisbooks/overlays/releases/tag/jp-tax-filing%402026.10.1) |
 | 日本の固定資産 | [jp-small-asset-deduction](JP/jp-small-asset-deduction/README.ja.md) | 少額資産特例の取得日別の金額基準と年間限度額を検証 | [2026.10.1](https://github.com/irisbooks/overlays/releases/tag/jp-small-asset-deduction%402026.10.1) |
 | 日本の固定資産 | [jp-declining-balance](JP/jp-declining-balance/README.ja.md) | 12か月分の定率法による償却表を計算 | [2026.10.1](https://github.com/irisbooks/overlays/releases/tag/jp-declining-balance%402026.10.1) |
 | 日本の株式報酬 | [jp-rsu](JP/jp-rsu/README.ja.md) | RSU の権利確定時の評価額を計算し、仕訳を補完して追加の給与収入を年単位で集計 | [2026.11.1](https://github.com/irisbooks/overlays/releases/tag/jp-rsu%402026.11.1) |

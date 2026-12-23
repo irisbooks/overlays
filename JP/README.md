@@ -85,9 +85,9 @@ recorded filings plus this year's official form, and keep prepared forms in the
 Book under `compiled/jp/<form>/`.
 
 - **消費税.** The 課税期間 is the calendar year for an individual and the fiscal
-  year for a corporation. jp-tax-filing's figures exclude the national/local
-  (国税/地方税) split and the rounding of the 課税標準額 down to ¥1,000; apply
-  them from the recorded figures. On a 税抜経理 Book, book the amount
+  year for a corporation. jp-tax-filing's `return` figures
+  give the 課税標準額 and the national and local (国税/地方税) amounts; its guide
+  says how to choose the calculation and what to adjust yourself. On a 税抜経理 Book, book the amount
   jp-tax-amount proposes on 仮払消費税 / 仮受消費税.
 - **固定資産台帳 and 別表16.** Use the asset files with `iris export assets` and
   `iris asset schedule`, run in that year's book. Take `opening_nbv`, `period_dep`,
