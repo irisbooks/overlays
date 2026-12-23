@@ -39,14 +39,14 @@ cases:
     journal: {lines: [{account: 収益:売上, credit: 11000, tax: {category: taxable_sale}}]}
     expect:
       - rule: tax.rate-required
-        en: "lines[0].tax: taxable_sale requires a rate (10 | 8r | 8o | 5 | 3)"
-        ja: "lines[0].tax: taxable_sale には税率（10 | 8r | 8o | 5 | 3 のいずれか）が必要です"
+        en: "lines[0].tax: taxable_sale requires a rate (10 | 8r | 1 | 8o | 5 | 3)"
+        ja: "lines[0].tax: taxable_sale には税率（10 | 8r | 1 | 8o | 5 | 3 のいずれか）が必要です"
 
   - name: unknown rate token
     journal: {lines: [{account: 費用:会議費, debit: 11000, tax: {category: taxable_purchase, rate: "9"}}]}
     expect:
       - rule: tax.rate-unknown
-        en: 'lines[0].tax: unknown rate "9" (expected 10 | 8r | 8o | 5 | 3)'
+        en: 'lines[0].tax: unknown rate "9" (expected 10 | 8r | 1 | 8o | 5 | 3)'
 
   - name: rated category with rate 0
     journal: {lines: [{account: 費用:会議費, debit: 11000, tax: {category: taxable_purchase, rate: "0"}}]}
@@ -87,8 +87,34 @@ cases:
         - {account: 収益:売上, credit: 11000, tax: {category: taxable_sale}}
     expect:
       - rule: tax.rate-required
-        en: "lines[1].tax: taxable_sale requires a rate (10 | 8r | 8o | 5 | 3)"
+        en: "lines[1].tax: taxable_sale requires a rate (10 | 8r | 1 | 8o | 5 | 3)"
         args: {line: "1"}
+
+  # ---- food at 1% --------------------------------------------------------
+
+  - name: food at 1% from 2027-04-01
+    journal: {date: 2027-04-01, lines: [{account: 収益:売上, credit: 10100, tax: {category: taxable_sale, rate: 1}}]}
+    expect: []
+
+  - name: food at 1% before 2027-04-01
+    journal: {date: 2027-03-31, lines: [{account: 費用:仕入, debit: 10100, tax: {category: taxable_purchase, rate: "1", invoice: true}}]}
+    expect:
+      - rule: tax.rate-1-start
+        en: "lines[0].tax: rate 1 (food) starts on 2027-04-01; before that, reduced-rate food is 8r"
+        ja: "lines[0].tax: 税率 1（飲食料品）は2027年4月1日からです。それより前の軽減税率の取引は 8r で記録してください"
+
+  - name: a return of 1% food after the window keeps its rate
+    journal: {date: 2029-04-02, lines: [{account: 収益:売上, debit: 1010, tax: {category: taxable_sale, rate: 1}}]}
+    expect: []
+
+  - name: 8% reduced lines stay valid during the food window
+    journal: {date: 2027-05-01, lines: [{account: 費用:新聞図書費, debit: 4900, tax: {category: taxable_purchase, rate: 8r, invoice: true}}]}
+    expect: []
+
+  - name: 簡易課税 food at 1% needs no 事業区分
+    book: {region: JP, currency: JPY, scale: 0, consumption_tax: {status: taxable, accounting: tax_included, method: simplified}}
+    journal: {date: 2027-04-01, lines: [{account: 収益:売上, credit: 10100, tax: {category: taxable_sale, rate: 1}}]}
+    expect: []
 
   # ---- 簡易課税 事業区分 -----------------------------------------------
 

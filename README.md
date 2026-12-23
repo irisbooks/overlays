@@ -17,7 +17,7 @@ The packages below are signed releases.
 | Journal completion | [inventory-disposal](inventory-disposal/README.md) | Proposes disposal cost and gain/loss from quantities, settlement and acquisition history | [2026.10.1](https://github.com/irisbooks/overlays/releases/tag/inventory-disposal%402026.10.1) |
 | Japanese consumption tax | [jp-tax-classification](JP/jp-tax-classification/README.md) | Checks recorded tax settings and journal line classifications | [2026.10.1](https://github.com/irisbooks/overlays/releases/tag/jp-tax-classification%402026.10.1) |
 | Japanese consumption tax | [jp-tax-amount](JP/jp-tax-amount/README.md) | Proposes missing tax amounts on tax-exclusive journal lines | [2026.10.1](https://github.com/irisbooks/overlays/releases/tag/jp-tax-amount%402026.10.1) |
-| Japanese consumption tax | [jp-tax-filing](JP/jp-tax-filing/README.md) | Calculates supporting figures for general or simplified taxation | [2026.10.1](https://github.com/irisbooks/overlays/releases/tag/jp-tax-filing%402026.10.1) |
+| Japanese consumption tax | [jp-tax-filing](JP/jp-tax-filing/README.md) | Calculates return figures for general or simplified taxation and the 20% / 30% specials | [2026.10.1](https://github.com/irisbooks/overlays/releases/tag/jp-tax-filing%402026.10.1) |
 | Japanese fixed assets | [jp-small-asset-deduction](JP/jp-small-asset-deduction/README.md) | Checks acquisition-date limits and the annual small-asset deduction cap | [2026.10.1](https://github.com/irisbooks/overlays/releases/tag/jp-small-asset-deduction%402026.10.1) |
 | Japanese fixed assets | [jp-declining-balance](JP/jp-declining-balance/README.md) | Calculates full-year declining-balance depreciation schedules | [2026.10.1](https://github.com/irisbooks/overlays/releases/tag/jp-declining-balance%402026.10.1) |
 | Japanese share compensation | [jp-rsu](JP/jp-rsu/README.md) | Calculates RSU vesting value, completes the vesting journal and prepares annual additional salary | [2026.11.1](https://github.com/irisbooks/overlays/releases/tag/jp-rsu%402026.11.1) |
@@ -30,7 +30,7 @@ root. Folder names organize the source; package IDs, version pins and selection
 behavior are unchanged.
 
 `jp-tax-amount` and `jp-tax-filing` each require
-`jp-tax-classification@2026.10.1`. They do not require one another. Include every
+`jp-tax-classification@2026.12.1`. They do not require one another. Include every
 dependency explicitly when selecting packages. The other packages are independent;
 category names only help you find them.
 

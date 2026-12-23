@@ -17,11 +17,11 @@ functions:
         has(b.consumption_tax) && type(b.consumption_tax) == map && has(b.consumption_tax.accounting) && type(b.consumption_tax.accounting) == string ? b.consumption_tax.accounting : ''
     - name: rate_pct
       doc: >-
-        The percentage a rate token stands for: 10 → 10, 8r and 8o → 8, 5 → 5, 3 → 3, everything else 0. A token IS its rate — this is vocabulary, not a lookup.
+        The percentage a rate token stands for: 10 → 10, 8r and 8o → 8, 1 → 1, 5 → 5, 3 → 3, everything else 0. A token IS its rate — this is vocabulary, not a lookup.
       params: [{name: r, type: string}]
       returns: int
       expr: >-
-        r == '10' ? 10 : (r == '8r' || r == '8o') ? 8 : r == '5' ? 5 : r == '3' ? 3 : 0
+        r == '10' ? 10 : (r == '8r' || r == '8o') ? 8 : r == '1' ? 1 : r == '5' ? 5 : r == '3' ? 3 : 0
     - name: bucket_credit
       doc: Total credit of the sums rows whose keys equal ks (0 when none).
       params: [{name: s, type: map}, {name: ks, type: list}]
@@ -60,3 +60,152 @@ functions:
       returns: int
       expr: >-
         inclusive ? amount * pct / (100 + pct) : amount * pct / 100
+    # The return's own arithmetic. Each step drops fractions where the form does:
+    # the base per rate below ¥1,000, each tax below ¥1, the tax payable below
+    # ¥100. 消費税及び地方消費税の確定申告の手引き (令和8年分), 付表1-3 / 2-3 / 4-3 / 5-3:
+    # https://www.nta.go.jp/publication/pamph/01.htm
+    - name: filing_guard
+      doc: >-
+        Refuse a period out of order and any taxable line whose rate these recipes don't calculate, instead of leaving it out of the figures.
+      params: [{name: rows, type: list}, {name: from, type: string}, {name: to, type: string}]
+      returns: int
+      expr: >-
+        date(from) > date(to) ? {}['from must not be after to']
+        : rows.exists(r, r.keys[0] in ['taxable_sale', 'taxable_purchase'] && !(r.keys[1] in ['10', '8r', '8o', '1']))
+        ? {}['taxable lines in this period have a rate other than 10, 8r, 8o or 1; these figures would leave them out'] : 0
+    - name: gross_of
+      doc: The tax-inclusive amount of a recorded amount at rate pct.
+      params: [{name: amount, type: int}, {name: pct, type: int}, {name: inclusive, type: bool}]
+      returns: int
+      expr: "inclusive ? amount : amount + amount * pct / 100"
+    - name: net_of
+      doc: The tax-exclusive amount of a recorded amount at rate pct.
+      params: [{name: amount, type: int}, {name: pct, type: int}, {name: inclusive, type: bool}]
+      returns: int
+      expr: "inclusive ? amount * 100 / (100 + pct) : amount"
+    - name: national_rate
+      doc: >-
+        The national part of a rate in hundredths of a percent: 780 (7.8%) at 10%, 624 at the reduced 8% (消費税法29条) and 78 for food at 1% (令和8年法律第102号2条). The rest of the rate is local tax.
+      params: [{name: pct, type: int}]
+      returns: int
+      expr: "pct == 10 ? 780 : pct == 8 ? 624 : pct == 1 ? 78 : {}['no national rate for this tax rate']"
+    - name: national_on_base
+      doc: National tax on a tax-exclusive amount.
+      params: [{name: base, type: int}, {name: pct, type: int}]
+      returns: int
+      expr: base * national_rate(pct) / 10000
+    - name: national_in_gross
+      doc: National tax inside tax-inclusive purchases, × 7.8/110, × 6.24/108 or × 0.78/101 (消費税法30条1項).
+      params: [{name: gross, type: int}, {name: pct, type: int}]
+      returns: int
+      expr: gross * national_rate(pct) / (100 * (100 + pct))
+    - name: national_non_invoice
+      doc: >-
+        National tax deductible on purchases without a qualifying invoice at one rate: each period's gross × 7.8/110 (6.24/108, 0.78/101) × its percentage, added up before the fraction is dropped (付表の計算表 表ハ⑬・⑭).
+      params: [{name: periods, type: list}, {name: pct, type: int}, {name: inclusive, type: bool}]
+      returns: int
+      expr: >-
+        sum(periods.map(p, gross_of(pct == 10 ? p.purchases_10 : pct == 8 ? p.purchases_8 : p.purchases_1, pct, inclusive) * national_rate(pct) * p.pct))
+        / (10000 * (100 + pct))
+    - name: rounded_div
+      doc: A nonnegative n / d, dropping the fraction or rounding half up.
+      params: [{name: n, type: int}, {name: d, type: int}, {name: half_up, type: bool}]
+      returns: int
+      expr: "half_up ? (2 * n + d) / (2 * d) : n / d"
+    - name: purchase_line_tax
+      doc: >-
+        One purchase line's tax under 積上げ計算, negative for a return. With a qualifying invoice: the recorded tax.amount, else the tax inside the amount (帳簿積上げ計算, 消費税法施行令46条2項), before × 78/100. Without one: national tax × the date's percentage pct (インボイスQ&A 問130), from the line's amount because tax.amount holds the full tax.
+      params: [{name: l, type: map}, {name: qualified, type: bool}, {name: pct, type: int}, {name: inclusive, type: bool}, {name: half_up, type: bool}]
+      returns: int
+      expr: >-
+        (l.debit > 0 ? 1 : -1) * (
+        !qualified ? rounded_div(gross_of(l.debit + l.credit, rate_pct(string(l.tax.rate)), inclusive) * national_rate(rate_pct(string(l.tax.rate))) * pct,
+          10000 * (100 + rate_pct(string(l.tax.rate))), half_up)
+        : has(l.tax.amount) && type(l.tax.amount) == int ? l.tax.amount
+        : rounded_div((l.debit + l.credit) * rate_pct(string(l.tax.rate)), inclusive ? 100 + rate_pct(string(l.tax.rate)) : 100, half_up))
+    - name: period_months
+      doc: Months a tax period covers; a part of a month counts as one.
+      params: [{name: from, type: string}, {name: to, type: string}]
+      returns: int
+      expr: >-
+        (date(to).getFullYear() - date(from).getFullYear()) * 12 + date(to).getMonth() - date(from).getMonth() + 1
+    - name: period_slices
+      doc: The tax period cut at each month's start, with the 経過措置 percentage of that month (its changes fall on the first of a month).
+      params: [{name: from, type: string}, {name: to, type: string}]
+      returns: list
+      expr: >-
+        [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].filter(i, i < period_months(from, to))
+          .map(i, month_add(string(date(from).getFullYear()) + (date(from).getMonth() < 9 ? '-0' : '-') + string(date(from).getMonth() + 1), i))
+          .map(m, {'from': date(m + '-01') > date(from) ? date(m + '-01') : date(from),
+            'to': date(month_add(m, 1) + '-01') - duration('24h') < date(to) ? date(month_add(m, 1) + '-01') - duration('24h') : date(to),
+            'pct': sum(non_invoice_periods().filter(p, p.from <= m + '-01' && p.to >= m + '-01').map(p, p.pct))})
+    - name: purchase_taxes
+      doc: >-
+        One month's 課税仕入 under 積上げ計算, as {kind, tax} for each journal's lines: kind is the rate doubled, one more with a qualifying invoice.
+      params: [{name: entries, type: list}, {name: pct, type: int}, {name: inclusive, type: bool}, {name: half_up, type: bool}]
+      returns: list
+      expr: >-
+        entries.map(j, j.lines.filter(l, has(l.tax) && has(l.tax.category) && l.tax.category == 'taxable_purchase').map(l,
+          has(l.tax.invoice) && l.tax.invoice == true
+          ? {'kind': rate_pct(string(l.tax.rate)) * 2 + 1, 'tax': purchase_line_tax(l, true, pct, inclusive, half_up)}
+          : {'kind': rate_pct(string(l.tax.rate)) * 2, 'tax': purchase_line_tax(l, false, pct, inclusive, half_up)}))
+    - name: accumulated
+      doc: National purchase tax at one rate from each month's purchase_taxes — tax on qualifying invoices added up × 78/100, plus the rest, already national.
+      params: [{name: months, type: list}, {name: pct, type: int}]
+      returns: int
+      expr: >-
+        sum(months.map(m, sum(m.map(ls, sum(ls.filter(x, x.kind == pct * 2 + 1).map(x, x.tax)))))) * 78 / 100
+        + sum(months.map(m, sum(m.map(ls, sum(ls.filter(x, x.kind == pct * 2).map(x, x.tax))))))
+    - name: due
+      doc: A tax balance as filed — payable tax drops what is below ¥100 (国税通則法119条), a refund (negative) keeps every yen.
+      params: [{name: balance, type: int}]
+      returns: int
+      expr: "balance >= 0 ? floor_to(balance, 100) : balance"
+    - name: local_due
+      doc: Local tax on the national balance as filed, at 22/78 (地方税法72条の83).
+      params: [{name: national, type: int}]
+      returns: int
+      expr: due(national * 22 / 78)
+    - name: return_amounts
+      doc: The return's lines from the taxable bases and national deductions per rate. Refunds are negative.
+      params: [{name: base_10, type: int}, {name: base_8, type: int}, {name: base_1, type: int}, {name: deduct_10, type: int}, {name: deduct_8, type: int}, {name: deduct_1, type: int}]
+      returns: map
+      expr: >-
+        [national_on_base(base_10, 10) + national_on_base(base_8, 8) + national_on_base(base_1, 1)].map(t,
+          {'taxable_base_10': base_10, 'taxable_base_8': base_8, 'taxable_base_1': base_1, 'taxable_base': base_10 + base_8 + base_1,
+           'sales_tax': t, 'deductible_10': deduct_10, 'deductible_8': deduct_8, 'deductible_1': deduct_1, 'deductible_tax': deduct_10 + deduct_8 + deduct_1,
+           'national_tax': due(t - deduct_10 - deduct_8 - deduct_1), 'local_tax': local_due(due(t - deduct_10 - deduct_8 - deduct_1)),
+           'total': due(t - deduct_10 - deduct_8 - deduct_1) + local_due(due(t - deduct_10 - deduct_8 - deduct_1))})[0]
+    - name: return_base
+      doc: The return's 課税標準額 at one rate — tax-inclusive sales × 100/110 (100/108, 100/101), below ¥1,000 dropped (国税通則法118条).
+      params: [{name: sales, type: int}, {name: pct, type: int}, {name: inclusive, type: bool}]
+      returns: int
+      expr: floor_to(gross_of(sales, pct, inclusive) * 100 / (100 + pct), 1000)
+    - name: full_deduction_allowed
+      doc: >-
+        Whether purchase tax is deductible in full: taxable sales at most ¥500M, annualized for a period under a year, and a taxable sales ratio of at least 95%, both without tax (消費税法30条2項・6項; NTA No.6401, No.6405).
+      params: [{name: taxable, type: int}, {name: all, type: int}, {name: months, type: int}]
+      returns: bool
+      expr: >-
+        all > 0 && taxable * 100 >= all * 95 && (months < 12 ? taxable / months * 12 : taxable) <= 500000000
+    - name: class_sales
+      doc: Net sales of one 事業区分 at the given rate tokens; lines without a class take the Book default.
+      params: [{name: rows, type: list}, {name: c, type: string}, {name: fallback, type: string}, {name: rates, type: list}]
+      returns: int
+      expr: >-
+        sum(rows.filter(r, (r.keys[2] == '' ? fallback : r.keys[2]) == c && r.keys[1] in rates).map(r, r.credit - r.debit))
+    - name: weighted_deduction
+      doc: >-
+        付表5-3's formula at one rate: base × (one class's tax × its percentage + the other classes' tax × theirs) / all classes' tax. Each term drops its fraction.
+      params: [{name: base, type: int}, {name: terms, type: int}, {name: total, type: int}]
+      returns: int
+      expr: "total == 0 ? 0 : base * terms / total"
+    - name: special_deduction_pct
+      doc: >-
+        The deduction of the small-business specials as a percentage of tax on sales other than food at 1%, by tax period: 80 (2割特例) for a period with a day from 2023-10-01 through 2026-09-30, and 70 (3割特例, individuals only) for a period within 2027 or 2028. 平成28年改正法附則51条の2・51条の3, as amended by 令和8年度改正; see https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/invoice-review/index.htm
+      params: [{name: from, type: string}, {name: to, type: string}]
+      returns: int
+      expr: >-
+        date(from) <= date('2026-09-30') && date(to) >= date('2023-10-01') ? 80
+        : date(from) >= date('2027-01-01') && date(to) <= date('2028-12-31') ? 70
+        : {}['neither the 20% nor the 30% special covers this tax period']

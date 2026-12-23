@@ -14,7 +14,7 @@
 | 仕訳補完 | [inventory-disposal](inventory-disposal/README.ja.md) | 数量・決済額・取得履歴から売却原価と損益を提案 | [2026.10.1](https://github.com/irisbooks/overlays/releases/tag/inventory-disposal%402026.10.1) |
 | 日本の消費税 | [jp-tax-classification](JP/jp-tax-classification/README.ja.md) | 帳簿の税設定と仕訳明細の税区分を検証 | [2026.10.1](https://github.com/irisbooks/overlays/releases/tag/jp-tax-classification%402026.10.1) |
 | 日本の消費税 | [jp-tax-amount](JP/jp-tax-amount/README.ja.md) | 税抜明細に未入力の税額を提案 | [2026.10.1](https://github.com/irisbooks/overlays/releases/tag/jp-tax-amount%402026.10.1) |
-| 日本の消費税 | [jp-tax-filing](JP/jp-tax-filing/README.ja.md) | 本則課税・簡易課税の計算資料を作成 | [2026.10.1](https://github.com/irisbooks/overlays/releases/tag/jp-tax-filing%402026.10.1) |
+| 日本の消費税 | [jp-tax-filing](JP/jp-tax-filing/README.ja.md) | 本則課税・簡易課税・2割特例・3割特例の計算資料を作成 | [2026.10.1](https://github.com/irisbooks/overlays/releases/tag/jp-tax-filing%402026.10.1) |
 | 日本の固定資産 | [jp-small-asset-deduction](JP/jp-small-asset-deduction/README.ja.md) | 少額資産特例の取得日別の金額基準と年間限度額を検証 | [2026.10.1](https://github.com/irisbooks/overlays/releases/tag/jp-small-asset-deduction%402026.10.1) |
 | 日本の固定資産 | [jp-declining-balance](JP/jp-declining-balance/README.ja.md) | 12か月分の定率法による償却表を計算 | [2026.10.1](https://github.com/irisbooks/overlays/releases/tag/jp-declining-balance%402026.10.1) |
 | 日本の株式報酬 | [jp-rsu](JP/jp-rsu/README.ja.md) | RSU の権利確定時の評価額を計算し、仕訳を補完して追加の給与収入を年単位で集計 | [2026.11.1](https://github.com/irisbooks/overlays/releases/tag/jp-rsu%402026.11.1) |
@@ -23,7 +23,7 @@
 
 日本向けのパッケージは `JP/` に、共通のパッケージはリポジトリのルートに置いています。日本向けにどれを選ぶか、パッケージが受け持たない作業は何かは、[日本向けの概要](JP/README.ja.md)にまとめています。フォルダーはソースを整理するためだけのもので、どこに置いてもパッケージ ID、バージョンの指定、有効にする方法は同じです。
 
-`jp-tax-amount` と `jp-tax-filing` を使うには、`jp-tax-classification@2026.10.1` も有効にする必要があります。この二つは互いには依存しません。依存先は自動では選ばれないので、明示的に選んでください。ほかのパッケージは単独で使えます。表の「分類」は、パッケージを探しやすくするための区分です。
+`jp-tax-amount` と `jp-tax-filing` を使うには、`jp-tax-classification@2026.12.1` も有効にする必要があります。この二つは互いには依存しません。依存先は自動では選ばれないので、明示的に選んでください。ほかのパッケージは単独で使えます。表の「分類」は、パッケージを探しやすくするための区分です。
 
 エンジン（`iris` コマンド本体）は、パッケージの式から使える関数と値を提供しています。この仕様をバインディングと呼び、各パッケージは必要なバインディングのバージョンを宣言しています。七つの `2026.10.1` はバインディング5が必要で、[Iris v0.2.18](https://github.com/irisbooks/iris/releases/tag/v0.2.18) で動作を確認しています。三つの `2026.11.1` はバインディング6が必要で、[Iris v0.2.23](https://github.com/irisbooks/iris/releases/tag/v0.2.23) で動作を確認しています。各リリースには、そのバージョンのパッケージ本体と署名を添付しています。ソースのテスト方法は「[対応するエンジンを用意する](CONTRIBUTING.ja.md#対応するエンジンを用意する)」を参照してください。
 

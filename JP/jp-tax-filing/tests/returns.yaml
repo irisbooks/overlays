@@ -1,0 +1,282 @@
+# The return's own amounts. The NTA cases reproduce the worked examples of
+# 消費税及び地方消費税の確定申告の手引き (令和8年分, individuals), figure for figure.
+book: &general
+  region: JP
+  currency: JPY
+  scale: 0
+  fiscal_start_month: 1
+  fiscal_year: 2026
+  consumption_tax: {status: taxable, accounting: tax_included, method: general}
+cases:
+  # 手引き（一般用）: the example's purchase tax also adds ¥123,452 for stock held
+  # when the owner became taxable, which no line records. Without it the
+  # deduction is 1,278,788 − 123,452.
+  - name: NTA guide, general — 国税商店 2026
+    recipe: {id: jp-tax-filing.shouhizei-general, params: {from: '2026-01-01', to: '2026-12-31'}}
+    journals: &shouten
+      - {date: 2026-02-01, status: posted, lines: [{account: 'A:Cash', debit: 13110000}, {account: 'I:Food', credit: 13110000, tax: {category: taxable_sale, rate: 8r}}]}
+      - {date: 2026-02-02, status: posted, lines: [{account: 'A:Cash', debit: 9550000}, {account: 'I:Goods', credit: 9550000, tax: {category: taxable_sale, rate: 10}}]}
+      - {date: 2026-02-03, status: posted, lines: [{account: 'A:Cash', debit: 350000}, {account: 'I:Other', credit: 350000, tax: {category: exempt_sale, rate: 0}}]}
+      - {date: 2026-03-01, status: posted, lines: [{account: 'E:Food', debit: 8736000, tax: {category: taxable_purchase, rate: 8r, invoice: true}}, {account: 'A:Cash', credit: 8736000}]}
+      - {date: 2026-03-02, status: posted, lines: [{account: 'E:Goods', debit: 7690000, tax: {category: taxable_purchase, rate: 10, invoice: true}}, {account: 'A:Cash', credit: 7690000}]}
+      - {date: 2026-09-30, status: posted, lines: [{account: 'E:Goods', debit: 1375100, tax: {category: taxable_purchase, rate: 10, invoice: false}}, {account: 'A:Cash', credit: 1375100}]}
+      - {date: 2026-10-01, status: posted, lines: [{account: 'E:Goods', debit: 549900, tax: {category: taxable_purchase, rate: 10}}, {account: 'A:Cash', credit: 549900}]}
+    figures:
+      deduction: full
+      rate_split: none
+      exempt_sales: 350000
+      taxable_sales_ratio_bp: 9834   # 98.3%
+      return: {taxable_base_10: 8681000, taxable_base_8: 12138000, taxable_base_1: 0, taxable_base: 20819000, sales_tax: 1434529, deductible_10: 650590, deductible_8: 504746, deductible_1: 0, deductible_tax: 1155336, national_tax: 279100, local_tax: 78700, total: 357800}
+
+  # 手引き（簡易課税用）: classes 2 and 4 with 98.4% / 1.5% of sales.
+  - name: NTA guide, simplified — ordinary formula
+    book: &simplified {region: JP, currency: JPY, scale: 0, fiscal_start_month: 1, fiscal_year: 2026, consumption_tax: {status: taxable, accounting: tax_included, method: simplified, business_class: 2}}
+    recipe: {id: jp-tax-filing.shouhizei-simplified, params: &kani {from: '2026-01-01', to: '2026-12-31', deemed_pct: {'1': 90, '2': 80, '3': 70, '4': 60, '5': 50, '6': 40}}}
+    journals: &kani_sales
+      - {date: 2026-02-01, status: posted, lines: [{account: 'A:Cash', debit: 10240000}, {account: 'I:Food', credit: 10240000, tax: {category: taxable_sale, rate: 8r}}]}
+      - {date: 2026-02-02, status: posted, lines: [{account: 'A:Cash', debit: 7680000}, {account: 'I:Goods', credit: 7680000, tax: {category: taxable_sale, rate: 10}}]}
+      - {date: 2026-02-03, status: posted, lines: [{account: 'A:Cash', debit: 280000}, {account: 'I:Van', credit: 280000, tax: {category: taxable_sale, rate: 10, business_class: 4}}]}
+    figures:
+      deduction_standard: 920845
+      deduction_share_75: 924817
+      share_75_classes: '2'
+      return: {taxable_base_10: 7236000, taxable_base_8: 9481000, taxable_base_1: 0, taxable_base: 16717000, sales_tax: 1156022, deductible_10: 447554, deductible_8: 473291, deductible_1: 0, deductible_tax: 920845, national_tax: 235100, local_tax: 66300, total: 301400}
+  - name: NTA guide, simplified — the 75% rule
+    book: *simplified
+    recipe: {id: jp-tax-filing.shouhizei-simplified, params: {from: '2026-01-01', to: '2026-12-31', deemed_rule: share_75, deemed_pct: {'1': 90, '2': 80, '3': 70, '4': 60, '5': 50, '6': 40}}}
+    journals: *kani_sales
+    figures:
+      return: {taxable_base_10: 7236000, taxable_base_8: 9481000, taxable_base_1: 0, taxable_base: 16717000, sales_tax: 1156022, deductible_10: 451526, deductible_8: 473291, deductible_1: 0, deductible_tax: 924817, national_tax: 231200, local_tax: 65200, total: 296400}
+
+  # ¥11M each of classes 1, 2 and ¥2.2M of 5 (net 10M / 10M / 2M): no class has
+  # 75%; 1+2 has 91%, so class 1 keeps 90% and the rest take class 2's 80%.
+  - name: simplified — a pair of three classes reaches 75%
+    book: *simplified
+    recipe: {id: jp-tax-filing.shouhizei-simplified, params: {from: '2026-01-01', to: '2026-12-31', deemed_rule: share_75, deemed_pct: {'1': 90, '2': 80, '3': 70, '4': 60, '5': 50, '6': 40}}}
+    journals:
+      - {date: 2026-02-01, status: posted, lines: [{account: 'A:Cash', debit: 11000000}, {account: 'I:A', credit: 11000000, tax: {category: taxable_sale, rate: 10, business_class: 1}}]}
+      - {date: 2026-02-02, status: posted, lines: [{account: 'A:Cash', debit: 11000000}, {account: 'I:B', credit: 11000000, tax: {category: taxable_sale, rate: 10, business_class: 2}}]}
+      - {date: 2026-02-03, status: posted, lines: [{account: 'A:Cash', debit: 2200000}, {account: 'I:C', credit: 2200000, tax: {category: taxable_sale, rate: 10, business_class: 5}}]}
+    # tax 780,000 + 780,000 + 156,000 = 1,716,000
+    # ordinary 702,000 + 624,000 + 78,000; pair 702,000 + 936,000 × 80%
+    figures: {deduction_standard: 1404000, deduction_share_75: 1450800, share_75_classes: '1+2'}
+  - name: simplified — the 75% rule is refused where nothing reaches 75%
+    book: *simplified
+    recipe: {id: jp-tax-filing.shouhizei-simplified, params: {from: '2026-01-01', to: '2026-12-31', deemed_rule: share_75, deemed_pct: {'1': 90, '2': 80}}}
+    journals:
+      - {date: 2026-02-01, status: posted, lines: [{account: 'A:Cash', debit: 1100000}, {account: 'I:A', credit: 1100000, tax: {category: taxable_sale, rate: 10, business_class: 1}}]}
+      - {date: 2026-02-02, status: posted, lines: [{account: 'A:Cash', debit: 1100000}, {account: 'I:B', credit: 1100000, tax: {category: taxable_sale, rate: 10}}]}
+    error: the 75% rule does not apply
+  - name: simplified — a class without a percentage is refused
+    book: *simplified
+    recipe: {id: jp-tax-filing.shouhizei-simplified, params: {from: '2026-01-01', to: '2026-12-31', deemed_pct: {'1': 90}}}
+    journals: *kani_sales
+    error: deemed_pct has no percentage for its class
+
+  # 手引き（２割特例用）: ¥6,609,330 of sales less ¥192,900 of discounts. The
+  # guide takes the discounts' tax off separately (468,624 − 363,956 − 13,678 =
+  # 90,990); netting them from sales, as the Book does, gives 90,995. Both file
+  # as ¥90,900.
+  - name: NTA guide, 20% special
+    recipe: &nitoku {id: jp-tax-filing.shouhizei-special, params: {from: '2026-01-01', to: '2026-12-31'}}
+    journals:
+      - {date: 2026-05-01, status: posted, lines: [{account: 'A:Cash', debit: 6609330}, {account: 'I:Sales', credit: 6609330, tax: {category: taxable_sale, rate: 10}}]}
+      - {date: 2026-06-01, status: posted, lines: [{account: 'I:Sales', debit: 192900, tax: {category: taxable_sale, rate: 10}}, {account: 'A:Cash', credit: 192900}]}
+    figures:
+      special: two_tenths
+      return: {taxable_base_10: 5833000, taxable_base_8: 0, taxable_base_1: 0, taxable_base: 5833000, sales_tax: 454974, deductible_10: 363979, deductible_8: 0, deductible_1: 0, deductible_tax: 363979, national_tax: 90900, local_tax: 25600, total: 116500}
+  - name: 30% special in 2027
+    recipe: {id: jp-tax-filing.shouhizei-special, params: {from: '2027-01-01', to: '2027-12-31'}}
+    journals:
+      - {date: 2027-02-01, status: posted, lines: [{account: 'A:Cash', debit: 1100000}, {account: 'I:Sales', credit: 1100000, tax: {category: taxable_sale, rate: 10}}]}
+    # 78,000 − 54,600 = 23,400; × 22/78 = 6,600
+    figures:
+      special: three_tenths
+      return: {taxable_base_10: 1000000, taxable_base_8: 0, taxable_base_1: 0, taxable_base: 1000000, sales_tax: 78000, deductible_10: 54600, deductible_8: 0, deductible_1: 0, deductible_tax: 54600, national_tax: 23400, local_tax: 6600, total: 30000}
+  - name: a period starting 2026-10-01 has neither special
+    recipe: {id: jp-tax-filing.shouhizei-special, params: {from: '2026-10-01', to: '2027-09-30'}}
+    journals: []
+    error: neither the 20% nor the 30% special covers this tax period
+
+  # ¥1,100,000 taxable with tax and ¥55,000 exempt: 1,000,000 / 1,055,000 =
+  # 94.78%, under 95% although the tax-inclusive amounts would give 95.23%.
+  - name: ratio without tax decides full deduction
+    recipe: {id: jp-tax-filing.shouhizei-general, params: {from: '2026-01-01', to: '2026-12-31'}}
+    journals: &mixed
+      - {date: 2026-02-01, status: posted, lines: [{account: 'A:Cash', debit: 1100000}, {account: 'I:Sales', credit: 1100000, tax: {category: taxable_sale, rate: 10}}]}
+      - {date: 2026-02-02, status: posted, lines: [{account: 'A:Cash', debit: 55000}, {account: 'I:Rent', credit: 55000, tax: {category: exempt_sale}}]}
+      - {date: 2026-02-03, status: posted, lines: [{account: 'E:Goods', debit: 550000, tax: {category: taxable_purchase, rate: 10, invoice: true}}, {account: 'A:Cash', credit: 550000}]}
+    figures:
+      taxable_sales_ratio_bp: 9478
+      deduction: not_allowed
+      return: {taxable_base_10: 1000000, taxable_base_8: 0, taxable_base_1: 0, taxable_base: 1000000, sales_tax: 78000, deductible_10: 39000, deductible_8: 0, deductible_1: 0, deductible_tax: 39000, national_tax: 39000, local_tax: 11000, total: 50000}
+  - name: proportional deduction
+    recipe: {id: jp-tax-filing.shouhizei-general, params: {from: '2026-01-01', to: '2026-12-31', partial_deduction: proportional}}
+    journals: *mixed
+    # 39,000 × 1,000,000 / 1,055,000 = 36,966
+    figures:
+      deduction: proportional
+      return: {taxable_base_10: 1000000, taxable_base_8: 0, taxable_base_1: 0, taxable_base: 1000000, sales_tax: 78000, deductible_10: 36966, deductible_8: 0, deductible_1: 0, deductible_tax: 36966, national_tax: 41000, local_tax: 11500, total: 52500}
+  - name: sales over JPY 500M lose full deduction
+    recipe: {id: jp-tax-filing.shouhizei-general, params: {from: '2026-01-01', to: '2026-12-31'}}
+    journals:
+      - {date: 2026-02-01, status: posted, lines: [{account: 'A:Cash', debit: 550001100}, {account: 'I:Sales', credit: 550001100, tax: {category: taxable_sale, rate: 10}}]}
+    figures: {taxable_sales_ratio_bp: 10000, deduction: not_allowed}
+  - name: a six-month period annualizes the JPY 500M test
+    recipe: {id: jp-tax-filing.shouhizei-general, params: {from: '2026-01-01', to: '2026-06-30'}}
+    journals:
+      - {date: 2026-02-01, status: posted, lines: [{account: 'A:Cash', debit: 330000000}, {account: 'I:Sales', credit: 330000000, tax: {category: taxable_sale, rate: 10}}]}
+    figures: {deduction: not_allowed}
+
+  # Three ¥108 invoiced purchases at 10% hold 9.81 of tax each. Total: 324 ×
+  # 7.8/110 = 22. Per line: 9 × 3 × 78% = 21 truncated, 10 × 3 × 78% = 23 half up.
+  # The non-invoice ¥1,000 at 80% is 56.7: 56 truncated, 57 half up.
+  - name: purchase tax on the period total
+    recipe: {id: jp-tax-filing.shouhizei-general, params: {from: '2026-01-01', to: '2026-12-31'}}
+    journals: &small
+      - {schema_version: 1, payee: Example, date: 2026-02-01, status: posted, lines: [{account: 'A:Cash', debit: 1100000}, {account: 'I:Sales', credit: 1100000, tax: {category: taxable_sale, rate: 10}}]}
+      - {schema_version: 1, payee: Example, date: 2026-02-02, status: posted, lines: [{account: 'E:A', debit: 108, tax: {category: taxable_purchase, rate: 10, invoice: true}}, {account: 'E:B', debit: 108, tax: {category: taxable_purchase, rate: '10', invoice: true}}, {account: 'A:Cash', credit: 216}]}
+      - {schema_version: 1, payee: Example, date: 2026-02-03, status: posted, lines: [{account: 'E:A', debit: 108, tax: {category: taxable_purchase, rate: 10, invoice: true}}, {account: 'A:Cash', credit: 108}]}
+      - {schema_version: 1, payee: Example, date: 2026-02-04, status: posted, lines: [{account: 'E:C', debit: 1000, tax: {category: taxable_purchase, rate: 10}}, {account: 'A:Cash', credit: 1000}]}
+    figures:
+      return: {taxable_base_10: 1000000, taxable_base_8: 0, taxable_base_1: 0, taxable_base: 1000000, sales_tax: 78000, deductible_10: 78, deductible_8: 0, deductible_1: 0, deductible_tax: 78, national_tax: 77900, local_tax: 21900, total: 99800}
+  - name: purchase tax accumulated per line, truncated
+    recipe: {id: jp-tax-filing.shouhizei-general, params: {from: '2026-01-01', to: '2026-12-31', purchase_method: accumulated}}
+    journals: *small
+    figures:
+      return: {taxable_base_10: 1000000, taxable_base_8: 0, taxable_base_1: 0, taxable_base: 1000000, sales_tax: 78000, deductible_10: 77, deductible_8: 0, deductible_1: 0, deductible_tax: 77, national_tax: 77900, local_tax: 21900, total: 99800}
+  - name: purchase tax accumulated per line, half up
+    recipe: {id: jp-tax-filing.shouhizei-general, params: {from: '2026-01-01', to: '2026-12-31', purchase_method: accumulated, line_rounding: half-up}}
+    journals: *small
+    figures:
+      return: {taxable_base_10: 1000000, taxable_base_8: 0, taxable_base_1: 0, taxable_base: 1000000, sales_tax: 78000, deductible_10: 80, deductible_8: 0, deductible_1: 0, deductible_tax: 80, national_tax: 77900, local_tax: 21900, total: 99800}
+  # A tax-exclusive Book: the invoice's own ¥1,001 of tax counts, a return takes
+  # its tax back, and the 8% line without a recorded amount is calculated.
+  - name: accumulated purchases use the recorded tax amount
+    book: {region: JP, currency: JPY, scale: 0, fiscal_start_month: 1, fiscal_year: 2026, consumption_tax: {status: taxable, accounting: tax_excluded, method: general}}
+    recipe: {id: jp-tax-filing.shouhizei-general, params: {from: '2026-01-01', to: '2026-12-31', purchase_method: accumulated}}
+    journals:
+      - {schema_version: 1, payee: Example, date: 2026-02-01, status: posted, lines: [{account: 'A:Cash', debit: 1100000}, {account: 'I:Sales', credit: 1000000, tax: {category: taxable_sale, rate: 10}}, {account: 'L:Tax', credit: 100000}]}
+      - {schema_version: 1, payee: Example, date: 2026-02-02, status: posted, lines: [{account: 'E:A', debit: 10005, tax: {category: taxable_purchase, rate: 10, invoice: true, amount: 1001}}, {account: 'A:Tax', debit: 1001}, {account: 'A:Cash', credit: 11006}]}
+      - {schema_version: 1, payee: Example, date: 2026-02-03, status: posted, lines: [{account: 'A:Cash', debit: 1100}, {account: 'E:A', credit: 1000, tax: {category: taxable_purchase, rate: 10, invoice: true, amount: 100}}, {account: 'A:Tax', credit: 100}]}
+      - {schema_version: 1, payee: Example, date: 2026-02-04, status: posted, lines: [{account: 'E:F', debit: 1000, tax: {category: taxable_purchase, rate: 8r, invoice: true}}, {account: 'A:Tax', debit: 80}, {account: 'A:Cash', credit: 1080}]}
+    # (1,001 − 100) × 78% = 702; 80 × 78% = 62
+    figures:
+      return: {taxable_base_10: 1000000, taxable_base_8: 0, taxable_base_1: 0, taxable_base: 1000000, sales_tax: 78000, deductible_10: 702, deductible_8: 62, deductible_1: 0, deductible_tax: 764, national_tax: 77200, local_tax: 21700, total: 98900}
+
+  # Purchases exceed sales: a refund keeps its yen.
+  - name: a refund is negative and keeps every yen
+    recipe: {id: jp-tax-filing.shouhizei-general, params: {from: '2026-01-01', to: '2026-12-31'}}
+    journals:
+      - {date: 2026-02-01, status: posted, lines: [{account: 'A:Cash', debit: 11000}, {account: 'I:Sales', credit: 11000, tax: {category: taxable_sale, rate: 10}}]}
+      - {date: 2026-02-02, status: posted, lines: [{account: 'E:A', debit: 12345, tax: {category: taxable_purchase, rate: 10, invoice: true}}, {account: 'A:Cash', credit: 12345}]}
+    # 780 − 875 = −95; × 22/78 = −26
+    figures:
+      return: {taxable_base_10: 10000, taxable_base_8: 0, taxable_base_1: 0, taxable_base: 10000, sales_tax: 780, deductible_10: 875, deductible_8: 0, deductible_1: 0, deductible_tax: 875, national_tax: -95, local_tax: -26, total: -121}
+
+  - name: a 5% line is refused, not left out (general)
+    recipe: {id: jp-tax-filing.shouhizei-general, params: {from: '2026-01-01', to: '2026-12-31'}}
+    journals: &five
+      - {date: 2026-02-01, status: posted, lines: [{account: 'A:Cash', debit: 105000}, {account: 'I:Sales', credit: 105000, tax: {category: taxable_sale, rate: 5}}]}
+    error: a rate other than 10, 8r, 8o or 1
+  - name: a 5% line is refused, not left out (simplified)
+    book: *simplified
+    recipe: {id: jp-tax-filing.shouhizei-simplified, params: *kani}
+    journals: *five
+    error: a rate other than 10, 8r, 8o or 1
+  - name: a 5% line is refused, not left out (special)
+    recipe: *nitoku
+    journals: *five
+    error: a rate other than 10, 8r, 8o or 1
+  - name: a period out of order is refused
+    recipe: {id: jp-tax-filing.shouhizei-general, params: {from: '2026-12-31', to: '2026-01-01'}}
+    journals: *five
+    error: from must not be after to
+  - name: old 8% lines are flagged for the old-rate schedules
+    recipe: {id: jp-tax-filing.shouhizei-general, params: {from: '2026-01-01', to: '2026-12-31'}}
+    journals:
+      - {date: 2026-02-01, status: posted, lines: [{account: 'A:Cash', debit: 108000}, {account: 'I:Lease', credit: 108000, tax: {category: taxable_sale, rate: 8o}}]}
+    figures: {sales_8: 108000, rate_split: old_8_present}
+
+  # ---- food at 1%, 2027-04-01 through 2029-03-31 ------------------------------
+  # NTA, 消費税率引下げに関するＱ＆Ａ (令和8年12月改訂) 問3-6: food ¥20M, goods ¥3M and
+  # eat-in ¥1M without tax; tax 600,000, deduction 500,000, payable 100,000.
+  # National: 156,000 + 312,000; 156,000 + 187,200 + 46,800.
+  - name: NTA food Q&A 3-6, simplified — food at 1% is deducted in full
+    book: *simplified
+    recipe: {id: jp-tax-filing.shouhizei-simplified, params: &food_2028 {from: '2028-01-01', to: '2028-12-31', deemed_pct: {'2': 80, '4': 60}}}
+    journals:
+      - {date: 2028-02-01, status: posted, lines: [{account: 'A:Cash', debit: 20200000}, {account: 'I:Food', credit: 20200000, tax: {category: taxable_sale, rate: 1}}]}
+      - {date: 2028-02-02, status: posted, lines: [{account: 'A:Cash', debit: 3300000}, {account: 'I:Goods', credit: 3300000, tax: {category: taxable_sale, rate: 10}}]}
+      - {date: 2028-02-03, status: posted, lines: [{account: 'A:Cash', debit: 1100000}, {account: 'I:Eat-in', credit: 1100000, tax: {category: taxable_sale, rate: 10, business_class: 4}}]}
+    figures:
+      sales_1: 20200000
+      sales_tax: 600000
+      sales_tax_class_2: 300000
+      deductible_tax: 500000
+      payable: 100000
+      deduction_standard: 390000
+      return: {taxable_base_10: 4000000, taxable_base_8: 0, taxable_base_1: 20000000, taxable_base: 24000000, sales_tax: 468000, deductible_10: 234000, deductible_8: 0, deductible_1: 156000, deductible_tax: 390000, national_tax: 78000, local_tax: 22000, total: 100000}
+  # 問3-7: food ¥25M, goods ¥8M, eat-in ¥2M. Without food, goods are 80%, so
+  # their 80% covers all ¥10M: 780,000 × 80% = 624,000. The food's recorded
+  # class is ignored.
+  - name: NTA food Q&A 3-7, simplified — the 75% rule leaves food out
+    book: *simplified
+    recipe: {id: jp-tax-filing.shouhizei-simplified, params: {from: '2028-01-01', to: '2028-12-31', deemed_rule: share_75, deemed_pct: {'2': 80, '4': 60}}}
+    journals:
+      - {date: 2028-02-01, status: posted, lines: [{account: 'A:Cash', debit: 25250000}, {account: 'I:Food', credit: 25250000, tax: {category: taxable_sale, rate: 1, business_class: 3}}]}
+      - {date: 2028-02-02, status: posted, lines: [{account: 'A:Cash', debit: 8800000}, {account: 'I:Goods', credit: 8800000, tax: {category: taxable_sale, rate: 10}}]}
+      - {date: 2028-02-03, status: posted, lines: [{account: 'A:Cash', debit: 2200000}, {account: 'I:Eat-in', credit: 2200000, tax: {category: taxable_sale, rate: 10, business_class: 4}}]}
+    figures:
+      share_75_classes: '2'
+      deduction_share_75: 819000
+      return: {taxable_base_10: 10000000, taxable_base_8: 0, taxable_base_1: 25000000, taxable_base: 35000000, sales_tax: 975000, deductible_10: 624000, deductible_8: 0, deductible_1: 195000, deductible_tax: 819000, national_tax: 156000, local_tax: 44000, total: 200000}
+  - name: simplified — a seller of food at 1% alone owes nothing
+    book: *simplified
+    recipe: {id: jp-tax-filing.shouhizei-simplified, params: *food_2028}
+    journals:
+      - {date: 2028-02-01, status: posted, lines: [{account: 'A:Cash', debit: 1010000}, {account: 'I:Food', credit: 1010000, tax: {category: taxable_sale, rate: 1}}]}
+    figures:
+      return: {taxable_base_10: 0, taxable_base_8: 0, taxable_base_1: 1000000, taxable_base: 1000000, sales_tax: 7800, deductible_10: 0, deductible_8: 0, deductible_1: 7800, deductible_tax: 7800, national_tax: 0, local_tax: 0, total: 0}
+
+  # The 30% special keeps 30% of the ¥1M at 10% (78,000 − 54,600) and nothing
+  # of the food.
+  - name: 30% special — food at 1% is deducted in full
+    recipe: {id: jp-tax-filing.shouhizei-special, params: {from: '2027-01-01', to: '2027-12-31'}}
+    journals:
+      - {date: 2027-02-01, status: posted, lines: [{account: 'A:Cash', debit: 1100000}, {account: 'I:Sales', credit: 1100000, tax: {category: taxable_sale, rate: 10}}]}
+      - {date: 2027-04-01, status: posted, lines: [{account: 'A:Cash', debit: 2020000}, {account: 'I:Food', credit: 2020000, tax: {category: taxable_sale, rate: 1}}]}
+    figures:
+      sales_1: 2020000
+      return: {taxable_base_10: 1000000, taxable_base_8: 0, taxable_base_1: 2000000, taxable_base: 3000000, sales_tax: 93600, deductible_10: 54600, deductible_8: 0, deductible_1: 15600, deductible_tax: 70200, national_tax: 23400, local_tax: 6600, total: 30000}
+
+  # A food shop across 2027-04-01: ¥540,000 sold at 8% with ¥10,800 of it
+  # returned in April, still at 8%; ¥1,010,000 sold at 1%. Purchases: ¥505,000
+  # of food and ¥880,000 at 10% with invoices, ¥101,000 of food without one at 70%.
+  # Base at 8%: 529,200 / 1.08 = 490,000. Deductions: 880,000 × 7.8/110 = 62,400;
+  # 505,000 × 0.78/101 = 3,900 plus 101,000 × 0.78/101 × 70% = 546.
+  # 30,576 + 7,800 − 66,846 = −28,470; × 22/78 = −8,030.
+  - name: general — a food shop's refund in 2027
+    recipe: {id: jp-tax-filing.shouhizei-general, params: {from: '2027-01-01', to: '2027-12-31'}}
+    journals: &food_shop
+      - {schema_version: 1, payee: Example, date: 2027-02-01, status: posted, lines: [{account: 'A:Cash', debit: 540000}, {account: 'I:Food', credit: 540000, tax: {category: taxable_sale, rate: 8r}}]}
+      - {schema_version: 1, payee: Example, date: 2027-04-03, status: posted, lines: [{account: 'I:Food', debit: 10800, tax: {category: taxable_sale, rate: 8r}}, {account: 'A:Cash', credit: 10800}]}
+      - {schema_version: 1, payee: Example, date: 2027-04-04, status: posted, lines: [{account: 'A:Cash', debit: 1010000}, {account: 'I:Food', credit: 1010000, tax: {category: taxable_sale, rate: 1}}]}
+      - {schema_version: 1, payee: Example, date: 2027-05-01, status: posted, lines: [{account: 'E:Food', debit: 505000, tax: {category: taxable_purchase, rate: 1, invoice: true}}, {account: 'E:Fit-out', debit: 880000, tax: {category: taxable_purchase, rate: 10, invoice: true}}, {account: 'A:Cash', credit: 1385000}]}
+      - {schema_version: 1, payee: Example, date: 2027-05-02, status: posted, lines: [{account: 'E:Food', debit: 101000, tax: {category: taxable_purchase, rate: 1}}, {account: 'A:Cash', credit: 101000}]}
+    figures:
+      sales_1: 1010000
+      sales_tax_1: 10000
+      purchases_1_invoice: 505000
+      purchases_1_non_invoice: 101000
+      non_invoice_by_period: [{from: '2027-01-01', to: '2027-12-31', pct: 70, purchases_10: 0, purchases_8: 0, deductible_tax: 0}]
+      non_invoice_food_by_period: [{from: '2027-01-01', to: '2027-12-31', pct: 70, purchases_1: 101000, deductible_tax: 700}]
+      net_tax: -36500
+      deduction: full
+      return: {taxable_base_10: 0, taxable_base_8: 490000, taxable_base_1: 1000000, taxable_base: 1490000, sales_tax: 38376, deductible_10: 62400, deductible_8: 0, deductible_1: 4446, deductible_tax: 66846, national_tax: -28470, local_tax: -8030, total: -36500}
+  - name: general — food at 1% accumulated per line
+    book: {region: JP, currency: JPY, scale: 0, fiscal_start_month: 1, fiscal_year: 2027, consumption_tax: {status: taxable, accounting: tax_included, method: general}}
+    recipe: {id: jp-tax-filing.shouhizei-general, params: {from: '2027-01-01', to: '2027-12-31', purchase_method: accumulated}}
+    journals: *food_shop
+    figures:
+      return: {taxable_base_10: 0, taxable_base_8: 490000, taxable_base_1: 1000000, taxable_base: 1490000, sales_tax: 38376, deductible_10: 62400, deductible_8: 0, deductible_1: 4446, deductible_tax: 66846, national_tax: -28470, local_tax: -8030, total: -36500}

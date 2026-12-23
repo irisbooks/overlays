@@ -1,0 +1,73 @@
+# 消費税 return figures — 2割特例 / 3割特例, the small-business specials.
+#
+# The deduction is a fixed share of the tax on sales, and all of it for food at
+# 1% (令和8年法律第102号7条), so only sales are read;
+# purchases and business classes don't matter. The share follows the tax period
+# (special_deduction_pct in functions.yaml). It can be chosen on the return
+# itself, whether the Book's method is 本則 or 簡易, so the recipe doesn't check
+# consumption_tax.method. Who qualifies is for the person to confirm.
+id: shouhizei-special
+output: figures
+description:
+  en: >-
+    Generate supporting Japanese consumption-tax figures under the 20% special
+    (tax periods with a day from 2023-10-01 through 2026-09-30) or the 30%
+    special (individuals, 2027 and 2028): sales by rate and the return's national
+    and local amounts. Works for a Book on either method. Read
+    jp-tax-filing.filing for who qualifies. Preview returns a calculation aid,
+    not a completed return. Save with provenance under filings/ only with CLI
+    --apply --out PATH or MCP run_recipe with apply=true and out=PATH.
+  ja: "2割特例（2023年10月1日から2026年9月30日までの日が属する課税期間）または3割特例（個人事業者の2027年分・2028年分）の消費税計算を補助します。税率別の売上と、申告書に使う国税・地方税の金額を計算します。帳簿の課税方式が本則課税でも簡易課税でも使えます。適用できる人の条件は jp-tax-filing.filing で確認してください。出力は計算補助資料であり、完成した申告書ではありません。CLI で --apply --out PATH を指定するか、MCP の run_recipe に apply=true と out=保存先を指定した場合だけ、filings/ に計算条件とともに記録します。"
+params:
+  - {name: from, type: string, doc: "Period start, YYYY-MM-DD"}
+  - {name: to, type: string, doc: "Period end, YYYY-MM-DD"}
+let:
+  incl: tax_accounting(book) != 'tax_excluded'
+  by_rate: sums(journals, ['tax.category', 'tax.rate'], date(from), date(to))
+  sale_rows: by_rate.rows.filter(r, r.keys[0] == 'taxable_sale')
+  guard: filing_guard(sale_rows, from, to)
+  sales_10: sum(sale_rows.filter(r, r.keys[1] == '10').map(r, r.credit - r.debit))
+  sales_8: sum(sale_rows.filter(r, r.keys[1] in ['8r', '8o']).map(r, r.credit - r.debit))
+  sales_1: sum(sale_rows.filter(r, r.keys[1] == '1').map(r, r.credit - r.debit))
+  pct: special_deduction_pct(from, to)
+  base_10: return_base(sales_10, 10, incl)
+  base_8: return_base(sales_8, 8, incl)
+  base_1: return_base(sales_1, 1, incl)
+result: >-
+  {
+    'period_from': from, 'period_to': to,
+    'accounting': incl ? 'tax_included' : 'tax_excluded',
+    'special': pct == 80 ? 'two_tenths' : 'three_tenths',
+    'sales_10': sales_10, 'sales_8': sales_8 + guard, 'sales_1': sales_1,
+    'rate_split': sale_rows.exists(r, r.keys[1] == '8o') ? 'old_8_present' : 'none',
+    'return': return_amounts(base_10, base_8, base_1, national_on_base(base_10, 10) * pct / 100, national_on_base(base_8, 8) * pct / 100, national_on_base(base_1, 1))
+  }
+report:
+  title: {en: Consumption tax figures (20% / 30% special), ja: 消費税の計算（2割特例・3割特例）}
+  sections:
+    - title: {en: Period, ja: 期間}
+      figures:
+        - {key: period_from, label: {en: Period start, ja: 課税期間の開始日}, kind: date}
+        - {key: period_to, label: {en: Period end, ja: 課税期間の終了日}, kind: date}
+        - {key: accounting, label: {en: Accounting method, ja: 経理方式}, kind: text, values: {tax_included: {en: Tax included, ja: 税込経理}, tax_excluded: {en: Tax excluded, ja: 税抜経理}}}
+        - {key: special, label: {en: Special, ja: 特例}, kind: text, values: {two_tenths: {en: 20% special, ja: 2割特例}, three_tenths: {en: 30% special (individuals only), ja: 3割特例（個人事業者のみ）}}}
+    - title: {en: Amounts for the return, ja: 申告書の金額}
+      figures:
+        - {key: rate_split, label: {en: Old 8% lines, ja: 旧税率8%の明細}, kind: text, values: {none: {en: None, ja: なし}, old_8_present: {en: 'Present: the return needs its old-rate schedules', ja: あり（申告書では旧税率用の付表が必要）}}}
+        - {key: return.taxable_base_10, label: {en: Taxable base at 10% (below JPY 1000 dropped), ja: '課税標準額 10%（1,000円未満切捨て）'}, kind: amount}
+        - {key: return.taxable_base_8, label: {en: Taxable base at 8% (below JPY 1000 dropped), ja: '課税標準額 8%（1,000円未満切捨て）'}, kind: amount}
+        - {key: return.taxable_base_1, label: {en: Taxable base at 1% (below JPY 1000 dropped), ja: '課税標準額 1%（1,000円未満切捨て）'}, kind: amount}
+        - {key: return.taxable_base, label: {en: Taxable base, ja: 課税標準額（合計）}, kind: amount}
+        - {key: return.sales_tax, label: {en: National tax on the base, ja: 消費税額（国税）}, kind: amount}
+        - {key: return.deductible_10, label: {en: Deduction at 10% (national), ja: 控除税額 10%（国税）}, kind: amount}
+        - {key: return.deductible_8, label: {en: Deduction at 8% (national), ja: 控除税額 8%（国税）}, kind: amount}
+        - {key: return.deductible_1, label: {en: Deduction at 1% (national), ja: 控除税額 1%（国税）}, kind: amount}
+        - {key: return.deductible_tax, label: {en: Deduction (national), ja: 控除税額（国税・合計）}, kind: amount}
+        - {key: return.national_tax, label: {en: National tax due (refund if negative), ja: 差引税額（国税。マイナスは還付）}, kind: amount}
+        - {key: return.local_tax, label: {en: Local tax due (refund if negative), ja: 譲渡割額（地方税。マイナスは還付）}, kind: amount}
+        - {key: return.total, label: {en: National and local tax before interim payments, ja: 国税と地方税の合計（中間納付の控除前）}, kind: amount}
+    - title: {en: Sales, ja: 売上}
+      figures:
+        - {key: sales_10, label: {en: Taxable sales at 10% (recorded), ja: 課税売上 10%（記帳額）}, kind: amount}
+        - {key: sales_8, label: {en: Taxable sales at 8% (recorded), ja: 課税売上 8%（記帳額）}, kind: amount}
+        - {key: sales_1, label: {en: Taxable food sales at 1% (recorded), ja: 課税売上 1%・飲食料品（記帳額）}, kind: amount}

@@ -4,7 +4,7 @@ tasks:
       summary: Inspect explicit tax settings and journal classifications. Tax-excluded postings use net amounts; tax-included postings use gross amounts.
       target: journal
       fields: [book.consumption_tax, book.consumption_tax.status, book.consumption_tax.method, book.consumption_tax.accounting, book.consumption_tax.business_class, journal.lines]
-      rules: [tax.settings, tax.status-required, tax.block-type, tax.invoice-type, tax.category-required, tax.category-unknown, tax.export-rate-zero, tax.rate-required, tax.rate-unknown, tax.rate-positive, tax.rate-not-allowed, tax.business-class-required]
+      rules: [tax.settings, tax.status-required, tax.block-type, tax.invoice-type, tax.category-required, tax.category-unknown, tax.export-rate-zero, tax.rate-required, tax.rate-unknown, tax.rate-1-start, tax.rate-positive, tax.rate-not-allowed, tax.business-class-required]
       operations: [{kind: derivation, id: tax.category-default}]
       guide: jp-tax-classification.classification
       examples: ["tests/classification.yaml#classified purchase", "tests/classification.yaml#missing tax status", "tests/classification.yaml#unknown category", "tests/category-default.yaml#an untagged line on a configured account gets its default"]

@@ -1,6 +1,14 @@
 id: jp-tax-filing
-version: 2026.11.4
-requires_bindings: 5
+version: 2026.12.1
+requires_bindings: 6
 region: JP
-requires_overlays: {jp-tax-classification: ['2026.10.1']}
-description: Prepare bounded general and simplified consumption-tax calculation figures.
+requires_overlays: {jp-tax-classification: ['2026.12.1']}
+description: Prepare consumption-tax figures for a return under general or simplified taxation or the 20% / 30% specials, with the national and local amounts.
+fixes:
+  - versions: ['2026.10.1', '2026.11.1', '2026.11.2', '2026.11.3', '2026.11.4']
+    cases: ['本則課税 figures over the calendar year (税込, 経過措置 80% then 70%)']
+    message:
+      en: >-
+        The taxable sales ratio is now calculated without tax, as the law requires; on a tax-inclusive Book it was too high and could wrongly show 95% or more. Exempt and securities sales recorded with rate 0 are now counted. A period with taxable lines at 5% or 3%, or a taxable sale whose class has no percentage, is now refused instead of leaving the amounts out.
+      ja: >-
+        課税売上割合を、法令どおり税抜きの金額で計算するようにしました。税込経理の帳簿ではこれまで高めに計算され、実際には95%未満でも95%以上と表示されることがありました。税率0で記録した非課税売上と有価証券の譲渡も集計します。税率5%・3%の課税取引がある期間や、みなし仕入率を指定していない事業区分の売上がある場合は、金額を除いて計算せず、エラーにします。

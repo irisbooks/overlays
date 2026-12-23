@@ -37,11 +37,11 @@ functions:
         has(b.consumption_tax) && type(b.consumption_tax) == map && has(b.consumption_tax.accounting) && type(b.consumption_tax.accounting) == string ? b.consumption_tax.accounting : ''
     - name: rate_pct
       doc: >-
-        The percentage a rate token stands for: 10 → 10, 8r and 8o → 8, 5 → 5, 3 → 3, everything else 0. A token IS its rate — this is vocabulary, not a lookup.
+        The percentage a rate token stands for: 10 → 10, 8r and 8o → 8, 1 → 1, 5 → 5, 3 → 3, everything else 0. A token IS its rate — this is vocabulary, not a lookup.
       params: [{name: r, type: string}]
       returns: int
       expr: >-
-        r == '10' ? 10 : (r == '8r' || r == '8o') ? 8 : r == '5' ? 5 : r == '3' ? 3 : 0
+        r == '10' ? 10 : (r == '8r' || r == '8o') ? 8 : r == '1' ? 1 : r == '5' ? 5 : r == '3' ? 3 : 0
     - name: gross
       doc: The line's amount on whichever side it carries.
       params: [{name: l, type: map}]
