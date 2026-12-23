@@ -31,6 +31,8 @@ jobs:
         run: sudo apt-get update -qq && sudo apt-get install -y -qq minisign python3-yaml
       - name: Published-engine policy regressions
         run: python3 -m unittest discover -s .github/scripts -p 'test_*.py'
+      - name: No package text cut at an unquoted comma
+        run: python3 .github/scripts/check-yaml-keys.py
       - name: Download and verify the pinned iris
         env:
           GITHUB_TOKEN: ${{ github.token }}

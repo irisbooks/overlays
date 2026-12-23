@@ -29,6 +29,6 @@ fields:
       en: How cost is allocated to a disposal. FIFO when not set.
       ja: 売却原価の配分方法です。設定しなければ先入先出法です。
     enum:
-      - {value: fifo, label: {en: First in, first out, ja: 先入先出法}}
+      - {value: fifo, label: {en: 'First in, first out', ja: 先入先出法}}
       - {value: moving-average, label: {en: Moving average, ja: 移動平均法}}
       - {value: specific, label: {en: Specific identification (lot on each line), ja: 個別法（明細ごとにロットを指定）}}

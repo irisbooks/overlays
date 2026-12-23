@@ -269,6 +269,10 @@ python3 .github/scripts/check-continuity.py
    completion (an earlier release's expected results stay as released), then run `iris overlay test --dir <package-dir>` with the
    compatible engine described above. For documentation changes, check links and
    run the suite too: guides and task references are loaded as package data.
+   Quote text that contains a comma inside `{...}`, as in
+   `{name: scale, doc: 'Decimal digits, 0..8.'}`: without quotes YAML ends the
+   text at the comma and the golden tests still pass. CI runs
+   [`check-yaml-keys.py`](.github/scripts/check-yaml-keys.py) to catch it.
 2. **Check the version.** If files outside `<package-dir>/tests/` changed since the last
    `<id>@…` release tag, increase `version` in `overlay.yaml` (`YYYY.MM.N`). Merging
    releases it: once the checks pass on `main`, CI tags each new version, so a later
