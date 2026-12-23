@@ -153,9 +153,9 @@ report:
       figures:
         - {key: deduction, label: {en: Input tax deduction, ja: 仕入税額の控除}, kind: text, values: {full: {en: Full, ja: 全額控除}, proportional: {en: Proportional, ja: 一括比例配分方式}, not_allowed: {en: 'Full deduction is not allowed: these amounts deduct too much', ja: 全額控除はできません（この金額は控除しすぎです）}}}
         - {key: rate_split, label: {en: Old 8% lines, ja: 旧税率8%の明細}, kind: text, values: {none: {en: None, ja: なし}, old_8_present: {en: 'Present: the return needs its old-rate schedules', ja: あり（申告書では旧税率用の付表が必要）}}}
-        - {key: return.taxable_base_10, label: {en: Taxable base at 10% (below JPY 1000 dropped), ja: 課税標準額 10%（1,000円未満切捨て）}, kind: amount}
-        - {key: return.taxable_base_8, label: {en: Taxable base at 8% (below JPY 1000 dropped), ja: 課税標準額 8%（1,000円未満切捨て）}, kind: amount}
-        - {key: return.taxable_base_1, label: {en: Taxable base at 1% (below JPY 1000 dropped), ja: 課税標準額 1%（1,000円未満切捨て）}, kind: amount}
+        - {key: return.taxable_base_10, label: {en: Taxable base at 10% (below JPY 1000 dropped), ja: '課税標準額 10%（1,000円未満切捨て）'}, kind: amount}
+        - {key: return.taxable_base_8, label: {en: Taxable base at 8% (below JPY 1000 dropped), ja: '課税標準額 8%（1,000円未満切捨て）'}, kind: amount}
+        - {key: return.taxable_base_1, label: {en: Taxable base at 1% (below JPY 1000 dropped), ja: '課税標準額 1%（1,000円未満切捨て）'}, kind: amount}
         - {key: return.taxable_base, label: {en: Taxable base, ja: 課税標準額（合計）}, kind: amount}
         - {key: return.sales_tax, label: {en: National tax on the base, ja: 消費税額（国税）}, kind: amount}
         - {key: return.deductible_10, label: {en: Deduction at 10% (national), ja: 控除税額 10%（国税）}, kind: amount}
